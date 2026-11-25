@@ -274,7 +274,9 @@
   const isEligible = (k) => k.eligible !== false;
 
   const chantStart = () => state.settings.chantStart || 'Alle zusammen:\nEins, zwei, drei –\nHochstadt ist dabei!';
-  const chantEnd = () => state.settings.chantEnd || 'Trainer: Wer sind wir?\nAlle: HOCHSTADT!\nTrainer: Und welche Farbe?\nAlle: LILA!';
+  const CHANT_END_OLD = 'Trainer: Wer sind wir?\nAlle: HOCHSTADT!\nTrainer: Und welche Farbe?\nAlle: LILA!';
+  const CHANT_END = 'Alle zusammen:\n1, 2, 3, 4 – Lila, Weiß, das sind wir!\n5, 6, 7, 8 – jetzt wird aber Schluss gemacht!\n9, 10 – auf Wiedersehen!';
+  const chantEnd = () => state.settings.chantEnd || CHANT_END;
   const planMaterial = (plan) => new Set(plan.material || state.settings.material);
   const missingFor = (ex, mat) => (ex.material || []).filter((m) => !mat.has(m));
 
@@ -452,7 +454,8 @@
   }
   function callCard(text, small) {
     const lines = String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
-    return `<div class="call-card${small ? ' small' : ''}">${lines.map((l) => {
+    const long = lines.join(' ').length > 70;
+    return `<div class="call-card${small ? ' small' : ''}${long ? ' long' : ''}">${lines.map((l) => {
       const m = l.match(/^(Trainer|Alle)\s*:\s*(.*)$/i);
       if (m && /^trainer$/i.test(m[1])) return `<div><div class="call-who">🗣 Trainer</div><div class="call-lead">${esc(m[2])}</div></div>`;
       if (m) return `<div><div class="call-who">🙌 Alle</div><div class="call-resp">${esc(m[2])}</div></div>`;
@@ -1988,6 +1991,8 @@
   });
 
   /* ---------- Start ---------- */
+  // Neuer Abschlussruf: alten Standard ersetzen (eigene Texte bleiben unangetastet)
+  if (state.settings.chantEnd && state.settings.chantEnd.trim() === CHANT_END_OLD) { delete state.settings.chantEnd; save(); }
   // Einmalige Umstellung: App nur noch für die G1 – G2-Kinder entfernen (vorher Sicherung)
   if (!state.settings.g2Removed) {
     const g2 = state.kids.filter((k) => teamOf(k) === 'G2');

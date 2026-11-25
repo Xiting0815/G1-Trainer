@@ -452,3 +452,7 @@ img.avatar { object-fit: cover; background: var(--line); }
 .chip .av-sm { width: 22px; height: 22px; flex-basis: 22px; margin: -3px 4px -3px -6px; }
 .avatar-lg { width: 72px; height: 72px; flex: 0 0 72px; font-size: 1.6rem; }
 .photo-btns { display: flex; gap: 6px; margin-top: 6px; }
+
+.call-card.long { gap: 10px; }
+.call-card.long .call-resp { font-size: 1.55rem; line-height: 1.15; }
+.call-card.small.long .call-resp { font-size: 1.05rem; }
