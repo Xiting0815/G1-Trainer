@@ -26,11 +26,11 @@ window.EXERCISES.push(
       'Alle Kinder dribbeln kreuz und quer im Feld.',
       'Grün: normal fahren. Gelb: ganz langsam fahren. Rot: Ball mit der Sohle stoppen und stehen bleiben.',
       'Der Trainer wechselt die Farben immer schneller.',
-      'Zwischendurch: „Hupen!" – alle rufen laut „Tuuut!" und fahren weiter.'
+      'Zwischendurch: „Hupen!“ – alle rufen laut „Tuuut!“ und fahren weiter.'
     ],
     tips: [
       'Ball eng am Fuß führen – das Auto darf nicht wegrollen.',
-      'Kopf hoch, damit ihr die Ampel seht!',
+      'Kopf hoch, damit die Kinder die Ampel sehen.',
       'Lob für jedes saubere Stoppen mit der Sohle.'
     ],
     easier: 'Nur Grün und Rot verwenden.',
@@ -80,7 +80,7 @@ window.EXERCISES.push(
     setup: 'Feld ca. 25 × 20 m. Viele Hütchen in 4 Farben (rot, blau, gelb, grün) verteilen. Jedes Kind hat einen Ball.',
     steps: [
       'Alle dribbeln frei durch das Feld.',
-      'Der Trainer ruft eine Farbe, z. B. „Blau!".',
+      'Der Trainer ruft eine Farbe, z. B. „Blau!“.',
       'Jedes Kind dribbelt zum nächsten blauen Hütchen und umrundet es einmal mit dem Ball.',
       'Danach weiter frei dribbeln, bis die nächste Farbe kommt.'
     ],
@@ -90,7 +90,7 @@ window.EXERCISES.push(
       'Nicht drängeln – es gibt mehrere Hütchen jeder Farbe.'
     ],
     easier: 'Nur 2 Farben verwenden, Hütchen näher zusammen.',
-    harder: 'Zwei Farben nacheinander rufen („Blau, dann Gelb!") oder nur mit dem schwachen Fuß umkreisen.',
+    harder: 'Zwei Farben nacheinander rufen („Blau, dann Gelb!“) oder nur mit dem schwachen Fuß umkreisen.',
     animation: {
       loop: 8,
       field: 'rasen',
@@ -145,7 +145,7 @@ window.EXERCISES.push(
     ],
     tips: [
       'Sanft abschlagen – nur antippen, nicht schubsen.',
-      'Helft euch gegenseitig, niemand bleibt lange eingefroren!',
+      'Zum Befreien ermuntern, damit niemand lange eingefroren bleibt.',
       'Oft die Fänger wechseln, damit jedes Kind mal dran ist.'
     ],
     easier: 'Größeres Feld, nur ein Fänger.',
@@ -187,9 +187,9 @@ window.EXERCISES.push(
     setup: 'Zwei Hütchen-Rechtecke ineinander (außen ca. 28 × 20 m, innen ca. 20 × 12 m) bilden eine ca. 4 m breite Straße. Jedes Kind hat einen Ball.',
     steps: [
       'Alle Kinder fahren mit dem Ball auf der Straße im Uhrzeigersinn.',
-      '„Autobahn!": schneller dribbeln. „Stadt!": langsam, kleine Schritte.',
-      '„Kurve!": an der nächsten Ecke eng um das Hütchen drehen.',
-      '„Umdrehen!": Richtung wechseln – Achtung, Gegenverkehr!'
+      '„Autobahn!“: schneller dribbeln. „Stadt!“: langsam, kleine Schritte.',
+      '„Kurve!“: an der nächsten Ecke eng um das Hütchen drehen.',
+      '„Umdrehen!“: Richtung wechseln – Achtung, Gegenverkehr!'
     ],
     tips: [
       'Auf der Straße bleiben – der Park in der Mitte ist tabu.',
@@ -197,7 +197,7 @@ window.EXERCISES.push(
       'Mit Innen- und Außenseite des Fußes lenken.'
     ],
     easier: 'Nur geradeaus fahren, keine Richtungswechsel.',
-    harder: 'Nur mit dem linken (bzw. schwächeren) Fuß fahren oder „Tankstopp": Ball 3× mit der Sohle hin und her rollen.',
+    harder: 'Nur mit dem schwachen Fuß fahren oder „Tankstopp“: Ball 3× mit der Sohle hin und her rollen.',
     animation: {
       loop: 9,
       field: 'rasen',
@@ -298,13 +298,13 @@ window.EXERCISES.push(
     players: [4, 14],
     level: 1,
     material: ['reifen', 'baelle', 'huetchen'],
-    story: 'Die Autos fahren durch die Stadt. Wenn der Trainer „Garage!" ruft, muss jedes Auto schnell in eine Garage (Reifen) einparken.',
+    story: 'Die Autos fahren durch die Stadt. Wenn der Trainer „Garage!“ ruft, muss jedes Auto schnell in eine Garage (Reifen) einparken.',
     setup: 'Feld ca. 25 × 20 m mit Hütchen begrenzen, 5–8 Reifen verteilt hineinlegen. Jedes Kind hat einen Ball.',
     steps: [
       'Alle dribbeln frei zwischen den Reifen.',
-      'Auf „Garage!" dribbelt jedes Kind zu einem Reifen und stoppt den Ball mit der Sohle im Reifen.',
+      'Auf „Garage!“ dribbelt jedes Kind zu einem Reifen und stoppt den Ball mit der Sohle im Reifen.',
       'Pro Garage dürfen höchstens 2 Autos parken.',
-      'Auf „Losfahren!" geht es weiter. Der Trainer nimmt nach und nach Reifen weg.'
+      'Auf „Losfahren!“ geht es weiter. Der Trainer nimmt nach und nach Reifen weg.'
     ],
     tips: [
       'Ball genau im Reifen stoppen – Sohle drauf!',
@@ -461,17 +461,16 @@ window.EXERCISES.push(
     setup: 'Feld ca. 25 × 20 m. In jeder Ecke ein Hütchen-Quadrat (Höhle, ca. 3 × 3 m) in einer Farbe, in der Mitte alle Bälle (Nussbaum).',
     steps: [
       'Die Kinder werden auf 4 Familien (Höhlen) verteilt.',
-      'Auf „Los!" läuft jedes Kind zum Nussbaum, holt einen Ball und dribbelt ihn in die eigene Höhle.',
+      'Auf „Los!“ läuft jedes Kind zum Nussbaum, holt einen Ball und dribbelt ihn in die eigene Höhle.',
       'Immer nur eine Nuss pro Weg – dann sofort die nächste holen.',
       'Sind alle Nüsse verteilt, wird gezählt. Dann legt der Trainer die Nüsse zurück in die Mitte.'
     ],
     tips: [
       'Ball in der Höhle mit der Sohle stoppen, nicht reinschießen.',
-      'Zurück zum Baum ohne Ball sprinten!',
-      'Variante „Räuber": Wenn der Baum leer ist, darf man Nüsse aus fremden Höhlen holen.'
+      'Zurück zum Baum ohne Ball sprinten!'
     ],
     easier: 'Höhlen näher an den Baum stellen.',
-    harder: 'Räuber-Variante mit 2 Minuten Spielzeit; die Familie mit den meisten Nüssen gewinnt.',
+    harder: 'Räuber-Variante: Ist der Baum leer, darf man Nüsse aus fremden Höhlen holen; 2 Minuten Spielzeit, die Familie mit den meisten Nüssen gewinnt.',
     animation: {
       loop: 9,
       field: 'rasen',
@@ -518,10 +517,10 @@ window.EXERCISES.push(
     level: 1,
     material: ['minitore', 'huetchen', 'baelle'],
     story: 'Ihr seid Piraten mit Kanonen-Füßen! Dribbelt zur Schusslinie und feuert die Kanonenkugel ins Piratentor.',
-    setup: 'Zwei Minitore nebeneinander (ca. 5 m Abstand), Schusslinie 6 m davor. Alle Kinder starten gleichzeitig mit Ball von einer Startlinie 15 m vor den Toren.',
+    setup: 'Zwei Minitore nebeneinander (ca. 5 m Abstand), Schusslinie 6 m davor, Startlinie 15 m vor den Toren. Jedes Kind hat einen Ball.',
     steps: [
       'Alle Kinder dribbeln gleichzeitig von der Startlinie bis zur Schusslinie.',
-      'Dann schießt jedes Kind auf eines der Minitore – „Bumm!"',
+      'Dann schießt jedes Kind auf eines der Minitore – „Bumm!“',
       'Ball selbst aus dem Tor holen und außen zurück zum Start dribbeln.',
       'Jedes Kind dribbelt sofort wieder los – kein Warten, alle sind gleichzeitig unterwegs.'
     ],
@@ -578,7 +577,7 @@ window.EXERCISES.push(
     story: 'Die Kinder müssen mit ihrem Schatz (Ball) über den Fluss auf die andere Seite. Doch im Fluss lauern hungrige Krokodile, die nach den Bällen schnappen!',
     setup: 'Feld ca. 25 × 20 m. In der Mitte eine ca. 6 m breite Flusszone mit Hütchen markieren. 2 Krokodile (Leibchen, ohne Ball) im Fluss, alle anderen Kinder mit Ball auf einer Seite.',
     steps: [
-      'Auf „Krokodil, Krokodil, wie tief ist der Fluss?" dribbeln alle gleichzeitig los.',
+      'Auf „Krokodil, Krokodil, wie tief ist der Fluss?“ dribbeln alle gleichzeitig los.',
       'Die Krokodile dürfen nur im Fluss Bälle wegspitzeln.',
       'Wer es ans andere Ufer schafft, ist sicher. Dann geht es zurück.',
       'Wer seinen Ball verliert, holt ihn und versucht es erneut – oder wird nach 3 Runden selbst Krokodil.'
@@ -640,7 +639,7 @@ window.EXERCISES.push(
     tips: [
       'Mit der Innenseite schieben – wie mit einem Schläger.',
       'Standbein zeigt zum Partner.',
-      'Partner ruft den Namen: „Hier, Mia!"'
+      'Partner ruft den Namen: „Hier, Mia!“'
     ],
     easier: 'Abstand verkürzen, Tore breiter.',
     harder: 'Direkt zurückpassen oder nach dem Pass einmal um das Tor herumlaufen.',
@@ -672,7 +671,7 @@ window.EXERCISES.push(
     id: 'd-1gegen1-minitore',
     retired: true,
     name: 'Ritterduell 1:1',
-    short: '1 gegen 1 auf zwei Minitore, nach jedem Tor Rollen tauschen.',
+    short: '1:1 auf zwei Minitore, nach jedem Tor Rollen tauschen.',
     materialQty: { minitore: '2', huetchen: '4', baelle: '6', leibchen: '2' },
     venue: ['draussen'],
     phase: 'hauptteil',
@@ -735,7 +734,7 @@ window.EXERCISES.push(
     level: 2,
     material: ['stangen', 'minitore', 'baelle', 'huetchen'],
     story: 'Ein Fußballstar dribbelt durch die ganze Abwehr (Stangen) und schießt dann das Tor des Jahres!',
-    setup: 'Ein „Abwehr-Wald“ aus 6–8 Stangen frei verteilt auf ca. 15×10 m, dahinter zwei Minitore. Alle Kinder dribbeln gleichzeitig durch den Wald (um mind. 3 Stangen) und schießen dann.',
+    setup: 'Ein „Abwehr-Wald“ aus 6–8 Stangen frei verteilt auf ca. 15 × 10 m, dahinter zwei Minitore. Startlinie aus 2 Hütchen ca. 3 m vor dem Wald, jedes Kind hat einen Ball.',
     steps: [
       'Alle Kinder dribbeln gleichzeitig durch den Abwehr-Wald und umkurven mindestens 3 Stangen.',
       'Aus dem Wald heraus sofort auf eines der Minitore schießen.',
@@ -778,7 +777,7 @@ window.EXERCISES.push(
   {
     id: 'd-wettlauf-duell',
     name: 'Wer ist zuerst am Ball?',
-    short: 'Trainer rollt den Ball, zwei Kinder sprinten, wer zuerst trifft.',
+    short: 'Trainer rollt den Ball, zwei sprinten: Wer zuerst dran ist, greift an.',
     materialQty: { minitore: '2', baelle: '10', huetchen: '4', leibchen: '2' },
     venue: ['draussen'],
     phase: 'hauptteil',
@@ -788,11 +787,11 @@ window.EXERCISES.push(
     level: 3,
     material: ['minitore', 'baelle', 'huetchen', 'leibchen'],
     story: 'Der Trainer ist der Ballzauberer: Er zaubert einen Ball aufs Feld. Zwei Kinder flitzen los – wer zuerst am Ball ist, wird Stürmer, das andere Kind verteidigt.',
-    setup: 'Feld ca. 20×15 m, an beiden Enden ein Minitor. Trainer steht mit vielen Bällen in der Mitte. Die Kinder sitzen als Paare links und rechts vom Trainer.',
+    setup: 'Feld ca. 20 × 15 m, an beiden Enden ein Minitor. Der Trainer steht mit vielen Bällen in der Feldmitte, die wartenden Paare sitzen links und rechts von ihm.',
     steps: [
-      'Je 2 Kinder stehen neben dem Trainer, Blick zu ihrem Tor.',
-      'Der Trainer rollt den Ball Richtung Tor.',
-      'Beide sprinten los: Wer den Ball zuerst hat, greift an, das andere Kind verteidigt (1:1).',
+      'Ein Paar stellt sich neben den Trainer, beide schauen zum selben Tor.',
+      'Der Trainer rollt den Ball Richtung dieses Tores (beim nächsten Paar Richtung des anderen Tores).',
+      'Beide sprinten los: Wer den Ball zuerst hat, greift dieses Tor an, das andere Kind verteidigt es (1 gegen 1). Erobert der Verteidiger den Ball, schießt er auf das andere Tor.',
       'Nach Tor oder Aus sofort das nächste Paar. Wartende Paare rollen sich den Ball mit der Sohle zu.'
     ],
     tips: [
@@ -801,7 +800,7 @@ window.EXERCISES.push(
       'Kleine Gruppen (max. 3 Paare pro Tor), damit niemand lange wartet.'
     ],
     easier: 'Trainer rollt den Ball langsam und näher an ein Kind heran.',
-    harder: 'Startposition im Sitzen oder Bauchlage; danach 2:2 statt 1:1.',
+    harder: 'Startposition im Sitzen oder Bauchlage; danach 2 gegen 2 statt 1 gegen 1.',
     animation: {
       loop: 9,
       field: 'rasen',
@@ -837,7 +836,7 @@ window.EXERCISES.push(
     level: 1,
     material: ['huetchen', 'baelle'],
     story: 'Wir gehen kegeln! In der Mitte stehen die Kegel (Hütchen). Beide Teams versuchen, mit gezielten Pässen möglichst viele Kegel umzuschießen.',
-    setup: 'Feld ca. 20 × 15 m. In der Mitte eine Reihe mit 5–8 Hütchen. Zwei Teams stehen sich an den Grundlinien gegenüber (Abstand je ca. 6–8 m zur Mitte), viele Bälle.',
+    setup: 'Feld ca. 20 × 15 m. In der Mitte eine Reihe mit 5–8 Hütchen. Zwei Teams stehen sich an zwei Hütchenlinien gegenüber (je ca. 6–8 m von der Mitte), viele Bälle.',
     steps: [
       'Jedes Kind passt von seiner Linie aus auf die Hütchen in der Mitte.',
       'Bälle, die durchrollen, nimmt das andere Team an und passt zurück.',
@@ -850,7 +849,7 @@ window.EXERCISES.push(
       'Niemand läuft in die Mitte, solange geschossen wird!'
     ],
     easier: 'Abstand zur Mitte verkürzen, größere Hütchen oder Bälle als Ziele.',
-    harder: 'Nur mit dem schwachen Fuß oder direkt aus dem Lauf passen.',
+    harder: 'Abstand zur Mitte vergrößern (ca. 10 m) oder direkt aus dem Lauf passen.',
     animation: {
       loop: 7,
       field: 'rasen',
@@ -948,7 +947,7 @@ window.EXERCISES.push(
     setup: 'Feld ca. 20 × 20 m, an jeder Seite ein Minitor (insgesamt 4). Jedes Kind hat einen Ball.',
     steps: [
       'Alle starten mit Ball in der Mitte.',
-      'Auf „Los!" dribbelt jedes Kind zu einem Tor und schießt aus kurzer Distanz.',
+      'Auf „Los!“ dribbelt jedes Kind zu einem Tor und schießt aus kurzer Distanz.',
       'Ball holen und zum nächsten, anderen Tor dribbeln.',
       'Wer schafft in 1 Minute alle 4 Tore? Danach Pause und neue Runde.'
     ],
@@ -1007,10 +1006,10 @@ window.EXERCISES.push(
     tips: [
       'Nach dem Pass weiterlaufen – nicht stehen bleiben!',
       'Den Rückpass nach vorne spielen, dorthin, wo der Partner hinläuft.',
-      'Rufen hilft: „Hier!" – „Zurück!"'
+      'Rufen hilft: „Hier!“ – „Zurück!“'
     ],
     easier: 'B steht still und legt den Ball nur zurück.',
-    harder: 'Ein Verteidiger kommt passiv dazu (2:1) oder der Schuss muss direkt erfolgen.',
+    harder: 'Ein Verteidiger kommt passiv dazu (2 gegen 1) oder der Schuss muss direkt erfolgen.',
     animation: {
       loop: 8,
       field: 'rasen',
@@ -1048,7 +1047,7 @@ window.EXERCISES.push(
     setup: 'In der Mitte ein Dribbelfeld (ca. 12 × 10 m). In jeder Ecke des Gesamtfeldes (ca. 30 × 20 m) ein Minitor, markiert mit roten oder blauen Hütchen (je 2 Tore pro Farbe). Jedes Kind hat einen Ball.',
     steps: [
       'Alle dribbeln im mittleren Feld.',
-      'Der Trainer ruft „Rot!" oder „Blau!".',
+      'Der Trainer ruft „Rot!“ oder „Blau!“.',
       'Jedes Kind dribbelt zu einem Tor dieser Farbe und schießt.',
       'Ball holen und zurück in die Mitte – nächster Alarm!'
     ],
@@ -1148,7 +1147,7 @@ window.EXERCISES.push(
     id: 'd-funino',
     retired: true,
     name: 'Funino 3:3',
-    short: '3 gegen 3 auf je zwei Minitore, Tore nur aus der Schusszone.',
+    short: '3:3 auf je zwei Minitore, Tore nur aus der Schusszone.',
     materialQty: { minitore: '4', huetchen: '8', leibchen: '3', baelle: '4' },
     funino: { step: 4, type: 'spiel' },
     venue: ['draussen'],
@@ -1204,7 +1203,7 @@ window.EXERCISES.push(
   {
     id: 'd-2gegen2-minitore',
     name: '2:2 auf Minitore',
-    short: '2 gegen 2 auf zwei Minitore, nach jedem Tor neu von hinten.',
+    short: '2:2 auf zwei Minitore, nach jedem Tor neu von hinten.',
     materialQty: { minitore: '4', huetchen: '12', leibchen: '1/Kind (2 Farben)', baelle: '9' },
     venue: ['draussen', 'halle'],
     phase: 'hauptteil',
@@ -1213,8 +1212,8 @@ window.EXERCISES.push(
     players: [4, 16],
     level: 1,
     material: ['minitore', 'huetchen', 'leibchen', 'baelle'],
-    story: 'Kleine Teams, große Helden! Zu zweit stürmt ihr auf das Tor der anderen – jedes Kind ist ganz oft am Ball.',
-    setup: 'Mehrere Felder (ca. 15 × 10 m) nebeneinander, auf jeder Grundlinie ein Minitor. Ab dem 3. Feld Hütchentore (1,5 m breit). 2 gegen 2 pro Feld, Ersatzbälle neben den Toren.',
+    story: 'Zu zweit stürmt ihr auf das Tor der anderen – jedes Kind ist ganz oft am Ball.',
+    setup: 'Pro 4 Kinder ein Feld (ca. 15 × 10 m), die Felder nebeneinander, auf jeder Grundlinie ein Minitor. Ab dem 3. Feld Hütchentore (1,5 m breit). 2 gegen 2 pro Feld, Ersatzbälle neben den Toren.',
     steps: [
       'Ein Team startet mit Ball an der eigenen Grundlinie.',
       'Beide Teams versuchen, ins gegnerische Minitor zu treffen.',
@@ -1222,11 +1221,11 @@ window.EXERCISES.push(
       'Nach 3 Minuten wechseln die Teams auf ein anderes Feld (neuer Gegner).'
     ],
     tips: [
-      'Wenn dein Partner frei ist: passen! Wenn nicht: dribbeln!',
+      'Den Kindern sagen: „Ist dein Partner frei: passen! Sonst dribbeln!“',
       'Nach Ballverlust sofort zurück und helfen.',
       'Keine festen Positionen – alle dürfen stürmen.'
     ],
-    easier: 'Tore größer machen oder 2:1 mit einem Joker.',
+    easier: 'Tore größer machen oder 2 gegen 1 mit einem Joker.',
     harder: 'Tor zählt nur nach einem Pass oder aus der vorderen Hälfte.',
     animation: {
       loop: 9,
@@ -1264,15 +1263,15 @@ window.EXERCISES.push(
     story: 'Heute ist Weltmeisterschaft! Jedes Team sucht sich ein Land aus – Brasilien, Deutschland, Spanien … – und spielt in kurzen Spielen gegen die anderen Länder.',
     setup: '2–3 Felder (ca. 20 × 12 m) nebeneinander mit je 2 Minitoren. Teams à 2–3 Kinder mit Leibchen, jedes Team bekommt einen Länder-Namen. Ab dem 3. Feld Hütchentore (1,5 m) statt Minitore.',
     steps: [
-      'Auf allen Feldern wird gleichzeitig 2:2 oder 3:3 gespielt (je 3–4 Minuten).',
-      'Nach jedem Spiel wechseln die Teams nach einem festen Plan das Feld und den Gegner.',
+      'Auf allen Feldern wird gleichzeitig 2 gegen 2 oder 3 gegen 3 gespielt (je 3–4 Minuten).',
+      'Nach jedem Spiel wechseln die Teams nach festem Plan das Feld und den Gegner. 4 Teams (A–D) auf 2 Feldern: A–B und C–D, dann A–C und B–D, dann A–D und B–C. 6 Teams (A–F) auf 3 Feldern: A–B, C–D, E–F, dann A–C, B–E, D–F, dann A–D, B–F, C–E.',
       'Bei Tor geht es sofort mit neuem Ball vom eigenen Tor weiter.',
-      'Am Ende feiern alle zusammen – jedes Land bekommt eine „Medaille" (Abklatschen)!'
+      'Am Ende feiern alle zusammen – jedes Land bekommt eine „Medaille“ (Abklatschen)!'
     ],
     tips: [
       'Spielzeit kurz halten, dazwischen Trinkpause.',
       'Kein Torwart – alle spielen mit.',
-      'Ergebnisse nicht zu wichtig nehmen: Spaß und viele Tore zählen!'
+      'Ergebnisse nicht zu wichtig nehmen.'
     ],
     easier: 'Ohne Wertung spielen, größere Tore.',
     harder: 'Tore nur aus einer Schusszone (4 m vor dem Tor).',
@@ -1322,19 +1321,19 @@ window.EXERCISES.push(
     level: 3,
     material: ['minitore', 'huetchen', 'baelle', 'leibchen'],
     story: 'Wer gewinnt, steigt auf – bis in die Champions League! Wer verliert, rutscht eine Liga runter und startet dort die nächste Aufholjagd.',
-    setup: '3–4 kleine Felder (ca. 12 × 8 m) übereinander, je 2 Minitore. Oberstes Feld = Champions League, darunter Bundesliga, ganz unten Kreisliga. Pro Feld 1:1 oder 2:2.',
+    setup: '3–4 kleine Felder (ca. 12 × 8 m) übereinander, je 2 Minitore. Oberstes Feld = Champions League, darunter Bundesliga, ganz unten Kreisliga. Pro Feld 1 gegen 1 oder 2 gegen 2.',
     steps: [
       'Auf allen Feldern wird gleichzeitig gespielt (ca. 90 Sekunden).',
       'Auf Pfiff: Sieger gehen ein Feld nach oben, Verlierer ein Feld nach unten.',
       'Wer in der Champions League gewinnt, bleibt oben; wer in der Kreisliga verliert, bleibt unten.',
-      'Bei Unentschieden entscheidet „Schnick-Schnack-Schnuck".'
+      'Bei Unentschieden entscheidet „Schnick-Schnack-Schnuck“.'
     ],
     tips: [
       'Kurze Runden, damit jedes Kind oft neu starten kann.',
       'Auch in der Kreisliga wird gejubelt – jeder kann wieder aufsteigen!',
       'Ersatzbälle hinter den Toren bereitlegen, damit es sofort weitergeht.'
     ],
-    easier: 'Größere Tore, 2:2 statt 1:1 (mehr Hilfe vom Partner).',
+    easier: 'Größere Tore, 2 gegen 2 statt 1 gegen 1 (mehr Hilfe vom Partner).',
     harder: 'Rundenzeit verkürzen oder Tor zählt nur aus der gegnerischen Hälfte.',
     animation: {
       loop: 8,
@@ -1367,7 +1366,7 @@ window.EXERCISES.push(
   {
     id: 'd-dribbeltore-3gegen3',
     name: 'Dribbeltore 2:2',
-    short: '2 gegen 2, Punkt für jedes Dribbling durch ein Hütchentor.',
+    short: '2:2, Punkt für jedes Dribbling durch ein Hütchentor.',
     materialQty: { huetchen: '12', leibchen: '1/Kind (2 Farben)', baelle: '3' },
     venue: ['draussen'],
     phase: 'abschluss',
@@ -1380,14 +1379,14 @@ window.EXERCISES.push(
     setup: 'Feld ca. 25 × 20 m, darin 5–6 Hütchentore (ca. 2 m breit) verteilt. 2 Teams à 2 Kinder mit Leibchen.',
     steps: [
       'Es spielen 2 gegen 2 mit einem Ball; bei 6+ Kindern zwei Spiele mit je eigenem Ball im selben Feld.',
-      'Ein Punkt gibt es, wenn ein Kind mit dem Ball durch ein beliebiges Tor dribbelt (von beiden Seiten möglich).',
+      'Einen Punkt gibt es, wenn ein Kind mit dem Ball durch ein beliebiges Tor dribbelt (von beiden Seiten möglich).',
       'Nicht zweimal hintereinander durch dasselbe Tor.',
       'Die Verteidiger dürfen sich nicht dauerhaft ins Tor stellen.'
     ],
     tips: [
       'Wo ist ein Tor frei? Schnell dorthin passen oder dribbeln!',
       'Nach einem Punkt sofort zum nächsten Tor.',
-      'Ruft euch zu, wenn ihr frei seid.'
+      'Die Kinder sollen sich zurufen, wenn sie frei sind.'
     ],
     easier: 'Mehr Tore, breitere Tore.',
     harder: 'Punkt nur, wenn man durch das Tor zu einem Mitspieler passt.',
@@ -1432,17 +1431,17 @@ window.EXERCISES.push(
     setup: 'Feld ca. 20 × 15 m mit je einem Minitor links und rechts. Zwei Teams (je 3–4 Kinder, nummeriert) stehen an den Seitenlinien gegenüber. Der Trainer steht mit Bällen an der Seite.',
     steps: [
       'Der Trainer ruft eine oder zwei Nummern und rollt den Ball ins Feld.',
-      'Die aufgerufenen Kinder beider Teams spielen 1:1 oder 2:2 – jedes Team auf ein Tor.',
+      'Die aufgerufenen Kinder beider Teams spielen 1 gegen 1 oder 2 gegen 2 – jedes Team auf ein Tor.',
       'Nach Tor oder Aus (spätestens nach 30 Sekunden) zurück an die Linie.',
-      'Sofort die nächste Nummer – oft auch „Alle!" rufen.'
+      'Sofort die nächste Nummer – oft auch „Alle!“ rufen.'
     ],
     tips: [
       'Gut zuhören – die Nummer kann jederzeit kommen!',
       'Gruppen klein halten (max. 4 pro Team), damit alle oft dran sind.',
-      'Lustige Varianten: „2 und 3!" oder Rechenaufgaben „1 plus 1!"'
+      'Lustige Varianten: „2 und 3!“ oder Rechenaufgaben „1 plus 1!“'
     ],
-    easier: 'Nur 1:1 und Ball direkt zu einem Kind rollen.',
-    harder: '2:2 oder 3:3, der Ball wird hoch eingeworfen.',
+    easier: 'Nur 1 gegen 1 und Ball direkt zu einem Kind rollen.',
+    harder: '2 gegen 2 oder 3 gegen 3, der Ball wird hoch eingeworfen.',
     animation: {
       loop: 9,
       field: 'rasen',
@@ -1471,7 +1470,7 @@ window.EXERCISES.push(
   {
     id: 'd-linienfussball',
     name: 'Linienfußball 2:2',
-    short: '2 gegen 2, Ball über die gegnerische Linie dribbeln und stoppen.',
+    short: '2:2, Ball über die gegnerische Linie dribbeln und stoppen.',
     materialQty: { huetchen: '8', leibchen: '3', baelle: '3' },
     venue: ['draussen'],
     phase: 'abschluss',
@@ -1480,7 +1479,7 @@ window.EXERCISES.push(
     players: [6, 12],
     level: 2,
     material: ['huetchen', 'leibchen', 'baelle'],
-    story: 'Jedes Team will in die Burg der anderen einreiten! Ein Punkt gibt es, wenn ein Kind mit dem Ball am Fuß über die gegnerische Burgmauer (Grundlinie) dribbelt.',
+    story: 'Jedes Team will in die Burg der anderen einreiten! Einen Punkt gibt es, wenn ein Kind mit dem Ball am Fuß über die gegnerische Burgmauer (Grundlinie) dribbelt.',
     setup: 'Feld ca. 25 × 20 m. Die beiden Grundlinien mit Hütchen gut sichtbar markieren. 2 Teams à 2 Kinder mit Leibchen, Ersatzbälle an der Seite.',
     steps: [
       'Es wird 2 gegen 2 gespielt, ohne Tore (bei 6+ Kindern zwei Bälle).',
@@ -1489,11 +1488,11 @@ window.EXERCISES.push(
       'Spielzeit 3–4 Minuten, dann Teams neu mischen.'
     ],
     tips: [
-      'Die Linie ist breit – sucht die Stelle, wo kein Verteidiger ist.',
+      'Fragen: „Wo an der Linie steht kein Verteidiger?“',
       'Mit Tempo in die freie Lücke dribbeln.',
       'Verteidiger: mutig hingehen und den Ball zurückerobern!'
     ],
-    easier: 'Feld breiter machen oder 2:1 mit Überzahl.',
+    easier: 'Feld breiter machen oder 2 gegen 1 mit Überzahl.',
     harder: 'Punkt zählt nur in einer markierten Zone der Linie (z. B. 5 m breit) oder nach vorherigem Pass.',
     animation: {
       loop: 10,
