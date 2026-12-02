@@ -121,6 +121,42 @@ async function planAndOpen(p, mode) {
       await p.context().close();
     });
 
+    // Fängt: Updates werden nicht angezeigt bzw. lassen sich nicht aktivieren.
+    // Arbeitet auf einer Kopie der App mit eigenem Server, auf der während des Tests eine neue Version erscheint.
+    await test('Update wird erkannt, mit Neuigkeiten angezeigt und aktiviert', async () => {
+      const fs = require('fs'), os = require('os');
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'g1-update-'));
+      for (const f of ['index.html', 'styles.css', 'sw.js', 'manifest.webmanifest', 'changelog.json', 'js', 'data', 'icons']) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+      const srv = spawn('python3', ['-m', 'http.server', '8198'], { cwd: dir, stdio: 'ignore' });
+      await new Promise((r) => setTimeout(r, 700));
+      const ctx = await browser.newContext({ ...devices['iPhone 13'], locale: 'de-DE', serviceWorkers: 'allow' });
+      try {
+        const p = await ctx.newPage();
+        p.on('dialog', (d) => d.accept());
+        await p.goto('http://localhost:8198/index.html#mehr');
+        await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 10000 });
+        const current = await p.evaluate(() => window.APP_VERSION);
+        assert(current, 'APP_VERSION fehlt');
+        assert(await p.evaluate(() => /Version/.test(document.getElementById('view').innerText)), 'Versionsnummer unter „Mehr“ fehlt');
+        // Neue Version „veröffentlichen“
+        const next = current + 1;
+        const swp = path.join(dir, 'sw.js');
+        fs.writeFileSync(swp, fs.readFileSync(swp, 'utf8').replace(/g1-trainer-v\d+/, 'g1-trainer-v' + next));
+        fs.writeFileSync(path.join(dir, 'js/version.js'), `window.APP_VERSION = ${next};`);
+        fs.writeFileSync(path.join(dir, 'changelog.json'), JSON.stringify([{ version: next, date: '2026-12-09', items: ['Testneuigkeit XY'] }]));
+        await p.click('[data-act=check-update]');
+        await p.waitForSelector('#updateBanner:not([hidden])', { timeout: 15000 });
+        const banner = await p.evaluate(() => document.getElementById('updateBanner').innerText);
+        assert(/Testneuigkeit XY/.test(banner), 'Neuigkeiten fehlen im Hinweis: ' + banner);
+        eq(await p.evaluate(() => window.APP_VERSION), current, 'Update wurde ohne Bestätigung aktiv');
+        await Promise.all([p.waitForEvent('load', { timeout: 15000 }), p.click('#updateBanner [data-act=apply-update]')]);
+        await p.waitForTimeout(500);
+        eq(await p.evaluate(() => window.APP_VERSION), next, 'App läuft nicht auf neuer Version');
+      } finally {
+        await ctx.close(); srv.kill(); fs.rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
     // Regressionsschutz: App startet offline (Service Worker)
     await test('App startet offline aus dem Cache', async () => {
       const p = await page(browser, null, { sw: true });

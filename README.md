@@ -21,10 +21,16 @@ Settings → Pages → *Deploy from a branch* → **main** / **(root)**. App: `h
 
 ## Technik
 HTML/CSS/JavaScript ohne Build. `data/` = Übungen (Format `docs/SCHEMA.md`, `retired: true` blendet aus),
-`docs/DFB-KONZEPT.md` = DFB-Recherche. Nach Änderungen `VERSION` in `sw.js` erhöhen.
+`docs/DFB-KONZEPT.md` = DFB-Recherche. Versionierung siehe „Neue Version veröffentlichen“.
 
 ## Tests
 - `node tests/unit.test.js` – Datenhaltung (Import-Bereinigung, Sicherungen, Fotos, Export-Zeitpunkt).
 - `node tests/e2e.test.js` – Browser-Tests mit Playwright (startet selbst einen Server auf Port 8199):
   XSS-Schutz im Timer, Ton nach Neuladen, stabile Gruppen, Aufbau-Text im Allein-Modus,
-  Animationen hinter dem Timer, verzögertes Laden der Übungsliste, kompletter Ablauf, Offline-Start.
+  Animationen hinter dem Timer, verzögertes Laden der Übungsliste, kompletter Ablauf, Update-Ablauf, Offline-Start.
+
+## Neue Version veröffentlichen
+1. `window.APP_VERSION` in `js/version.js` und `VERSION` in `sw.js` um 1 erhöhen (gleiche Zahl).
+2. In `changelog.json` oben einen Eintrag mit 2–4 Stichpunkten ergänzen.
+3. Nach `main` pushen. Die App lädt die neue Version im Hintergrund und zeigt „🆕 Update verfügbar“
+   (oder unter „Mehr“ → „Nach Updates suchen“); aktiv wird sie erst nach „Jetzt aktivieren“.

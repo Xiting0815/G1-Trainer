@@ -1,0 +1,20 @@
+[
+  {
+    "version": 15,
+    "date": "2026-12-02",
+    "items": [
+      "Updates siehst du jetzt selbst: Hinweis oben und „Nach Updates suchen“ unter „Mehr“",
+      "Vor dem Aktivieren zeigt die App, was neu ist"
+    ]
+  },
+  {
+    "version": 14,
+    "date": "2026-12-02",
+    "items": [
+      "Ton funktioniert nach dem Neuladen wieder (erster Tipp im Timer)",
+      "Gruppen bleiben im laufenden Training gleich",
+      "Übungstexte überarbeitet: klarere Schritte, Widersprüche behoben",
+      "Mehr Sicherheit bei Import, Löschen und Fotos"
+    ]
+  }
+]

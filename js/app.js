@@ -1494,7 +1494,12 @@
         ${Store.hasBackup() ? `<p class="small" style="margin-top:10px">↩️ Automatische Sicherung vom ${Store.backupInfo() ? fmtDate(Store.backupInfo(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + new Date(Store.backupInfo()).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '–'} (vor dem letzten Import/Löschen) <button class="btn btn-sm" data-act="restore-backup">Wiederherstellen</button></p>` : ''}
         <p class="small muted" style="margin-top:10px">Letzte Sicherungsdatei: ${state.settings.lastExport ? fmtDate(state.settings.lastExport, { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'noch nie'} · ${state.kids.length} Kinder · ${state.planned.length} geplant · ${state.sessions.length} Trainings · ${state.favorites.length} Favoriten</p>
       </div>
-      <p class="small muted" style="text-align:center">G1 Trainer v1.0 · ${ACTIVE_EX.length} Übungen</p>
+      <div class="card">
+        <div class="row"><div style="flex:1"><h3 style="margin:0">🔄 App-Version ${appVersion()}</h3>
+          <div class="small muted">${upd.waiting ? `Update bereit${upd.notes.length ? ' · Version ' + esc(upd.notes[0].version) : ''}` : 'Neue Versionen werden automatisch geladen und hier angezeigt.'}</div></div>
+          ${upd.waiting ? '<button class="btn btn-primary" data-act="apply-update">Jetzt aktivieren</button>' : '<button class="btn" data-act="check-update">Nach Updates suchen</button>'}</div>
+      </div>
+      <p class="small muted" style="text-align:center">G1 Trainer · Version ${appVersion()} · ${ACTIVE_EX.length} Übungen</p>
     `;
   }
 
@@ -1956,6 +1961,8 @@
       case 'ex-fav': ui.exFav = !ui.exFav; act.classList.toggle('on', ui.exFav); refreshExList(); break;
       case 'export-kids': shareOrDownload(`g1-kinderliste-${todayIso()}.json`, Store.exportKidsJSON(), 'G1 Kinderliste'); break;
       case 'export': shareOrDownload(`g1-trainer-sicherung-${todayIso()}.json`, Store.exportJSON(), 'G1 Trainer Sicherung').then((ok) => { if (ok) { Store.markExported(); rerender(); } }); break;
+      case 'check-update': checkUpdate(); break;
+      case 'apply-update': applyUpdate(); break;
       case 'restore-backup':
         if (confirm('Automatische Sicherung wiederherstellen? Der aktuelle Stand wird dabei selbst gesichert.')) { try { Store.restoreBackup(); location.reload(); } catch (err) { alert(err.message); } }
         break;
@@ -2020,6 +2027,78 @@
     }
   });
 
+  /* ---------- Updates ---------- */
+  // Neue Versionen installiert der Service Worker im Hintergrund; aktiv werden sie erst nach „Jetzt aktivieren“.
+  const upd = { reg: null, waiting: null, notes: [], dismissed: false, applying: false };
+  const appVersion = () => window.APP_VERSION || 0;
+
+  async function initUpdates() {
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    try { upd.reg = await navigator.serviceWorker.register('sw.js'); } catch (e) { return; }
+    if (!upd.reg) return;
+    if (upd.reg.waiting && navigator.serviceWorker.controller) onWaiting(upd.reg.waiting);
+    upd.reg.addEventListener('updatefound', () => {
+      const w = upd.reg.installing;
+      if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) onWaiting(w); });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (upd.applying) location.reload(); });
+    setInterval(() => upd.reg.update().catch(() => {}), 60 * 60 * 1000);
+  }
+
+  async function onWaiting(w) {
+    upd.waiting = w;
+    try {
+      const res = await fetch('changelog.json', { cache: 'no-store' });
+      const list = await res.json();
+      upd.notes = (Array.isArray(list) ? list : []).filter((v) => v && +v.version > appVersion() && Array.isArray(v.items))
+        .sort((a, b) => b.version - a.version);
+    } catch (e) { upd.notes = []; }
+    renderUpdateBanner();
+    if ((location.hash || '').slice(1) === 'mehr') rerender();
+  }
+
+  function renderUpdateBanner() {
+    const el = document.getElementById('updateBanner');
+    if (!el) return;
+    if (!upd.waiting || upd.dismissed) { el.hidden = true; return; }
+    const items = upd.notes.flatMap((v) => v.items).slice(0, 6);
+    const ver = upd.notes.length ? upd.notes[0].version : '';
+    el.innerHTML = `<div class="update-inner">
+      <b>🆕 Update verfügbar${ver ? ' · Version ' + esc(ver) : ''}</b>
+      ${items.length ? `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <div class="row"><button class="btn btn-primary btn-sm" data-act="apply-update">Jetzt aktivieren</button>
+        <button class="btn btn-sm btn-ghost" data-act="dismiss-update">Später</button>
+        <span class="small muted">${state.liveTimer ? 'Der laufende Timer bleibt erhalten.' : ''}</span></div></div>`;
+    el.hidden = false;
+  }
+
+  function applyUpdate() {
+    if (!upd.waiting) return;
+    upd.applying = true;
+    upd.waiting.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => location.reload(), 4000); // Rückfall, falls controllerchange ausbleibt
+  }
+
+  async function checkUpdate() {
+    if (!upd.reg) { toast('Updates gehen nur in der installierten App bzw. online.'); return; }
+    toast('Suche nach Updates …');
+    try {
+      await upd.reg.update();
+      const inst = upd.reg.installing;
+      if (inst) await new Promise((r) => { const t = setTimeout(r, 15000); inst.addEventListener('statechange', () => { if (inst.state !== 'installing') { clearTimeout(t); r(); } }); });
+      if (upd.reg.waiting) { upd.dismissed = false; await onWaiting(upd.reg.waiting); window.scrollTo(0, 0); }
+      else toast(`Die App ist aktuell (Version ${appVersion()}).`);
+    } catch (e) {
+      toast('Keine Verbindung – später nochmal versuchen.');
+    }
+  }
+
+  document.getElementById('updateBanner').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'apply-update') applyUpdate();
+    if (b.dataset.act === 'dismiss-update') { upd.dismissed = true; renderUpdateBanner(); }
+  });
+
   /* ---------- Start ---------- */
   // Neuer Abschlussruf: alten Standard ersetzen (eigene Texte bleiben unangetastet)
   if (state.settings.chantEnd && state.settings.chantEnd.trim() === CHANT_END_OLD) { delete state.settings.chantEnd; save(); }
@@ -2055,7 +2134,5 @@
     route();
   }
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-  }
+  initUpdates();
 })();

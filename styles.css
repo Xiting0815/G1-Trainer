@@ -456,3 +456,10 @@ img.avatar { object-fit: cover; background: var(--line); }
 .call-card.long { gap: 10px; }
 .call-card.long .call-resp { font-size: 1.55rem; line-height: 1.15; }
 .call-card.small.long .call-resp { font-size: 1.05rem; }
+
+/* Update-Hinweis */
+.update-banner { padding: 10px 16px 0; max-width: 1100px; width: 100%; margin: 0 auto; }
+.update-inner { background: #ecfdf5; border: 2px solid #059669; color: #064e3b; border-radius: 14px; padding: 12px 14px; }
+.update-inner ul { margin: 6px 0 8px; padding-left: 1.2rem; font-size: .95rem; }
+@media (prefers-color-scheme: dark) { .update-inner { background: #052e22; color: #a7f3d0; } }
+@media (min-width: 900px) { .update-banner { grid-column: 1 / -1; } }
