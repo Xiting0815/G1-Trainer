@@ -84,7 +84,7 @@
   const RITUALS = {
     aufbau: {
       title: 'Freies Training & Aufbau',
-      text: 'Freies Training: Die Kinder kommen an, laufen und toben – jedes Kind mit Ball. Trainer bauen währenddessen die 3 Stationen auf.',
+      text: 'Freies Training: Die Kinder kommen an, laufen und toben – jedes Kind mit Ball. Währenddessen werden die Stationen aufgebaut.',
       tips: ['Eltern beim Aufbau einbinden.', 'Jedes Kind beim Ankommen mit Namen begrüßen.'],
     },
     begruessung: {
@@ -94,7 +94,7 @@
     },
     trinken: {
       title: 'Trinkpause',
-      text: 'Alle trinken etwas, kurz verschnaufen (DFB: in Spielphasen alle 5–6 Minuten kurz trinken/wechseln). Lob für die Gruppe und Vorfreude auf das nächste Spiel wecken.',
+      text: 'Alle trinken etwas, kurz verschnaufen (DFB: in Spielphasen alle 5–6 Minuten kurz trinken/wechseln). Die Gruppe loben und Vorfreude auf das nächste Spiel wecken.',
       tips: ['Währenddessen nächste Station aufbauen (Eltern einbinden).', 'Kinder fragen, was ihnen bisher am meisten Spaß gemacht hat.'],
     },
     freispiel: {
@@ -105,7 +105,7 @@
     verabschiedung: {
       title: 'Abschlusskreis & Ruf',
       text: 'Kreis bilden: Was war heute toll? Jedes Kind abklatschen, dann gemeinsam rufen.',
-      tips: ['Jedes Kind individuell loben.', 'Gemeinsam Material einsammeln – das macht Kindern Spaß.'],
+      tips: ['Jedes Kind einzeln loben.', 'Gemeinsam Material einsammeln – das macht Kindern Spaß.'],
     },
   };
 

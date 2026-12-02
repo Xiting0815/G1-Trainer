@@ -90,7 +90,7 @@
     if (!b || !BLOCK_TYPES.includes(b.type)) return null;
     return {
       type: b.type,
-      label: str(b.label, 80),
+      label: str(b.label, 80).replace(/[<>"'`&]/g, ''),
       minutes: int(b.minutes, 1, 120) || 5,
       phase: ['aufwaermen', 'hauptteil', 'abschluss'].includes(b.phase) ? b.phase : null,
       key: ['aufbau', 'begruessung', 'trinken', 'verabschiedung', 'freispiel'].includes(b.key) ? b.key : null,
@@ -124,7 +124,7 @@
       funinoPlay: exId(p.funinoPlay),
       blocks,
       setupDone: p.setupDone && typeof p.setupDone === 'object' ? Object.fromEntries(Object.entries(p.setupDone).filter(([k]) => /^[a-z0-9]{1,4}$/.test(k)).map(([k, v]) => [k, !!v])) : {},
-      groupOverride: Array.isArray(p.groupOverride) ? p.groupOverride.slice(0, 3).map((g) => ids(g) || []) : null,
+      groupOverride: Array.isArray(p.groupOverride) && p.groupOverride.length === 3 ? p.groupOverride.map((g) => ids(g) || []) : null,
       rating: int(p.rating, 0, 4) || 0,
       note: str(p.note, 2000),
     };
@@ -233,6 +233,9 @@
   function backup() {
     try { localStorage.setItem(BAK, JSON.stringify(Object.assign({ backupAt: new Date().toISOString() }, state))); return true; } catch (e) { return false; }
   }
+  function requireBackup() {
+    if (!backup()) throw new Error('Sicherung konnte nicht angelegt werden (Speicher voll?). Bitte zuerst unter „Mehr“ eine Sicherungsdatei erstellen.');
+  }
   function hasBackup() { try { return !!localStorage.getItem(BAK); } catch (e) { return false; } }
   function backupInfo() { try { const b = JSON.parse(localStorage.getItem(BAK)); return b && b.backupAt; } catch (e) { return null; } }
   function restoreBackup() {
@@ -249,9 +252,13 @@
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
 
-  function exportJSON() {
+  // Zeitpunkt der letzten vollständigen Sicherungsdatei – erst nach erfolgreichem Teilen/Download setzen
+  function markExported() {
     state.settings.lastExport = new Date().toISOString();
     save();
+  }
+
+  function exportJSON() {
     const ids = new Set(state.kids.map((k) => k.id));
     const ph = Object.fromEntries(Object.entries(loadPhotos()).filter(([id]) => ids.has(id)));
     return JSON.stringify(Object.assign({ type: 'g1-backup', exportedAt: new Date().toISOString() }, state, { photos: ph }), null, 2);
@@ -261,8 +268,6 @@
   const KIDS_TYPE = 'g1-kinderliste';
 
   function exportKidsJSON() {
-    state.settings.lastExport = new Date().toISOString();
-    save();
     return JSON.stringify({
       type: KIDS_TYPE, version: 2, exportedAt: new Date().toISOString(),
       kids: state.kids.map((k) => ({
@@ -321,11 +326,11 @@
 
   function importJSON(text) {
     const data = JSON.parse(text);
-    if (isKidsFile(data)) { backup(); return mergeKids(data); }
+    if (isKidsFile(data)) { requireBackup(); return mergeKids(data); }
     if (!data || !Array.isArray(data.kids) || !Array.isArray(data.sessions)) {
       throw new Error('Datei ist kein G1-Trainer-Export.');
     }
-    backup();
+    requireBackup();
     state = normState(data);
     save();
     importPhotos(data.photos);
@@ -333,9 +338,11 @@
   }
 
   function reset() {
-    backup();
+    requireBackup();
     state = normState(null);
     save();
+    photos = {};
+    try { localStorage.removeItem(PHOTOS); } catch (e) { /* */ }
     return state;
   }
 
@@ -361,7 +368,7 @@
   Object.assign(api, {
     KEY, AREAS, AREA_KEYS, MATERIAL,
     load, save, uid, exportJSON, exportKidsJSON, importJSON, isKidsFile, reset,
-    backup, hasBackup, backupInfo, restoreBackup, setRatings, normKid, requestPersist, getPhoto, setPhoto,
+    backup, hasBackup, backupInfo, restoreBackup, setRatings, markExported, normKid, requestPersist, getPhoto, setPhoto,
   });
   Object.defineProperty(api, 'state', { get: () => state });
   Object.defineProperty(api, 'loadProblem', { get: () => loadProblem });

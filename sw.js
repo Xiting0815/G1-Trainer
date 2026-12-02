@@ -1,5 +1,9 @@
-/* Service Worker: macht die App offline nutzbar. Bei Änderungen VERSION erhöhen. */
-const VERSION = 'g1-trainer-v13';
+/* Service Worker: macht die App offline nutzbar.
+ * Jede Version lädt ALLE Dateien vorab (frisch vom Server) und liefert danach nur aus ihrem eigenen Cache.
+ * So können sich alte und neue Dateien nie mischen (wichtig bei schwachem Hallen-WLAN).
+ * Bei Änderungen an einer Datei: VERSION erhöhen – dann installiert sich die neue Version im Hintergrund
+ * und gilt ab dem nächsten Öffnen der App. */
+const VERSION = 'g1-trainer-v14';
 const ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/app.js', './js/store.js', './js/generator.js', './js/animator.js', './js/keepawake.js', './js/dfb-info.js',
@@ -7,25 +11,26 @@ const ASSETS = [
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
 ];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(ASSETS.map((a) => c.add(a).catch(() => {})))).then(() => self.skipWaiting()));
+  // Schlägt eine Datei fehl, bricht die Installation ab und die bisherige Version bleibt aktiv
+  e.waitUntil(caches.open(VERSION)
+    .then((c) => c.addAll(ASSETS.map((a) => new Request(a, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// Network-first mit 3 s Timeout (schwaches Hallen-WLAN), nur erfolgreiche Antworten cachen
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; });
+    const hit = await cache.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await cache.match('./index.html') : null);
+    if (hit) return hit;
     try {
-      if (!cached) return await net;
-      return await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]);
+      const res = await fetch(req);
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
     } catch (err) {
-      if (cached) return cached;
-      if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
       return Response.error();
     }
   })());

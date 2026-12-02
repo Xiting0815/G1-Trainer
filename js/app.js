@@ -143,9 +143,26 @@
 
   function mountAnims(root, bucket) {
     if (!window.Animator) return;
+    // data-lazy: erst bauen, wenn die Karte in die Nähe des Bildschirms kommt (lange Übungsliste)
+    const lazy = [...root.querySelectorAll('[data-anim][data-lazy]')];
+    if (lazy.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        mountOne(en.target, bucket);
+      }), { rootMargin: '300px 0px' });
+      lazy.forEach((el) => io.observe(el));
+      bucket.push({ destroy: () => io.disconnect() });
+    }
     root.querySelectorAll('[data-anim]').forEach((el) => {
+      if (el.dataset.lazy && 'IntersectionObserver' in window) return;
+      mountOne(el, bucket);
+    });
+  }
+  function mountOne(el, bucket) {
+    {
       const ex = EX[el.dataset.anim];
-      if (!ex) return;
+      if (!ex || el._ctrl) return;
       try {
         const ctrl = Animator.create(el, ex.animation, { autoplay: el.dataset.auto === '1', speed: 1 });
         el._ctrl = ctrl;
@@ -153,7 +170,7 @@
       } catch (e) {
         console.warn('Animation fehlgeschlagen', ex.id, e);
       }
-    });
+    }
   }
 
   function destroyAll(bucket) {
@@ -308,7 +325,7 @@
           <div class="row" style="gap:6px"><b>${fmtDay(p.day)}</b><span class="small muted">· ${relDay(p.day)}</span></div>
           <div class="row" style="gap:6px;margin-top:2px"><span class="tag ${p.venue}">${VENUES[p.venue]} · ${planMinutes(p)}′</span>${att}</div>
           <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px">${esc(names.join(' · '))}</div>
-          ${past ? '<div class="small" style="color:var(--warn)">⚠️ Noch nicht abgeschlossen</div>' : ''}
+          ${past ? '<div class="small" style="color:var(--warn)">⚠️ Noch nicht abgeschlossen – öffnen und abschließen</div>' : ''}
         </div>
         <span style="font-size:1.4rem;color:var(--muted)">›</span>
       </div>`;
@@ -319,16 +336,16 @@
     return `
       ${resume}
       <div class="row" style="margin-bottom:12px"><h1 style="margin:0">Training</h1><span class="spacer"></span>
-        ${state.sessions.length ? '<button class="btn" data-act="reuse-last" title="Letztes Training wiederverwenden">♻️ Wie letztes Mal</button>' : ''}
+        ${state.sessions.length ? '<button class="btn" data-act="reuse-last" title="Letztes Training wiederverwenden">♻️ Letztes Training nochmal planen</button>' : ''}
         <button class="btn btn-primary" data-act="plan-new">＋ Planen</button></div>
-      ${exportDue() ? `<div class="card small" style="border-left:6px solid var(--warn)">💾 <b>Sicherung empfohlen:</b> ${state.settings.lastExport ? 'letzte vor ' + Math.round((Date.now() - Date.parse(state.settings.lastExport)) / 86400000) + ' Tagen' : 'noch nie gesichert'}. Deine Daten liegen nur auf diesem Handy.
+      ${exportDue() ? `<div class="card small" style="border-left:6px solid var(--warn)">💾 <b>Sicherungsdatei empfohlen:</b> ${state.settings.lastExport ? 'letzte vor ' + Math.round((Date.now() - Date.parse(state.settings.lastExport)) / 86400000) + ' Tagen' : 'noch nie gesichert'}. Deine Daten liegen nur auf diesem Gerät.
         <div style="margin-top:6px"><button class="btn btn-sm" data-act="export">⬇️ Jetzt sichern / teilen</button></div></div>` : ''}
       ${list.length ? `<h3>Geplante Trainings</h3>${cards}` : `
         <div class="card empty"><div class="big">📅</div>
           <p>Noch kein Training geplant.<br>Plane dein nächstes Training im Voraus – dann weißt du, was du aufbauen musst.</p>
           <button class="btn btn-primary" data-act="plan-new">Nächstes Training planen</button></div>`}
       ${state.sessions.length ? '' : `<div class="card small muted" style="margin-top:14px">
-        <b>So funktioniert's:</b> 1. Training im Voraus planen (Datum, Ort, Schwerpunkt) → 2. Übungen und Materialliste ansehen, bei Bedarf tauschen →
+        <b>So funktioniert's:</b> 1. Training im Voraus planen (Datum, Ort, Schwerpunkt) → 2. Übungen und „Mitnehmen“-Liste ansehen, bei Bedarf tauschen →
         3. Am Trainingstag öffnen, <b>Anwesenheit abhaken</b> und den Timer starten → 4. Abschließen, dann landet es im Verlauf.
       </div>`}`;
   }
@@ -354,7 +371,7 @@
           <span class="small muted">${fmtDay(ui.newDay, true)} · ${relDay(ui.newDay)}${state.planned.some((p) => p.day === ui.newDay) ? ' · <b style="color:var(--warn)">an diesem Tag ist schon ein Training geplant</b>' : ''}</span></div>
       </div>
       <div class="card">
-        <h3>Wo trainiert ihr?</h3>
+        <h3>Wo ist das Training?</h3>
         <div class="seg" role="tablist">
           <button class="${ui.venue === 'halle' ? 'on' : ''}" data-venue="halle">🏟️ Halle<span class="seg-sub">${tplH.minutes} Minuten</span></button>
           <button class="${ui.venue === 'draussen' ? 'on' : ''}" data-venue="draussen">🌳 Draußen<span class="seg-sub">${tplD.minutes} Minuten</span></button>
@@ -383,7 +400,7 @@
       </div>
       <div class="card">
         <h3>🧺 Welches Material ist da?</h3>
-        <p class="small muted">Es werden nur Übungen vorgeschlagen, für die alles hier Ausgewählte reicht. Vorauswahl änderst du unter „Mehr“.</p>
+        <p class="small muted">Vorgeschlagen werden nur Übungen, für die das ausgewählte Material reicht. Die Vorauswahl änderst du unter „Mehr“.</p>
         ${materialChips(ui.material, 'data-pmat')}
         ${['baelle', 'huetchen'].filter((m) => !ui.material.has(m)).map((m) => `<p class="small" style="color:var(--warn);margin-top:8px">⚠️ Ohne ${MAT[m]} gibt es kaum passende Übungen.</p>`).join('')}
       </div>
@@ -395,7 +412,7 @@
              <div class="field" style="max-width:220px;margin:0"><input class="input" id="guestCount" type="number" min="1" max="30" value="${ui.guestCount}"></div>`}
       </div>
       <button class="btn btn-primary btn-big" data-act="generate">⚽ Training vorschlagen</button>
-      <p class="small muted" style="text-align:center;margin-top:10px">${ACTIVE_EX.length} Übungen in der Bibliothek · Aufbau nach DFB-Empfehlungen für Bambini</p>
+      <p class="small muted" style="text-align:center;margin-top:10px">${ACTIVE_EX.length} Übungen in der Bibliothek · Ablauf nach DFB-Empfehlungen für Bambini</p>
     `;
   }
 
@@ -498,8 +515,8 @@
       ${GROUPS.map((G, g) => `<tr><th><span class="grp grp-${G.key}">${G.key}</span></th>${[1, 2, 3].map((r) => { const si = stationOf(g, r); return `<td class="st-c st-${si + 1}">${ST_NUM[si]}</td>`; }).join('')}</tr>`).join('')}
     </table>
     <div class="grp-list">${GROUPS.map((G, g) => `<div><span class="grp grp-${G.key} sm">${G.key}</span> ${groups[g].length ? groups[g].map((k) => `<button class="chip chip-sm" data-move-kid="${k.id}">${avSm(k)}${esc(k.name.split(' ')[0])}</button>`).join(' ') : '<span class="muted small">–</span>'}</div>`).join('')}</div>
-    <div class="row small muted" style="margin-top:6px"><span style="flex:1">Kind antippen = in nächste Gruppe schieben.</span>${plan.groupOverride ? '<button class="btn btn-sm" data-act="groups-reset">🔀 Automatisch</button>' : ''}</div>
-    <p class="small muted" style="margin:6px 0 0">Gruppen nach Jahrgang & Leistungsstand (DFB: Teams nach Entwicklungsstand). ${plan.attendees ? '' : 'Vorläufig – nach dem Abhaken der Anwesenheit aktualisiert.'}</p>`;
+    <div class="row small muted" style="margin-top:6px"><span style="flex:1">Kind antippen = in nächste Gruppe schieben.</span>${plan.groupOverride ? '<button class="btn btn-sm" data-act="groups-reset">🔀 Wieder automatisch einteilen</button>' : ''}</div>
+    <p class="small muted" style="margin:6px 0 0">Gruppen nach Jahrgang & Leistungsstand (DFB: Gruppen nach Entwicklungsstand). ${plan.attendees ? '' : 'Vorläufig – nach dem Abhaken der Anwesenheit aktualisiert.'}</p>`;
   }
 
   function stationCard(plan, ex, i, opts) {
@@ -537,7 +554,7 @@
   function coachCalls(ex) {
     const calls = (ex && ex.calls) || (state.settings.spreadFocus !== false && ex && ex.funino ? Generator.SPREAD_CALLS : null);
     if (!calls) return '';
-    return `<div class="calls-card"><b>📣 Reinrufen</b><div class="calls">${calls.map((c) => `<span>„${esc(c)}“</span>`).join('')}</div></div>`;
+    return `<div class="calls-card"><b>📣 Coaching-Rufe</b><div class="calls">${calls.map((c) => `<span>„${esc(c)}“</span>`).join('')}</div></div>`;
   }
   const spreadPill = (ex) => (ex && ex.spread ? '<span class="phase-pill spread">↔️ Verteilen</span>' : '');
 
@@ -640,18 +657,18 @@
       <div class="card">
         <div class="timeline">${timeline}</div>
         <div class="tl-legend"><span>0′</span><span>${solo ? `1 Station ${stB ? stB.minutes : ''}′ + Funino` : `3 Stationen à ${stB ? stB.minutes : ''}′ + Funino`}</span><span>${planMinutes(plan)}′</span></div>
-        <details class="plan-lines"><summary class="small" style="font-weight:700;margin-top:8px">Ablauf mit Uhrzeiten</summary>${lines}</details>
+        <details class="plan-lines"><summary class="small" style="font-weight:700;margin-top:8px">Ablauf (Minute ab Start)</summary>${lines}</details>
       </div>
 
       <div class="card pack-card">
         <div class="row"><b style="flex:1">🧺 Mitnehmen</b><span class="small muted">für ${planCount(plan)} Kinder</span></div>
-        <div class="pack">${pack.map(([m, v]) => `<span>${MAT_ICON[m] || ''} <b>${v}</b> ${esc(MAT[m] || m)}</span>`).join('')}<span>🎽 Leibchen-Farben für Teams</span></div>
+        <div class="pack">${pack.map(([m, v]) => `<span>${MAT_ICON[m] || ''} <b>${v}</b> ${esc(MAT[m] || m)}</span>`).join('')}<span>🎽 Leibchen für die Gruppen</span></div>
       </div>
       ${bdays.length ? `<div class="card small">🎂 ${bdays.map((x) => `<b>${esc(x.k.name.split(' ')[0])}</b> wird ${x.age} (${x.b.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })})`).join(' · ')} – Geburtstagsständchen im Abschlusskreis?</div>` : ''}
       ${watch.length ? `<div class="card small">👀 <b>Heute im Blick:</b> ${watch.map((k) => `<button class="chip" data-kid="${k.id}">${esc(k.name.split(' ')[0])}${k.ratings ? '' : ' ⭐'}</button>`).join(' ')}
         <div class="muted" style="margin-top:4px">${watch.some((k) => !k.ratings) ? 'Noch nicht bewertet – heute beobachten und beim Abschließen kurz bewerten.' : 'Am längsten nicht bewertet.'}</div></div>` : ''}
       ${conflicts ? `<div class="card" style="border:2px solid var(--danger)"><b style="color:var(--danger)">⚠️ ${conflicts} Übung(en) brauchen Material, das nicht da ist.</b>
-        <div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-act="fix-mat">Passend ersetzen</button></div></div>` : ''}
+        <div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-act="fix-mat">Diese Übungen ersetzen</button></div></div>` : ''}
 
       ${warmIdx >= 0 ? `<div class="card" style="border:2px solid var(--primary-2)"><b>Älterer Ablauf mit Aufwärmübung.</b><p class="small" style="margin:4px 0 8px">Neu: freies Training während des Aufbaus, danach direkt Stationen (längere Stationszeiten).</p>
         <button class="btn btn-primary btn-sm" data-act="regen-keep">Auf neuen Ablauf umstellen (Stationen bleiben)</button></div>
@@ -664,7 +681,7 @@
       ${funinoCard(plan, 'learn')}
       ${funinoCard(plan, 'play')}
       <details class="card"><summary style="font-weight:700;cursor:pointer">🥅 Funino-Regeln</summary>${funinoRules()}</details>
-      <p class="small muted">Bei mehr als 6 Kindern: 3 gegen 3, die anderen warten als Wechselkinder an der Seitenlinie (mit Ball-Aufgabe) und kommen nach jedem Tor rein.</p>
+      <p class="small muted">Bei mehr als 6 Kindern: 3 gegen 3, die anderen üben als Wechselkinder an der Seitenlinie mit Ball und kommen nach jedem Tor rein.</p>
       ` : `
       <h2 class="sec-h">🔁 3 Stationen <span class="muted small">Gruppen wechseln</span></h2>
       ${plan.stations.map((id, i) => stationCard(plan, EX[id], i)).join('')}
@@ -683,7 +700,7 @@
         <summary style="font-weight:700;cursor:pointer">📣 Rufe</summary>
         <div class="grid grid-2" style="margin-top:10px">
           ${startB ? `<div><div class="small muted" style="margin-bottom:4px">Begrüßung</div>${callCard(chantStart(), true)}</div>` : ''}
-          ${endB ? `<div><div class="small muted" style="margin-bottom:4px">Abschluss</div>${callCard(chantEnd(), true)}</div>` : ''}
+          ${endB ? `<div><div class="small muted" style="margin-bottom:4px">Abschlusskreis</div>${callCard(chantEnd(), true)}</div>` : ''}
         </div>
       </details>
 
@@ -693,7 +710,7 @@
       <div class="card" style="${!plan.attendees && isToday ? 'border:2px solid var(--primary-2)' : ''}">
         <div class="row">
           <div style="flex:1"><h3 style="margin:0">👥 Anwesenheit</h3>
-            <div class="small muted">${plan.attendees ? `<b style="color:var(--ok)">${plan.attendees.length} von ${kidsTotal} da</b>` : (isToday ? 'Heute ist Training – hake ab, wer da ist.' : 'Wird am Trainingstag abgehakt.')}</div></div>
+            <div class="small muted">${plan.attendees ? `<b style="color:var(--ok)">${plan.attendees.length} von ${kidsTotal} da</b>` : (isToday ? (plan.day < todayIso() ? 'Noch offen – hake ab, wer da war.' : 'Hake ab, wer da ist.') : 'Wird am Trainingstag abgehakt.')}</div></div>
           <button class="btn ${!plan.attendees && isToday ? 'btn-primary' : ''}" data-act="attendance">${plan.attendees ? 'Ändern' : 'Abhaken'}</button>
         </div>
         <div class="row" style="margin-top:12px"><span class="small" style="flex:1">${solo ? '🧍 Du trainierst allein: 1 Station + Funino.' : '🧍🧍 Ihr seid zu zweit: 3 Stationen + Funino.'}</span>
@@ -705,7 +722,7 @@
         ${materialChips(mat, 'data-plmat')}
       </details>
       <div class="row" style="margin-bottom:14px">
-        <button class="btn" data-act="regen">🔄 Alle Übungen neu</button><span class="spacer"></span>
+        <button class="btn" data-act="regen">🔄 Alle Übungen neu vorschlagen</button><span class="spacer"></span>
         <button class="btn btn-danger" data-act="plan-delete">Löschen</button>
       </div>
       <button class="btn btn-big" data-act="finish">✅ Training abschließen & speichern</button>
@@ -779,13 +796,13 @@
           <summary style="font-weight:700;cursor:pointer">🧺 Verfügbares Material (${mat.size}/${Store.MATERIAL.length})</summary>
           <p class="small muted" style="margin:8px 0">Antippen zum Ändern – Übungen, für die dann etwas fehlt, werden automatisch ersetzt.</p>
           ${materialChips(mat, 'data-plmat')}
-          ${conflicts ? `<p class="small" style="color:var(--danger);margin-top:10px">⚠️ ${conflicts} Übung(en) brauchen Material, das nicht da ist.</p><button class="btn btn-primary btn-sm" data-act="fix-mat">Passend ersetzen</button>` : ''}
+          ${conflicts ? `<p class="small" style="color:var(--danger);margin-top:10px">⚠️ ${conflicts} Übung(en) brauchen Material, das nicht da ist.</p><button class="btn btn-primary btn-sm" data-act="fix-mat">Diese Übungen ersetzen</button>` : ''}
         </details>`;
       })()}
       <div class="card" style="${!plan.attendees && isToday ? 'border:2px solid var(--primary-2)' : ''}">
         <div class="row">
           <div style="flex:1"><h3 style="margin:0">👥 Anwesenheit</h3>
-            <div class="small muted">${plan.attendees ? `<b style="color:var(--ok)">${plan.attendees.length} von ${total} da</b>` : (isToday ? 'Heute ist Training – hake ab, wer da ist.' : 'Wird am Trainingstag abgehakt.')}</div></div>
+            <div class="small muted">${plan.attendees ? `<b style="color:var(--ok)">${plan.attendees.length} von ${total} da</b>` : (isToday ? (plan.day < todayIso() ? 'Noch offen – hake ab, wer da war.' : 'Hake ab, wer da ist.') : 'Wird am Trainingstag abgehakt.')}</div></div>
           <button class="btn ${!plan.attendees && isToday ? 'btn-primary' : ''}" data-act="attendance">${plan.attendees ? 'Ändern' : 'Abhaken'}</button>
         </div>
       </div>
@@ -911,7 +928,7 @@
         <div class="field" style="margin-top:10px"><input class="input" id="aNewName" placeholder="Vorname Nachname" autocomplete="off"></div>
         <div class="row" style="flex-wrap:nowrap">
           <select class="input" id="aNewYear" style="flex:1"><option value="">Jahrgang …</option>${Array.from({ length: 9 }, (_, i) => new Date().getFullYear() - 2 - i).map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
-          <div class="seg" id="aNewElig" style="flex:1.4"><button type="button" data-elig="1">✅ spielb.</button><button type="button" data-elig="0">⛔ nicht</button></div>
+          <div class="seg" id="aNewElig" style="flex:1.4"><button type="button" data-elig="1">✅ spielberechtigt</button><button type="button" data-elig="0">⛔ nicht spielberechtigt</button></div>
         </div>
         <button class="btn" id="aNewAdd" style="margin-top:10px;width:100%">＋ Hinzufügen & als anwesend abhaken</button>
       </details>
@@ -954,7 +971,9 @@
         openAttendance(plan, finishAfter, onDone);
       });
       root.querySelector('#aDone').addEventListener('click', () => {
-        plan.attendees = [...set]; save(); closeModal();
+        plan.attendees = [...set];
+        if (plan.groupOverride) plan.groupOverride = planGroups(plan).map((g) => g.map((k) => k.id)); // neue Kinder in die kleinste Gruppe
+        save(); closeModal();
         if (finishAfter) openFinish(plan); else if (onDone) onDone(); else rerender();
       });
       root.querySelector('#aCount').textContent = `${set.size} von ${kids.length} da`;
@@ -980,7 +999,7 @@
       <div class="field" style="margin-top:10px"><input class="input" id="fNote" placeholder="Notiz zum Training (optional)" value="${esc(plan.note || '')}"></div>
       ${kids.length ? `<details ${unrated.length ? 'open' : ''} class="card" style="padding:12px">
         <summary style="font-weight:700;cursor:pointer">⭐ Kinder kurz bewerten <span class="small muted">(optional${unrated.length ? `, ${unrated.length} noch nie bewertet` : ''})</span></summary>
-        <p class="small muted">Nur antippen, wo dir heute etwas aufgefallen ist. Wird sofort gespeichert und als Entwicklung festgehalten.</p>
+        <p class="small muted">Nur antippen, wo dir heute etwas aufgefallen ist. Wird sofort gespeichert und im Kinderprofil als Entwicklung angezeigt.</p>
         ${kids.map((k) => `<div class="rate-card"><div class="row">${avSm(k)}<b style="flex:1">${esc(k.name)}</b>${!k.ratings ? '<span class="tag unrated">neu</span>' : ''}</div>
           ${AREAS.map((a) => `<div class="rate-row"><span>${a.icon} ${a.label}</span>${rateDots(k, a.key)}</div>`).join('')}
           <input class="input input-sm" data-knote="${k.id}" placeholder="Notiz zu ${esc(k.name.split(' ')[0])} (optional)"></div>`).join('')}
@@ -1076,7 +1095,7 @@
       <details class="card">
         <summary class="card-head" style="cursor:pointer;margin:0"><h3 style="margin:0">📊 Mannschaft im Schnitt</h3><span class="tag">📶 ${LEVEL[Generator.targetLevel(avg)]}</span></summary>
         ${AREAS.map((a) => `<div class="area-row"><span>${a.icon} ${a.label}</span><div class="bar"><i style="width:${(avg[a.key] / 5) * 100}%"></i></div><b>${avg[a.key].toFixed(1)}</b></div>`).join('')}
-        <p class="small muted" style="margin:8px 0 0">Größtes Potenzial: <b>${AREAS.find((a) => a.key === Generator.weakestArea(avg)).label}</b> (aus ${rated.length} bewerteten Kindern) – darauf legt der automatische Vorschlag den Schwerpunkt.</p>
+        <p class="small muted" style="margin:8px 0 0">Schwächster Bereich: <b>${AREAS.find((a) => a.key === Generator.weakestArea(avg)).label}</b> (aus ${rated.length} bewerteten Kindern) – darauf legt der automatische Vorschlag den Schwerpunkt.</p>
       </details>` : '';
     const groups = [];
     yearsOf(kids).forEach((y) => groups.push([`Jahrgang ${y}`, kids.filter((k) => yearOf(k) === y)]));
@@ -1086,7 +1105,7 @@
     const chips = allKids.length ? `<div class="chips chip-scroll" style="margin-bottom:12px">
         <button class="chip ${ui.kidElig === 'alle' ? 'on' : ''}" data-kid-elig="alle">Alle (${allKids.length})</button>
         <button class="chip ${ui.kidElig === 'ja' ? 'on' : ''}" data-kid-elig="ja">✅ Spielberechtigt (${nElig})</button>
-        <button class="chip ${ui.kidElig === 'nein' ? 'on' : ''}" data-kid-elig="nein">⛔ Nicht (${allKids.length - nElig})</button>
+        <button class="chip ${ui.kidElig === 'nein' ? 'on' : ''}" data-kid-elig="nein">⛔ Nicht spielberechtigt (${allKids.length - nElig})</button>
         ${nUnrated ? `<button class="chip ${ui.kidElig === 'unrated' ? 'on' : ''}" data-kid-elig="unrated">⭐ Nicht bewertet (${nUnrated})</button>` : ''}</div>` : '';
     return `
       <div class="row" style="margin-bottom:12px"><h1 style="margin:0">Kinder</h1><span class="spacer"></span>
@@ -1148,7 +1167,7 @@
         ${sc[a.key] ? `<details class="small muted"><summary>Woran erkenne ich die Stufe?</summary><p style="margin:6px 0 0">1: ${esc(sc[a.key][1])}<br>3: ${esc(sc[a.key][3])}<br>5: ${esc(sc[a.key][5])}</p></details>` : ''}</div>`).join('')}
       <h3 style="margin-top:16px">📝 Notizen</h3>
       <div class="row" style="flex-wrap:nowrap"><input class="input" id="kNewNote" placeholder="z. B. hat heute zum ersten Mal ein Tor geschossen" autocomplete="off"><button class="btn" id="kAddNote">＋</button></div>
-      <div id="kNotes">${notes.map((n) => `<div class="note-item"><span class="small muted">${fmtDate(n.date, { day: '2-digit', month: '2-digit', year: '2-digit' })}</span> ${esc(n.text)}</div>`).join('')}
+      <div id="kNotes">${notes.map((n) => `<div class="note-item"><span class="small muted">${fmtDate(n.date, { day: '2-digit', month: '2-digit', year: 'numeric' })}</span> ${esc(n.text)}</div>`).join('')}
         ${k.note ? `<div class="note-item"><span class="small muted">Allgemein</span> ${esc(k.note)}</div>` : ''}</div>
       <div class="row" style="margin-top:16px"><button class="btn" id="kEdit">✏️ Daten bearbeiten</button><span class="spacer"></span><button class="btn btn-primary" data-close>Fertig</button></div>
     `, (root) => {
@@ -1222,7 +1241,7 @@
       if (isNew) setTimeout(() => root.querySelector('#kName').focus(), 100);
       const del = root.querySelector('#kDel');
       if (del) del.addEventListener('click', () => {
-        if (!confirm(`${k.name} wirklich löschen? (Tipp: „aktiv“ abwählen behält den Verlauf.)`)) return;
+        if (!confirm(`${k.name} endgültig löschen (mit Foto)? Nur ausblenden: Abbrechen und Häkchen bei „aktiv im Team“ entfernen – dann bleibt der Verlauf.`)) return;
         state.kids = state.kids.filter((x) => x.id !== k.id);
         Store.setPhoto(k.id, null);
         save(); closeModal(); rerender(); toast('Gelöscht');
@@ -1231,7 +1250,7 @@
         e.preventDefault();
         k.name = root.querySelector('#kName').value.trim().slice(0, 80);
         if (!k.name) return;
-        if (!yearSel.value) { alert('Bitte den Jahrgang auswählen.'); return; }
+        if (!yearSel.value) { alert('Bitte den Jahrgang wählen.'); return; }
         if (elig === null) { alert('Bitte auswählen, ob das Kind spielberechtigt ist.'); return; }
         k.birthdate = birth.value || '';
         k.year = +yearSel.value;
@@ -1266,7 +1285,7 @@
     const pill = { aufwaermen: 'warm', hauptteil: 'station', abschluss: 'final' };
     return `<div class="ex-list">${list.map((e) => `
       <div class="ex-row ph-${e.phase}" data-ex="${e.id}">
-        ${animBox(e, false)}
+        ${animBox(e, false).replace('<div class="anim"', '<div class="anim" data-lazy="1"')}
         <div style="min-width:0">
           <h3>${esc(e.name)}</h3>
           <p class="st-short">${esc(exShort(e))}</p>
@@ -1391,12 +1410,12 @@
     if (!s) return;
     const names = s.attendees.map((a) => (kidById(a) || {}).name).filter(Boolean).sort((a, b) => a.localeCompare(b, 'de'));
     openModal(`
-      <h2>${VENUES[s.venue]}-Training</h2>
+      <h2>Training · ${VENUES[s.venue]}</h2>
       <p class="muted">${fmtDate(s.date)} · ${planMinutes(s)} Minuten</p>
       <h3>Wie war's?</h3>
       <div class="smileys" id="sRate">${SMILEYS.map(([v, e]) => `<button data-rate="${v}" class="${s.rating === v ? 'on' : ''}">${e}</button>`).join('')}</div>
       <div class="field" style="margin-top:12px"><label for="sNote">Notiz zum Training</label>
-        <textarea class="input" id="sNote" placeholder="Was lief gut, was nehme ich mir vor?">${esc(s.note)}</textarea></div>
+        <textarea class="input" id="sNote" placeholder="Was lief gut, was nimmst du dir vor?">${esc(s.note)}</textarea></div>
       <h3>Anwesend (${names.length || s.count || 0})</h3>
       <p class="small">${names.length ? esc(names.join(', ')) : '<span class="muted">keine Liste</span>'}</p>
       <h3>Ablauf</h3>
@@ -1407,7 +1426,7 @@
       }).join('')}</ul>
       <div class="row" style="margin-top:12px">
         <button class="btn btn-danger" id="sDel">Löschen</button><span class="spacer"></span>
-        <button class="btn" id="sReuse">♻️ Nochmal verwenden</button>
+        <button class="btn" id="sReuse">♻️ Nochmal planen</button>
       </div>`, (root) => {
       root.querySelector('#sRate').addEventListener('click', (e) => {
         const b = e.target.closest('[data-rate]'); if (!b) return;
@@ -1444,14 +1463,14 @@
         </div>
       </div>
       <div class="card">
-        <h3>📣 Sprüche</h3>
+        <h3>📣 Rufe</h3>
         <div class="field"><label for="sChantStart">Begrüßung</label><textarea class="input" id="sChantStart" style="min-height:60px">${esc(chantStart())}</textarea></div>
-        <div class="field" style="margin:0"><label for="sChantEnd">Abschluss</label><textarea class="input" id="sChantEnd" style="min-height:80px">${esc(chantEnd())}</textarea>
+        <div class="field" style="margin:0"><label for="sChantEnd">Abschlusskreis</label><textarea class="input" id="sChantEnd" style="min-height:80px">${esc(chantEnd())}</textarea>
           <span class="small muted">Tipp: Jede Zeile wird im Timer groß als eigene Zeile angezeigt.</span></div>
       </div>
       <div class="card">
         <h3>Standard-Material</h3>
-        <p class="small muted">Vorauswahl beim Planen. Pro Training kannst du das Material beim Planen noch anpassen.</p>
+        <p class="small muted">Vorauswahl beim Planen – pro Training noch änderbar.</p>
         <div class="chips">${Store.MATERIAL.map((m) => `<button class="chip ${st.material.includes(m.key) ? 'on' : ''}" data-mat="${m.key}">${m.label}</button>`).join('')}</div>
         <div class="field" style="margin-top:14px;max-width:260px"><label for="sDay">Fester Trainingstag (für neue Planungen)</label>
           <select class="input" id="sDay">${WEEKDAYS.map((d, i) => `<option value="${i}" ${(state.settings.trainingDay == null ? 3 : +state.settings.trainingDay) === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
@@ -1473,7 +1492,7 @@
           <button class="btn btn-danger" data-act="reset">Alles löschen</button>
         </div>
         ${Store.hasBackup() ? `<p class="small" style="margin-top:10px">↩️ Automatische Sicherung vom ${Store.backupInfo() ? fmtDate(Store.backupInfo(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + new Date(Store.backupInfo()).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '–'} (vor dem letzten Import/Löschen) <button class="btn btn-sm" data-act="restore-backup">Wiederherstellen</button></p>` : ''}
-        <p class="small muted" style="margin-top:10px">Letzte Sicherung: ${state.settings.lastExport ? fmtDate(state.settings.lastExport, { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'noch nie'} · ${state.kids.length} Kinder · ${state.planned.length} geplant · ${state.sessions.length} Trainings · ${state.favorites.length} Favoriten</p>
+        <p class="small muted" style="margin-top:10px">Letzte Sicherungsdatei: ${state.settings.lastExport ? fmtDate(state.settings.lastExport, { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'noch nie'} · ${state.kids.length} Kinder · ${state.planned.length} geplant · ${state.sessions.length} Trainings · ${state.favorites.length} Favoriten</p>
       </div>
       <p class="small muted" style="text-align:center">G1 Trainer v1.0 · ${ACTIVE_EX.length} Übungen</p>
     `;
@@ -1493,12 +1512,14 @@
   }
 
   // Teilen (WhatsApp, Mail …) wenn möglich, sonst Download
+  // Gibt true zurück, wenn geteilt oder heruntergeladen wurde (false bei Abbruch)
   async function shareOrDownload(name, text, title) {
     try {
       const file = new File([text], name, { type: 'application/json' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return true; }
+    } catch (e) { if (e && e.name === 'AbortError') return false; }
     download(name, text);
+    return true;
   }
 
   function download(name, text) {
@@ -1525,12 +1546,21 @@
       remaining: 0, rem: (lt && lt.rem) || {}, startedAt: lt ? lt.startedAt : Date.now(), beeped: false, warned: false, lastOver: 0, ctrls: [], int: null, audio: null };
     timer.remaining = lt ? (lt.running && lt.endsAt ? (lt.endsAt - Date.now()) / 1000 : lt.remaining) : plan.blocks[0].minutes * 60;
     timer.beeped = timer.remaining <= 0; timer.warned = timer.remaining <= 60;
+    // Zu zweit: Gruppen beim Start festhalten, damit sie sich mitten im Training nicht verschieben
+    if (!isSolo(plan) && plan.stations && !plan.groupOverride) plan.groupOverride = planGroups(plan).map((g) => g.map((k) => k.id));
+    destroyAll(viewCtrls); // Plan-Animationen hinter dem Timer anhalten (Akku)
     persistTimer();
     const el = document.createElement('div');
     el.className = 'timer';
     el.id = 'timer';
     document.body.appendChild(el);
     document.body.style.overflow = 'hidden';
+    // Nach Neuladen sind Ton und Display-an gesperrt, bis getippt wird: erster Tipp irgendwo weckt beides
+    el.addEventListener('pointerdown', () => {
+      if (!timer) return;
+      if (timer.audio && timer.audio.state !== 'running') timer.audio.resume().catch(() => {});
+      if (window.KeepAwake && !KeepAwake.status()) requestWake();
+    }, true);
     try { timer.audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* kein Audio */ }
     drawTimer();
     timer.int = setInterval(tick, 250);
@@ -1548,7 +1578,7 @@
   function updateAwake(on) {
     const b = document.getElementById('tAwake');
     if (!b) return;
-    b.textContent = on ? '🔆 Display bleibt an' : '⚠️ Display kann ausgehen – antippen';
+    b.textContent = on ? '🔆 Display bleibt an' : '⚠️ Display kann ausgehen – antippen, damit es anbleibt';
     b.classList.toggle('off', !on);
   }
   function requestWake() {
@@ -1632,8 +1662,8 @@
       if (r.tips) details = `<details><summary>Tipps</summary><ul>${list(r.tips)}</ul></details>`;
     } else if (type === 'arrive') {
       typeLabel = '⚽ Freies Training';
-      title = 'Kinder toben mit Ball – ihr baut auf';
-      core = `<p class="timer-note"><b>Kinder:</b> ankommen, laufen, toben – jedes Kind mit Ball.<br><b>Trainer:</b> Stationen aufbauen ↓</p>${plan.stations ? setupChecklist(plan, true) : ''}`;
+      title = isSolo(plan) ? 'Kinder toben mit Ball – du baust auf' : 'Kinder toben mit Ball – ihr baut auf';
+      core = `<p class="timer-note"><b>Kinder:</b> ankommen, laufen, toben – jedes Kind mit Ball.<br>${isSolo(plan) ? '<b>Du:</b> Station und Funino-Feld aufbauen ↓' : '<b>Trainer:</b> 3 Stationen aufbauen ↓'}</p>${plan.stations ? setupChecklist(plan, true) : ''}`;
     } else if (type === 'station') {
       typeLabel = `🔁 Stationen · Runde ${b.round}/3`;
       title = 'Stationsbetrieb';
@@ -1653,7 +1683,7 @@
       const ex = blockEx(plan, b);
       const isFun = b.type.startsWith('funino') || (b.type === 'final' && ex && ex.funino);
       typeLabel = b.type.startsWith('funino') && ex && !ex.funino ? '⚽ Spielform' : b.type === 'single' ? '🔁 Station · alle zusammen' : b.type === 'funino-learn' ? `🎓 Funino lernen · Schritt ${ex && ex.funino ? ex.funino.step : ''}/4`
-        : b.type === 'funino-play' ? '🥅 ' + b.label : b.type === 'final' ? (isFun ? '🏆 Abschluss · Funino 3:3' : '🏆 Abschlussspiel') : (b.phase === 'aufwaermen' ? '🔥 Aufwärmen' : '⚽ Übung');
+        : b.type === 'funino-play' ? '🥅 ' + b.label : b.type === 'final' ? (isFun ? '🏆 Abschlussspiel · Funino 3:3' : '🏆 Abschlussspiel') : (b.phase === 'aufwaermen' ? '🔥 Aufwärmen' : '⚽ Übung');
       title = ex ? ex.name : b.label;
       core = ex ? `<p class="ex-short-big">${esc(exShort(ex))}</p>
           ${b.type === 'final' ? '<p class="timer-note">Auf dem Feld von Station ③ – alle zusammen.</p>' : ''}
@@ -1662,7 +1692,7 @@
           <ul class="timer-steps">${list((ex.steps || []).slice(0, 3))}</ul>
           <div class="timer-thumb">${animBox(ex, true)}</div>`
         : '<p class="timer-note">Keine Übung hinterlegt.</p>';
-      if (ex) details = `<details><summary>Aufbau, Tipps, Varianten</summary>
+      if (ex) details = `<details><summary>Aufbau, Tipps, leichter/schwerer</summary>
           <p class="small"><b>Aufbau:</b> ${esc(ex.setup)}</p>${ex.story ? `<p class="small"><b>Geschichte:</b> ${esc(ex.story)}</p>` : ''}
           ${ex.tips && ex.tips.length ? `<ul class="small">${list(ex.tips)}</ul>` : ''}
           ${ex.easier ? `<p class="small">🟢 ${esc(ex.easier)}</p>` : ''}${ex.harder ? `<p class="small">🔴 ${esc(ex.harder)}</p>` : ''}</details>`;
@@ -1678,10 +1708,10 @@
       <button class="awake-badge" id="tAwake" type="button"></button>
       <div class="timer-main">
         <div>
-          <span class="timer-type">${typeLabel}</span>
+          <span class="timer-type">${esc(typeLabel)}</span>
           <h1 class="timer-title">${esc(title)}</h1>
           ${['single', 'funino-learn', 'funino-play'].includes(b.type) ? '<button class="btn btn-sm btn-ghost" id="tSwap" style="margin-top:4px">🔄 Andere Übung</button>' : ''}
-          <div class="clock-wrap"><div id="tClock" class="clock">${fmtClock(timer.remaining)}</div><span class="paused-badge">PAUSE</span></div>
+          <div class="clock-wrap"><div id="tClock" class="clock">${fmtClock(timer.remaining)}</div><span class="paused-badge">⏸ angehalten</span></div>
           ${core}
         </div>
         <div>
@@ -1724,7 +1754,7 @@
     el.querySelector('#tPrev').onclick = () => goBlock(timer.idx - 1);
     el.querySelector('#tNext').onclick = () => {
       if (next) goBlock(timer.idx + 1);
-      else if (confirm('Training beenden und abschließen?')) { const pl = timer.plan; closeTimer(true); rerender(); finishPlan(pl); }
+      else if (confirm('Training jetzt abschließen?')) { const pl = timer.plan; closeTimer(true); rerender(); finishPlan(pl); }
     };
     const shift = (sec) => {
       timer.remaining += sec; if (timer.running) timer.endsAt += sec * 1000;
@@ -1896,7 +1926,7 @@
       case 'plan-new': startNewPlan(); break;
       case 'plan-back': ui.openPlan = null; ui.newPlan = false; rerender(); window.scrollTo(0, 0); break;
       case 'generate': generatePlan(); break;
-      case 'regen': { const pl = planById(ui.openPlan); if (pl && confirm('Alle Übungen neu vorschlagen?')) regenPlan(pl); break; }
+      case 'regen': { const pl = planById(ui.openPlan); if (pl && confirm('Alle Übungen neu vorschlagen? Abgehakte Aufbau-Punkte und verschobene Kinder werden zurückgesetzt.')) regenPlan(pl); break; }
       case 'plan-delete': {
         const pl = planById(ui.openPlan);
         if (pl && confirm(`Training am ${fmtDay(pl.day)} löschen?`)) { state.planned = state.planned.filter((p) => p.id !== pl.id); if (state.liveTimer && state.liveTimer.planId === pl.id) state.liveTimer = null; ui.openPlan = null; save(); rerender(); toast('Gelöscht'); }
@@ -1904,7 +1934,7 @@
       }
       case 'switch-mode': {
         const pl = planById(ui.openPlan);
-        if (pl && confirm(pl.mode === 'solo' ? 'Auf 3 Stationen (zu zweit) umstellen? Die Übungen werden neu vorgeschlagen.' : 'Auf 1 Station + Funino (allein) umstellen? Die Übungen werden neu vorgeschlagen.')) {
+        if (pl && confirm(pl.mode === 'solo' ? 'Auf 3 Stationen (zu zweit) umstellen? Die Übungen werden neu vorgeschlagen, Aufbau-Häkchen und Gruppen zurückgesetzt.' : 'Auf 1 Station + Funino (allein) umstellen? Die Übungen werden neu vorgeschlagen, Aufbau-Häkchen und Gruppen zurückgesetzt.')) {
           pl.mode = pl.mode === 'solo' ? 'team' : 'solo'; state.settings.lastMode = pl.mode; regenPlan(pl);
         }
         break;
@@ -1925,13 +1955,13 @@
       case 'kid-rate-all': openRateMany(activeKids().filter((k) => !k.ratings), 'Noch nicht bewertet'); break;
       case 'ex-fav': ui.exFav = !ui.exFav; act.classList.toggle('on', ui.exFav); refreshExList(); break;
       case 'export-kids': shareOrDownload(`g1-kinderliste-${todayIso()}.json`, Store.exportKidsJSON(), 'G1 Kinderliste'); break;
-      case 'export': shareOrDownload(`g1-trainer-sicherung-${todayIso()}.json`, Store.exportJSON(), 'G1 Trainer Sicherung'); rerender(); break;
+      case 'export': shareOrDownload(`g1-trainer-sicherung-${todayIso()}.json`, Store.exportJSON(), 'G1 Trainer Sicherung').then((ok) => { if (ok) { Store.markExported(); rerender(); } }); break;
       case 'restore-backup':
         if (confirm('Automatische Sicherung wiederherstellen? Der aktuelle Stand wird dabei selbst gesichert.')) { try { Store.restoreBackup(); location.reload(); } catch (err) { alert(err.message); } }
         break;
       case 'reset':
-        if (confirm('Wirklich ALLE Daten (Kinder, Verlauf, Favoriten) löschen?') && confirm('Sicher? Das kann nicht rückgängig gemacht werden.')) {
-          Store.reset(); Object.assign(state, Store.state); location.reload();
+        if (confirm('Alle Daten löschen – Kinder, geplante Trainings, Verlauf, Favoriten und Einstellungen?') && confirm('Sicher? Zurückholen geht nur einmal über „Wiederherstellen“ unter „Mehr“.')) {
+          try { Store.reset(); location.reload(); } catch (err) { alert(err.message); }
         }
         break;
     }
@@ -1969,7 +1999,7 @@
           if (Store.isKidsFile(data)) {
             if (!confirm(`Kinderliste mit ${data.kids.length} Kindern importieren? Neue Kinder werden hinzugefügt, vorhandene (gleicher Name) aktualisiert.`)) return;
             const r = Store.importJSON(reader.result);
-            alert(`Fertig: ${r.added} Kinder hinzugefügt, ${r.updated} aktualisiert.${r.skipped ? `\n${r.skipped} jüngere Kinder (G2) wurden übersprungen – die App ist nur für die G1.` : ''}${r.noElig && r.noElig.length ? `\n\nBei ${r.noElig.length} Kindern stand keine Spielberechtigung in der Datei – sie wurden als „spielberechtigt“ übernommen. Bitte kurz prüfen.` : ''}`);
+            alert(`Fertig: ${r.added} Kinder hinzugefügt, ${r.updated} aktualisiert.${r.skipped ? `\n${r.skipped} jüngere Kinder (G2) wurden übersprungen – die App ist nur für die G1.` : ''}${r.noElig && r.noElig.length ? `\n\nBei ${r.noElig.length} Kindern stand keine Spielberechtigung in der Datei – sie wurden als „spielberechtigt“ übernommen. Bitte unter „Kinder“ prüfen.` : ''}`);
             location.hash = '#kinder'; route();
             return;
           }

@@ -1,12 +1,12 @@
 /* Inhalte aus docs/DFB-KONZEPT.md (DFB Trainingsphilosophie, Bambini-Spielstunde) */
 window.DFB_INFO = [
   'Spielen, spielen, spielen – Spielformen sind der Kern jeder Einheit (Motto: Freude, Intensität, Wiederholung).',
-  'Im Training höchstens 2 gegen 2 auf Minitore – lieber ein Feld mehr aufbauen.',
+  'Kleine Spielformen: 1 gegen 1, 2 gegen 2 und Funino 3 gegen 3 auf 4 Minitore (Spielform im Spielbetrieb) – lieber ein Feld mehr aufbauen.',
   'Jedes Kind hat einen Ball, Ballinseln an jedem Feld (mind. 3 Bälle).',
   'Kein Anstellen, keine Wartezeiten – mind. 75 % Spielzeit für jedes Kind.',
   'Keine Taktik, keine Positionen: das Ich, der Ball, das Tor. Dribbeln und Tore schießen.',
   'Spielgeschichten erzählen, vormachen, max. 30 Sekunden erklären.',
-  'Trinkpausen alle 5–6 Minuten Spielzeit (zugleich Wechselpause).',
+  'Trinken bei jedem Wechsel erlauben (DFB: in Spielphasen alle 5–6 Minuten kurz trinken).',
   'Viel loben, wenig korrigieren, keine Ergebnisse oder Ranglisten.',
   'Eltern als Spielfeldbegleiter: 1 Erwachsener pro 4 Kinder, anfeuern statt reinrufen.',
   'Hinweis: 90 Minuten sind für 4–6-Jährige lang – Freispiel und Pausen nutzen, bei Bedarf früher aufhören.',
@@ -25,7 +25,7 @@ window.DFB_SCALE = {
   laufen: {
     1: 'Läuft langsam oder bleibt bei Fang- und Laufspielen oft stehen, wenig Ausdauer.',
     3: 'Läuft bei Fangspielen engagiert mit, reagiert auf Startsignale, hält 3–5 Minuten durch.',
-    5: 'Reagiert blitzschnell, sprintet und bremst explosiv, bis zum Ende aktiv.',
+    5: 'Reagiert sofort auf Startsignale, sprintet und bremst schnell, bis zum Ende aktiv.',
   },
   sozial: {
     1: 'Löst sich kaum von den Eltern oder hört selten zu, Mühe mit Regeln oder Teilen.',

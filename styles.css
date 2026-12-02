@@ -437,7 +437,7 @@ td.st-1 { background: var(--st-1); } td.st-2 { background: var(--st-2); } td.st-
 .kid-name { overflow-wrap: anywhere; }
 .kid > div:last-child { flex-shrink: 0; max-width: 40%; }
 .kid .tag.unrated { white-space: normal; text-align: center; }
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 
 /* ===== Verteilen & Fotos ===== */
 .phase-pill.spread { --pc: #0f766e; }
