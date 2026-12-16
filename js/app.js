@@ -1159,7 +1159,7 @@
           <div class="row" style="gap:4px;margin-top:4px"><span class="small muted">${[ageOf(k) ? ageOf(k) + ' Jahre' : '', yearOf(k) ? 'Jg. ' + yearOf(k) : ''].filter(Boolean).join(' · ')}</span>
           ${k.eligible === false ? '<span class="tag ns">nicht spielberechtigt</span>' : '<span class="tag">✅ spielberechtigt</span>'}</div></div>
       </div>
-      <div class="facts"><span>👥 ${st.expected ? `${st.present} von ${st.expected} Trainings (${st.quote} %)` : 'noch kein Training'}</span>${st.last ? `<span>zuletzt ${fmtDate(st.last + 'T12:00:00', { day: '2-digit', month: '2-digit' })}</span>` : ''}${st.streak >= 2 ? `<span style="color:var(--warn)">${st.streak}× in Folge gefehlt</span>` : ''}</div>
+      <div class="facts">${k.passNr ? `<span>🪪 Pass ${esc(k.passNr)}</span>` : ''}<span>👥 ${st.expected ? `${st.present} von ${st.expected} Trainings (${st.quote} %)` : 'noch kein Training'}</span>${st.last ? `<span>zuletzt ${fmtDate(st.last + 'T12:00:00', { day: '2-digit', month: '2-digit' })}</span>` : ''}${st.streak >= 2 ? `<span style="color:var(--warn)">${st.streak}× in Folge gefehlt</span>` : ''}</div>
       <h3>Leistung <span class="small muted" style="font-weight:500">${k.updatedAt ? 'Stand ' + fmtDate(k.updatedAt, { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'noch nicht bewertet'}</span></h3>
       <p class="small muted" style="margin-top:-4px">Tippen speichert sofort · 1 = fängt an · 3 = altersgerecht · 5 = sehr sicher</p>
       ${AREAS.map((a) => `<div class="rate-block"><div class="rate-row"><span>${a.icon} ${a.label}</span>${rateDots(k, a.key)}</div>
@@ -1212,6 +1212,8 @@
             <button type="button" data-elig="1" class="${k.eligible === true || (!isNew && k.eligible !== false) ? 'on' : ''}">✅ Ja</button>
             <button type="button" data-elig="0" class="${k.eligible === false ? 'on' : ''}">⛔ Nein</button>
           </div></div>
+        <div class="field"><label for="kPass">Passnummer (optional)</label><input class="input" id="kPass" inputmode="numeric" value="${esc(k.passNr || '')}" placeholder="z. B. 0821-5112" autocomplete="off">
+          <span class="small muted">Bleibt nur auf diesem Gerät – nicht in der geteilten Kinderliste.</span></div>
         <div class="field"><label for="kBirth">Geburtsdatum (optional)</label><input class="input" id="kBirth" type="date" value="${esc(k.birthdate || '')}" max="${todayIso()}">
           <span class="small muted" id="kAgeInfo"></span></div>
         <div class="field"><label for="kNote">Allgemeine Notiz</label><textarea class="input" id="kNote" placeholder="z. B. Allergie, Abholung durch Oma …">${esc(k.note)}</textarea></div>
@@ -1253,6 +1255,7 @@
         if (!yearSel.value) { alert('Bitte den Jahrgang wählen.'); return; }
         if (elig === null) { alert('Bitte auswählen, ob das Kind spielberechtigt ist.'); return; }
         k.birthdate = birth.value || '';
+        k.passNr = root.querySelector('#kPass').value.replace(/[^0-9-]/g, '').slice(0, 20); // leer = löschen
         k.year = +yearSel.value;
         k.eligible = elig;
         k.note = root.querySelector('#kNote').value.trim();

@@ -3,7 +3,7 @@
  * So können sich alte und neue Dateien nie mischen (wichtig bei schwachem Hallen-WLAN).
  * Bei Änderungen an einer Datei: VERSION erhöhen – dann installiert sich die neue Version im Hintergrund
  * und gilt ab dem nächsten Öffnen der App. */
-const VERSION = 'g1-trainer-v15';
+const VERSION = 'g1-trainer-v16';
 const ASSETS = [
   './js/version.js', './changelog.json',
   './', './index.html', './styles.css', './manifest.webmanifest',

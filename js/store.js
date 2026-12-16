@@ -75,11 +75,13 @@
       eligible: k.eligible === false ? false : (k.eligible === true ? true : null),
       updatedAt: isoOrNull(k.updatedAt),
       createdAt: isoOrNull(k.createdAt),
+      passNr: str(k.passNr, 20).replace(/[^0-9-]/g, ''), // nur auf diesem Gerät, nicht in der geteilten Kinderliste
       history: Array.isArray(k.history) ? k.history.map((h) => h && ({ date: isoOrNull(h.date), ratings: normRatings(h.ratings) })).filter((h) => h && h.date && h.ratings).slice(-200) : [],
       notes: Array.isArray(k.notes) ? k.notes.map((n) => n && ({ date: isoOrNull(n.date), text: str(n.text, 500) })).filter((n) => n && n.date && n.text).slice(-200) : [],
     };
     if (k.team === 'G1' || k.team === 'G2') kid.team = k.team;
     if (!kid.createdAt) delete kid.createdAt;
+    if (!kid.passNr) delete kid.passNr;
     if (!kid.year && kid.birthdate) kid.year = +kid.birthdate.slice(0, 4);
     if (kid.eligible === null) kid.eligible = true;
     return kid;
@@ -306,6 +308,7 @@
       }
       if (src.birthdate) ex.birthdate = src.birthdate;
       if (src.year) ex.year = src.year;
+      if (src.passNr) ex.passNr = src.passNr;
       if (src.team) ex.team = src.team;
       if (raw.eligible !== undefined) ex.eligible = src.eligible;
       if (raw.active !== undefined) ex.active = src.active;

@@ -107,6 +107,22 @@ async function planAndOpen(p, mode) {
       await p.context().close();
     });
 
+    // Fängt: Passnummer ist im Kinderprofil nicht sichtbar bzw. nicht bearbeitbar
+    await test('Passnummer im Kinderprofil sichtbar und änderbar', async () => {
+      const kids = KIDS.map((k, i) => (i === 0 ? Object.assign({}, k, { passNr: '0821-5112' }) : k));
+      const p = await page(browser, baseState({ kids }));
+      await p.click('a[data-tab=kinder]'); await p.click('[data-kid="k0"]'); await p.waitForTimeout(150);
+      assert(/0821-5112/.test(await p.evaluate(() => document.getElementById('modalBody').innerText)), 'Passnummer fehlt im Profil');
+      await p.click('#kEdit'); await p.waitForTimeout(150);
+      await p.fill('#kPass', '0999-1234'); await p.click('#kidForm button[type=submit]'); await p.waitForTimeout(200);
+      eq(await p.evaluate(() => JSON.parse(localStorage.getItem('g1trainer.v1')).kids.find((k) => k.id === 'k0').passNr), '0999-1234', 'Passnummer nicht gespeichert');
+      // Fängt: geleertes Feld behält die alte Passnummer
+      await p.click('#kEdit'); await p.waitForTimeout(150);
+      await p.fill('#kPass', ''); await p.click('#kidForm button[type=submit]'); await p.waitForTimeout(200);
+      assert(!(await p.evaluate(() => JSON.parse(localStorage.getItem('g1trainer.v1')).kids.find((k) => k.id === 'k0').passNr)), 'Passnummer nach Leeren noch da');
+      await p.context().close();
+    });
+
     // Regressionsschutz: kompletter Ablauf planen → Timer → abschließen
     await test('Planen, Timer und Abschluss funktionieren', async () => {
       const p = await page(browser, baseState());

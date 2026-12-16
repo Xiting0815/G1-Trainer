@@ -1,5 +1,13 @@
 [
   {
+    "version": 16,
+    "date": "2026-12-16",
+    "items": [
+      "Passnummer pro Kind (nur auf diesem Gerät, nicht in der geteilten Kinderliste)",
+      "Import der aktuellen Spielberechtigungsliste"
+    ]
+  },
+  {
     "version": 15,
     "date": "2026-12-02",
     "items": [

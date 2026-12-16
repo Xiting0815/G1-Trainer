@@ -78,5 +78,35 @@ const plan = (extra) => Object.assign({ id: 'p1', day: '2026-12-09', venue: 'hal
     eq(Store.state.kids.length, 1, 'Daten wurden trotzdem ersetzt');
   });
 
+  // Fängt: Passnummer aus der Spielberechtigungsliste geht beim Import verloren
+  await test('Kinderliste-Import übernimmt die Passnummer', () => {
+    const { Store } = freshStore();
+    Store.importJSON(JSON.stringify({ type: 'g1-kinderliste', kids: [{ name: 'Mia Test', year: 2020, eligible: true, passNr: '0821-5112' }] }));
+    eq(Store.state.kids[0].passNr, '0821-5112', 'Passnummer');
+  });
+
+  // Fängt: Passnummern landen in der Kinderliste, die mit anderen geteilt wird
+  await test('Geteilte Kinderliste enthält keine Passnummern', () => {
+    const { Store } = freshStore();
+    Store.state.kids.push(Store.normKid({ id: 'k1', name: 'Mia Test', year: 2020, passNr: '0821-5112' }));
+    assert(!/0821-5112/.test(Store.exportKidsJSON()), 'Passnummer im Export');
+  });
+
+  // Fängt: Passnummer wird nicht bereinigt (HTML/Skript aus Datei)
+  await test('Passnummer wird beim Import bereinigt', () => {
+    const { Store } = freshStore();
+    Store.importJSON(JSON.stringify({ type: 'g1-kinderliste', kids: [{ name: 'Mia Test', year: 2020, passNr: '<b>0821</b>-5112' }] }));
+    assert(!/[<>]/.test(Store.state.kids[0].passNr || ''), 'HTML in Passnummer: ' + Store.state.kids[0].passNr);
+  });
+
+  // Regressionsschutz: Eintrag mit active:false setzt ein vorhandenes Kind inaktiv
+  await test('Kinderliste-Import kann ein Kind inaktiv setzen', () => {
+    const { Store } = freshStore();
+    Store.state.kids.push(Store.normKid({ id: 'k1', name: 'Henry Test', year: 2020 }));
+    Store.importJSON(JSON.stringify({ type: 'g1-kinderliste', kids: [{ name: 'Henry Test', active: false }] }));
+    eq(Store.state.kids.length, 1, 'Kind doppelt angelegt');
+    eq(Store.state.kids[0].active, false, 'nicht inaktiv');
+  });
+
   process.exit(summary() ? 1 : 0);
 })();
