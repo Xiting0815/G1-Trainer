@@ -1,4 +1,5 @@
 import { Button, Card, Chip } from '../../ui/components';
+import wappen from '../../assets/wappen.png';
 import { Icon } from '../../ui/icons';
 import { useNow } from '../../ui/hooks';
 import { setupMinutes } from '../../logic/generator';
@@ -66,7 +67,7 @@ export function Today() {
           <div class="label">{s.settings.club} · {s.settings.team}</div>
           <h1>{now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
         </div>
-        <span class="crest" aria-hidden="true">FCH</span>
+        <img class="crest" src={wappen} alt="Wappen 1. FC Hochstadt" width={52} height={52} data-crest />
       </header>
       {cards.map((c) => {
         if (c.kind === 'running') return <Running plan={c.plan} />;

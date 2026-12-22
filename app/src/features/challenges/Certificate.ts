@@ -1,18 +1,16 @@
 /* Urkunde als PNG (1080×1350), lokal gezeichnet */
 import type { Level } from '../../content/challenges';
+import wappen from '../../assets/wappen.png';
+
+function loadImg(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+}
 
 const LEVEL: Record<NonNullable<Level>, { label: string; color: string }> = {
   bronze: { label: 'Bronze', color: '#c08552' }, silber: { label: 'Silber', color: '#c9cdd2' }, gold: { label: 'Gold', color: '#e3b341' },
 };
 const BG = '#15171a', CARD = '#22262b', INK = '#f3f3f0', SOFT = '#9da3aa', ACCENT = '#e9ff70';
 
-function shield(c: CanvasRenderingContext2D, x: number, y: number, w: number) {
-  const h = w * 1.15;
-  c.beginPath();
-  c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w, y + h * 0.55);
-  c.quadraticCurveTo(x + w, y + h * 0.85, x + w / 2, y + h);
-  c.quadraticCurveTo(x, y + h * 0.85, x, y + h * 0.55); c.closePath();
-}
 
 /** Text auf eine Breite kleiner setzen */
 function fit(c: CanvasRenderingContext2D, text: string, weight: number, size: number, family: string, max: number) {
@@ -29,9 +27,10 @@ export async function certificatePng(kidName: string, title: string, level: Leve
   c.fillStyle = BG; c.fillRect(0, 0, W, H);
   c.fillStyle = CARD; c.beginPath(); c.roundRect(60, 60, W - 120, H - 120, 48); c.fill();
   // Wappen
-  c.fillStyle = INK; shield(c, W / 2 - 60, 130, 120); c.fill();
-  c.fillStyle = BG; c.font = `700 56px ${head}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('G1', W / 2, 192);
-  c.fillStyle = SOFT; c.font = `500 36px ${body}`; c.fillText(club, W / 2, 330);
+  const crest = await loadImg(wappen);
+  if (crest) c.drawImage(crest, W / 2 - 80, 110, 160, 160);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = SOFT; c.font = `500 36px ${body}`; c.fillText(club, W / 2, 315);
   c.fillStyle = INK; c.font = `700 110px ${head}`; c.fillText('Urkunde', W / 2, 450);
   c.fillStyle = ACCENT; c.fillRect(W / 2 - 60, 520, 120, 8);
   fit(c, kidName, 700, 120, head, W - 240); c.fillStyle = INK; c.fillText(kidName, W / 2, 640);

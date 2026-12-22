@@ -6,6 +6,8 @@ import { Card, PageHead, Segmented, Toggle } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { APP_VERSION } from '../../version';
 import { MaterialPicker } from '../plan/MaterialList';
+import { UpdateCheck } from './UpdateBanner';
+import wappen from '../../assets/wappen.png';
 
 const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const fmtBytes = (n: number) => (n > 1e9 ? (n / 1e9).toFixed(1).replace('.', ',') + ' GB' : n > 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1e3) + ' KB');
@@ -51,8 +53,8 @@ export function More() {
         <ul class="t-tips" style={{ marginTop: '10px' }}>{DFB_INFO.map((t) => <li>{t}</li>)}</ul>
       </details>
       <section class="card stack" data-version>
-        <div class="row between"><b>G1 Trainer</b><span class="soft small num">Version {APP_VERSION}</span></div>
-        <div id="update-slot" data-update-slot />
+        <div class="row between"><div class="row nowrap"><img class="crest small" src={wappen} alt="" width={36} height={36} /><b>G1 Trainer</b></div><span class="soft small num">Version {APP_VERSION}</span></div>
+        <UpdateCheck />
         <StorageInfo />
         <span class="soft small">Alle Daten bleiben auf diesem Gerät. Fotos und Passnummern verlassen es nur in deiner eigenen Sicherungsdatei.</span>
       </section>

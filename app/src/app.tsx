@@ -19,6 +19,7 @@ import { BoardEditor, BoardList } from './features/board/Board';
 import { More } from './features/more/More';
 import { DataPage } from './features/more/DataPage';
 import { ChantsPage } from './features/more/ChantsPage';
+import { UpdateBanner } from './features/more/UpdateBanner';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
 import { MatchLive } from './features/match/MatchLive';
@@ -78,6 +79,7 @@ export function App() {
       <main class="main">
         {loadProblem.value && <div class="banner bad" role="alert" data-load-problem><Icon name="alert" /><span>{loadProblem.value}</span></div>}
         {saveError.value && <div class="banner bad" role="alert" data-save-error><Icon name="alert" /><span>{saveError.value}</span></div>}
+        {r.tab !== 'mehr' && <UpdateBanner />}
         <Page />
       </main>
     </div>

@@ -1,0 +1,38 @@
+[
+  {
+    "version": 17,
+    "date": "2027-01-04",
+    "items": [
+      "Neues Design, dunkel für die Halle, hell für draußen",
+      "Spieltag mit Rotation, Feldwechsel und Spielzeit pro Kind",
+      "Technik-Schwerpunkte und 24 neue Übungen",
+      "Förderziel pro Kind, Saisonplan, Challenges und Taktiktafel"
+    ]
+  },
+  {
+    "version": 16,
+    "date": "2026-12-16",
+    "items": [
+      "Passnummer pro Kind (nur auf diesem Gerät, nicht in der geteilten Kinderliste)",
+      "Import der aktuellen Spielberechtigungsliste"
+    ]
+  },
+  {
+    "version": 15,
+    "date": "2026-12-02",
+    "items": [
+      "Updates siehst du jetzt selbst: Hinweis oben und „Nach Updates suchen“ unter „Mehr“",
+      "Vor dem Aktivieren zeigt die App, was neu ist"
+    ]
+  },
+  {
+    "version": 14,
+    "date": "2026-12-02",
+    "items": [
+      "Ton funktioniert nach dem Neuladen wieder (erster Tipp im Timer)",
+      "Gruppen bleiben im laufenden Training gleich",
+      "Übungstexte überarbeitet: klarere Schritte, Widersprüche behoben",
+      "Mehr Sicherheit bei Import, Löschen und Fotos"
+    ]
+  }
+]
