@@ -4,6 +4,25 @@ const ST = { version: 3, kids: [kid('k1', 'Mia Test', { passNr: '0821-5112' }), 
 const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('g1trainer.v2')));
 
 export default async ({ browser, base, test, assert, eq }) => {
+  await test('Langer Name: Förderziel und Anwesenheit bleiben einzeilig und im Kasten', async () => {
+    const { context, page } = await newPage(browser);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const goal = { area: 'annahme', call: 'Ball stoppen', since: '2026-11-01', status: 'offen' };
+    await seed(context, { version: 3, kids: [kid('k1', 'Lena Maximiliane Testfrau', { goal, joined: '2026-09-01' })],
+      sessions: [{ id: 's1', date: '2026-12-01', attendees: ['k1'] }, { id: 's2', date: '2026-12-08', attendees: [] }] });
+    await page.goto(base + '#/kinder');
+    await page.waitForSelector('[data-kid="k1"]');
+    const m = await page.evaluate(() => {
+      const row = document.querySelector('[data-kid="k1"]').getBoundingClientRect();
+      const box = (el) => el && { ...el.getBoundingClientRect().toJSON(), lh: parseFloat(getComputedStyle(el).lineHeight) || 20, sw: el.scrollWidth, cw: el.clientWidth };
+      const chip = box(document.querySelector('[data-kid="k1"] .small-chip')), rate = box(document.querySelector('[data-kid="k1"] .tnum'));
+      return { row, chip, rate };
+    });
+    assert(m.chip.sw <= m.chip.cw + 1, 'Förderziel abgeschnitten');
+    assert(m.chip.right <= m.row.right, 'Förderziel ragt heraus');
+    if (m.rate) assert(m.rate.height < m.rate.lh * 1.6, 'Prozent bricht um');
+    await context.close();
+  });
   await test('Spieltag-Notiz erscheint im Kinderprofil', async () => {
     const { context, page } = await newPage(browser);
     await seed(context, { ...ST, matchdays: [{ id: 'md1', date: '2027-01-16', teamCount: 1, teams: [{ name: 'Hochstadt', order: ['k1', 'k2'] }], kidNotes: { k1: 'Erstes Tor mit links' } }] });

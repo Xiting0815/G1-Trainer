@@ -239,7 +239,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 @media (min-width: 720px) { .kid-list { grid-template-columns: 1fr 1fr; } }
 .kid-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px; border-radius: var(--r); background: var(--card); text-decoration: none; }
 .kid-row.off { opacity: .6; }
-.kid-name { font-size: 17px; }
+.kid-name { font-size: 17px; overflow-wrap: anywhere; }
+.kid-row > .grow { min-width: 0; }
+.kid-row > .small-chip, .kid-row > .tnum { flex: none; white-space: nowrap; }
 .small-chip { min-height: 28px; padding: 0 10px; font-size: 13px; cursor: default; }
 .tnum { font-variant-numeric: tabular-nums; }
 .kid-head { gap: 16px; align-items: center; }
