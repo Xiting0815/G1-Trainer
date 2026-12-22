@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "settings": { "club": "1. FC Hochstadt", "team": "G-Jugend (Bambini)", "material": ["huetchen", "baelle", "minitore", "leibchen"], "sound": false, "trainingDay": 2,
+    "g1Year": 2020, "chantStart": "Eigener Ruf", "lastMode": "solo", "lastExport": "2026-12-01T10:00:00.000Z", "spreadFocus": true },
+  "kids": [
+    { "id": "k1", "name": "Mia Test", "birthdate": "2020-03-04", "year": 2020, "ratings": { "ballgefuehl": 4, "koordination": 3, "laufen": 5, "sozial": 2 },
+      "note": "Mag Tore", "active": true, "eligible": true, "passNr": "0800-0001", "updatedAt": "2026-12-10T09:00:00.000Z", "createdAt": "2026-09-01T09:00:00.000Z",
+      "history": [{ "date": "2026-11-01T09:00:00.000Z", "ratings": { "ballgefuehl": 3, "koordination": 3, "laufen": 4, "sozial": 2 } }],
+      "notes": [{ "date": "2026-11-05T09:00:00.000Z", "text": "Hat heute getroffen" }] },
+    { "id": "k2", "name": "Ben Beispiel", "birthdate": "", "year": 2020, "ratings": { "ballgefuehl": 3, "koordination": 3, "laufen": 3, "sozial": 3 },
+      "note": "", "active": false, "eligible": false, "history": [], "notes": [] },
+    { "id": "k3", "name": "Ida Probe", "year": 2020, "ratings": null, "note": "", "active": true, "history": [], "notes": [] }
+  ],
+  "sessions": [
+    { "id": "s1", "day": "2026-12-09", "date": "2026-12-09T17:00:00.000Z", "venue": "halle", "mode": "solo", "minutes": 60, "attendees": ["k1", "k3", "geloescht"],
+      "focus": "koordination", "autoFocus": false, "level": 2, "funinoStep": 2, "stations": ["h-ballzauberer"], "funinoLearn": "f-vier-garagen", "funinoPlay": "f-funino-3gegen3",
+      "blocks": [{ "type": "single", "label": "Station", "minutes": 15, "exerciseId": "h-ballzauberer" }, { "type": "funino-play", "label": "Funino 3:3 spielen", "minutes": 19, "exerciseId": "f-funino-3gegen3" }],
+      "setupDone": { "a": true }, "rating": 3, "note": "Gut" }
+  ],
+  "planned": [
+    { "id": "p1", "day": "2026-12-23", "venue": "halle", "mode": "team", "attendees": null, "stations": ["h-ballzauberer", "h-kegelbahn", "h-champions-league"],
+      "groupOverride": [["k1"], ["k3"], ["geloescht"]],
+      "blocks": [{ "type": "station", "label": "Station 1", "minutes": 10, "round": 1, "exerciseId": "h-ballzauberer" }] }
+  ],
+  "favorites": ["h-ballzauberer", "<bad>"],
+  "liveTimer": { "planId": "p1", "idx": 0, "running": true, "endsAt": 1800000000000, "remaining": 0, "rem": { "0": 1200 }, "startedAt": 1799999000000 }
+}
