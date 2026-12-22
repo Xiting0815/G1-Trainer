@@ -1,0 +1,24 @@
+/* Design-Tokens Richtung C – dunkel für die Halle, hell für draußen */
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15171a; --card: #22262b; --card2: #2b3036; --line: #33383f;
+  --ink: #f3f3f0; --soft: #9da3aa; --accent: #e9ff70; --on-accent: #15171a;
+  --field: #1f3a2a; --field-line: rgba(255,255,255,.55);
+  --ok: #7ee08a; --warn: #ffb84d; --bad: #ff6b5e; --club: #4b1d8f;
+  --p-red: #ff5a4e; --p-blue: #4d8dff; --p-yellow: #ffd23f; --p-green: #3ccf6e; --p-orange: #ff9a2e; --p-purple: #b07cff;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff; --card: #f2f3f1; --card2: #e8eae6; --line: #dadcd8;
+  --ink: #15171a; --soft: #5c6168; --accent: #3d5a00; --on-accent: #ffffff;
+  --field: #dcebdd; --field-line: rgba(21,23,26,.5);
+  --ok: #1f7a32; --warn: #a35d00; --bad: #c0261a; --club: #4b1d8f;
+  --p-red: #d93025; --p-blue: #1d5fd1; --p-yellow: #c99a00; --p-green: #1f8f45; --p-orange: #d96f00; --p-purple: #7a3fd1;
+}
+:root {
+  --r: 14px; --r-s: 10px;
+  --fh: 'Archivo', system-ui, sans-serif;
+  --fb: 'Inter', system-ui, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --nav-h: 64px;
+}
