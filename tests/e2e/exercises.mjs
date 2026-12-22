@@ -30,17 +30,13 @@ export default async ({ browser, base, test, assert, eq }) => {
     assert((await page.textContent('[data-caption]')).includes('Sohle'), 'Schritt 2 falsch');
     await context.close();
   });
-  await test('Übung ohne Sketch zeigt alte Animation erst beim Hinscrollen', async () => {
+  await test('Übungsliste zeigt nur noch Skizzen, keine alte Animation', async () => {
     const { context, page } = await newPage(browser);
     await page.goto(base + '#/planen/uebungen');
     await page.waitForSelector('[data-ex-item]');
-    await page.waitForTimeout(400);
-    const n = await page.locator('[data-legacy-anim] svg').count();
-    const total = await page.locator('[data-legacy-anim]').count();
-    assert(total > 0 && n < total, `${n} von ${total} sofort gebaut`);
     for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 4000); await page.waitForTimeout(150); }
-    const m = await page.locator('[data-legacy-anim] svg').count();
-    assert(m > n, 'Beim Scrollen kommen keine Animationen dazu');
+    const legacy = await page.locator('[data-legacy-anim]').count();
+    assert(legacy === 0, `${legacy} Übungen mit alter Animation`);
     await context.close();
   });
 };
