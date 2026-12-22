@@ -1,0 +1,68 @@
+/* Zentraler Zustand: localStorage g1trainer.v2. Die Daten der alten App (g1trainer.v1*) werden nur gelesen. */
+import { signal } from '@preact/signals';
+import { normState, defaults, uid as mkUid } from './normalize';
+import { migrateFromV1 } from './migrate';
+import { importPhotos, probePhotos } from './photos';
+import type { State } from './types';
+
+export const KEY = 'g1trainer.v2';
+export const BAK = KEY + '.bak';
+export const V1 = 'g1trainer.v1';
+export const V1_PHOTOS = 'g1trainer.v1.photos';
+
+export const state = signal<State>(defaults());
+export const loadProblem = signal<string | null>(null);
+export const saveError = signal<string | null>(null);
+export const migrated = signal(false);
+export const uid = mkUid;
+
+function read(k: string): string | null { try { return localStorage.getItem(k); } catch { return null; } }
+function write(k: string, v: string): boolean { try { localStorage.setItem(k, v); return true; } catch { return false; } }
+
+export async function init(): Promise<void> {
+  loadProblem.value = null; saveError.value = null; migrated.value = false;
+  await probePhotos();
+  let available = true;
+  try { localStorage.getItem(KEY); } catch { available = false; loadProblem.value = 'Speicher nicht verfügbar (privater Modus?). Änderungen gehen beim Schließen verloren.'; }
+  const raw = available ? read(KEY) : null;
+  if (raw) {
+    try { state.value = normState(JSON.parse(raw)); return; } catch {
+      write(KEY + '.corrupt.' + Date.now(), raw);
+      loadProblem.value = 'Gespeicherte Daten waren beschädigt und wurden gesichert. Bitte unter „Mehr“ eine Sicherungsdatei importieren.';
+      state.value = defaults();
+      return;
+    }
+  }
+  const old = available ? read(V1) : null;
+  if (!old) { state.value = defaults(); return; }
+  let s: State;
+  try { s = migrateFromV1(JSON.parse(old)); } catch {
+    loadProblem.value = 'Die Daten der alten App waren nicht lesbar. Bitte eine Sicherungsdatei importieren.';
+    state.value = defaults();
+    return;
+  }
+  state.value = s;
+  const json = JSON.stringify(s);
+  if (!write(BAK, JSON.stringify({ backupAt: new Date().toISOString(), ...s })) || !write(KEY, json)) {
+    loadProblem.value = 'Speicher voll: Die Daten der alten App werden angezeigt, konnten aber noch nicht übernommen werden.';
+    return;
+  }
+  migrated.value = true;
+  try { await importPhotos(JSON.parse(read(V1_PHOTOS) || '{}'), false); } catch { /* Fotos optional */ }
+}
+
+export function save(): boolean {
+  if (write(KEY, JSON.stringify(state.value))) { saveError.value = null; return true; }
+  saveError.value = 'Speichern fehlgeschlagen – der Speicher ist vermutlich voll. Bitte unter „Mehr“ eine Sicherung teilen.';
+  return false;
+}
+
+/** Ändert den Zustand über eine Kopie und speichert. */
+export function update(fn: (s: State) => void): boolean {
+  const copy: State = structuredClone(state.value);
+  fn(copy);
+  state.value = copy;
+  return save();
+}
+
+export function replaceState(s: State): boolean { state.value = s; return save(); }
