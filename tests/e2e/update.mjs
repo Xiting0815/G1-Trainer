@@ -1,4 +1,4 @@
-/* Update-Weg: alte App (Wurzel, v16) → neue App (dist, v17) → v18. Eigener Server auf 8198 über ein Temp-Verzeichnis. */
+/* Update-Weg: alte App (Wurzel, v16) → neue App (dist, aktuelle Version V) → V+1. Eigener Server auf 8198 über ein Temp-Verzeichnis. */
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execSync } from 'node:child_process';
@@ -17,6 +17,8 @@ export default async ({ browser, root, serve, test, assert, eq }) => {
   p.setDefaultTimeout(15000);
   p.on('dialog', (d) => d.accept());
   const v1 = readFileSync(join(root, 'tests/fixtures/v1-state.json'), 'utf8');
+  const V = Number(readFileSync(join(root, 'app/src/version.ts'), 'utf8').match(/APP_VERSION = (\d+)/)[1]);
+  const news = JSON.parse(readFileSync(join(root, 'dist/changelog.json'), 'utf8'))[0].items[0];
   try {
     await test('alte App v16 → neue App', async () => {
       execSync(`git archive ${V16} ${OLD.join(' ')} | tar -x -C "${dir}"`, { cwd: root, shell: '/bin/bash' });
@@ -30,29 +32,29 @@ export default async ({ browser, root, serve, test, assert, eq }) => {
       // Die Fixture hat einen laufenden Timer, der die Seite überdeckt: direkt auslösen
       await p.evaluate(() => document.querySelector('[data-act=check-update]').click());
       await p.waitForSelector('#updateBanner:not([hidden])');
-      assert((await p.textContent('#updateBanner')).includes('Neues Design'), 'Neuigkeiten v17 fehlen');
+      assert((await p.textContent('#updateBanner')).includes(news), `Neuigkeiten v${V} fehlen`);
       await Promise.all([p.waitForEvent('load'), p.evaluate(() => document.querySelector('#updateBanner [data-act=apply-update]').click())]);
       await p.waitForSelector('nav [data-tab]');
       await p.click('nav [data-tab=kinder]');
       await p.waitForSelector('[data-kid]');
       assert((await p.textContent('main')).includes('Mia Test'), 'Kinder aus der alten App fehlen');
       eq(await p.evaluate(() => localStorage.getItem('g1trainer.v1')), before, 'v1-Daten verändert');
-      eq(JSON.stringify(await p.evaluate(() => caches.keys())), '["g1-trainer-v17"]');
+      eq(JSON.stringify(await p.evaluate(() => caches.keys())), `["g1-trainer-v${V}"]`);
     });
-    await test('neue App v17 → v18', async () => {
+    await test(`neue App v${V} → v${V + 1}`, async () => {
       await p.waitForFunction(() => navigator.serviceWorker.controller);
       const sw = join(dir, 'sw.js');
-      writeFileSync(sw, readFileSync(sw, 'utf8').replace('g1-trainer-v17', 'g1-trainer-v18'));
+      writeFileSync(sw, readFileSync(sw, 'utf8').replace(`g1-trainer-v${V}`, `g1-trainer-v${V + 1}`));
       const cl = JSON.parse(readFileSync(join(dir, 'changelog.json'), 'utf8'));
-      writeFileSync(join(dir, 'changelog.json'), JSON.stringify([{ version: 18, date: '2027-02-01', items: ['Testneuigkeit XY'] }, ...cl]));
+      writeFileSync(join(dir, 'changelog.json'), JSON.stringify([{ version: V + 1, date: '2027-02-01', items: ['Testneuigkeit XY'] }, ...cl]));
       await p.goto('http://localhost:8198/#/mehr');
       await p.click('[data-check-update]');
       await p.waitForSelector('[data-update-banner]');
       const t = await p.textContent('[data-update-banner]');
-      assert(t.includes('Testneuigkeit XY') && !t.includes('Neues Design'), t);
+      assert(t.includes('Testneuigkeit XY') && !t.includes(news), t);
       await Promise.all([p.waitForEvent('load'), p.click('[data-apply-update]')]);
       await p.waitForSelector('nav [data-tab]');
-      eq(JSON.stringify(await p.evaluate(() => caches.keys())), '["g1-trainer-v18"]');
+      eq(JSON.stringify(await p.evaluate(() => caches.keys())), `["g1-trainer-v${V + 1}"]`);
       eq(await p.locator('[data-update-banner]').count(), 0, 'Banner nach dem Update');
     });
   } finally {
