@@ -1,0 +1,136 @@
+// Skizzen-Paket 1: die 15 Bestandsübungen, die der Generator am häufigsten wählt
+// Schreibt data-src/sketches/bestand-01.json; convert-content.mjs mischt sie ein.
+import { writeFileSync } from 'node:fs';
+import { p, o, b, c, A, cone, goal, zone, line, label, S } from './build1.mjs';
+const hoop = (x, y) => ({ type: 'hoop', x, y, r: 4 });
+const gate = (x, y1, y2) => [cone(x, y1), cone(x, y2)];
+
+const out = {
+  'f-funino-3gegen3': S('funino', [cone(44, 62, 'yellow'), cone(56, 62, 'yellow')],
+    ['3 gegen 3: Rot greift die zwei rechten Tore an', [p('a', 'red', 30, 32), b('ab', 33, 33), p('d', 'red', 46, 18), p('e', 'red', 46, 46), o('f', 'blue', 66, 20), o('g', 'blue', 70, 34), o('h', 'blue', 64, 48)],
+      [A('pass', [34, 32], [44, 20], 1), A('run', [48, 46], [68, 54])]],
+    ['Tor zählt nur aus der Schusszone', [p('a', 'red', 40, 32), p('d', 'red', 80, 16), b('db', 83, 17), p('e', 'red', 62, 52), o('f', 'blue', 74, 26), o('g', 'blue', 66, 38), o('h', 'blue', 76, 48)],
+      [A('shot', [84, 17], [96, 14], 2)]],
+    ['Nach dem Tor: Wechselkind rein, Blau startet an der Grundlinie', [p('w', 'red', 50, 58, 'W'), p('d', 'red', 72, 20), p('e', 'red', 56, 40), o('f', 'blue', 92, 32), b('fb', 89, 33), o('g', 'blue', 84, 50), o('h', 'blue', 82, 14)],
+      [A('dribble', [88, 33], [70, 34], 3), A('run', [50, 55], [40, 44])]]),
+
+  'f-funino-festival': S('halle', [line(50, 2, 50, 62, false), goal(4, 16, 90, 7), goal(4, 48, 90, 7), goal(46, 16, -90, 7), goal(46, 48, -90, 7),
+    ...gate(55, 8, 16), ...gate(55, 48, 56), ...gate(95, 8, 16), ...gate(95, 48, 56), label(25, 6, 'Feld 1'), label(75, 6, 'Feld 2')],
+    ['Feld 1 Funino auf Minitore, Feld 2 auf Hütchentore', [p('a', 'red', 16, 26), b('ab', 18, 28), p('d', 'red', 22, 46), o('e', 'blue', 32, 22), o('f', 'blue', 34, 42),
+      p('g', 'yellow', 84, 36), b('gb', 82, 38), p('h', 'yellow', 78, 20), o('i', 'green', 66, 30), o('j', 'green', 74, 40)],
+      [A('dribble', [19, 30], [38, 44], 1, [28, 40]), A('dribble', [81, 39], [60, 52], 1, [70, 50])]],
+    ['Pfiff nach 3 Minuten: Trinkpause, dann Feld und Gegner wechseln', [p('a', 'red', 22, 28), p('d', 'red', 22, 42), o('e', 'blue', 12, 22), o('f', 'blue', 12, 44),
+      p('g', 'yellow', 78, 28), p('h', 'yellow', 78, 42), o('i', 'green', 88, 22), o('j', 'green', 88, 44)],
+      [A('run', [25, 26], [62, 20], 2, [44, 14]), A('run', [75, 44], [38, 50], 2, [56, 56])]]),
+
+  'f-vier-garagen': S('funino', [zone(2, 2, 12, 60, 'yellow'), zone(86, 2, 12, 60, 'yellow'), label(8, 60, 'Park'), label(92, 60, 'Park')],
+    ['Rot dribbelt zu den rechten Toren, Blau zu den linken', [p('a', 'red', 40, 18), b('ab', 43, 19), p('d', 'red', 46, 44), b('db', 49, 45), p('e', 'blue', 58, 26), b('eb', 55, 27), p('f', 'blue', 56, 50), b('fb', 53, 50)],
+      [A('dribble', [44, 19], [82, 15], 1), A('dribble', [50, 45], [82, 48], 1), A('dribble', [54, 27], [18, 16], 1), A('dribble', [52, 51], [18, 52], 1)]],
+    ['Geschossen wird erst in der Parkzone', [p('a', 'red', 86, 20), b('ab', 89, 18), p('d', 'red', 80, 46), b('db', 83, 47), p('e', 'blue', 14, 18), b('eb', 11, 17), p('f', 'blue', 20, 52), b('fb', 17, 51)],
+      [A('shot', [89, 17], [96, 14], 2), A('shot', [11, 17], [4, 14], 2), A('dribble', [84, 47], [92, 49])]],
+    ['Ball aus dem Tor holen, zur Mitte, neues Tor suchen', [p('a', 'red', 92, 22), b('ab', 90, 24), p('e', 'blue', 8, 22), b('eb', 10, 24)],
+      [A('dribble', [89, 25], [60, 40], 3, [80, 40]), A('dribble', [11, 25], [40, 40], 3, [20, 40])]]),
+
+  'h-schatzraeuber': S('halle', [zone(4, 4, 14, 12, 'red'), zone(82, 4, 14, 12, 'blue'), zone(4, 48, 14, 12, 'yellow'), zone(82, 48, 14, 12, 'green')],
+    ['„Leinen los!“: Alle laufen zu einer fremden Höhle', [p('a', 'red', 22, 12), p('d', 'blue', 89, 20), p('e', 'green', 78, 54), p('f', 'yellow', 11, 44),
+      b('b1', 8, 8), b('b2', 13, 12), b('b3', 87, 8), b('b4', 92, 12), b('b5', 8, 52), b('b6', 13, 56), b('b7', 87, 52), b('b8', 92, 56)],
+      [A('run', [25, 12], [78, 9], 1), A('run', [89, 23], [89, 45], 1), A('run', [75, 54], [22, 54], 1), A('run', [11, 41], [11, 20], 1)]],
+    ['Einen Ball holen und in die eigene Höhle dribbeln', [p('a', 'red', 82, 20), b('ab', 80, 18), p('d', 'blue', 80, 46), b('db', 78, 48), p('e', 'green', 22, 50), b('eb', 20, 52), p('f', 'yellow', 20, 18), b('fb', 17, 20),
+      b('b3', 87, 8), b('b4', 92, 12), b('b5', 8, 52), b('b7', 87, 52), b('b2', 13, 12)],
+      [A('dribble', [79, 17], [21, 10], 2, [50, 22]), A('dribble', [77, 47], [84, 14], 2, [70, 30]), A('dribble', [21, 53], [80, 56], 2, [50, 42]), A('dribble', [16, 21], [12, 46], 2, [26, 34])]]),
+
+  'f-offenes-tor': S('funino', [],
+    ['Rot dribbelt los, Blau startet an der rechten Grundlinie', [p('a', 'red', 12, 32), b('ab', 15, 32), o('d', 'blue', 88, 32), p('w1', 'red', 6, 58), p('w2', 'red', 14, 58), o('w3', 'blue', 86, 58), o('w4', 'blue', 94, 58)],
+      [A('dribble', [16, 32], [42, 30], 1), A('run', [85, 32], [68, 30], 1)]],
+    ['Welches Tor ist offen? Hin dribbeln und aus der Schusszone schießen', [p('a', 'red', 50, 34), b('ab', 53, 35), o('d', 'blue', 72, 18), p('w1', 'red', 6, 58), p('w2', 'red', 14, 58), o('w3', 'blue', 86, 58), o('w4', 'blue', 94, 58)],
+      [A('dribble', [54, 36], [84, 46], 2, [70, 46]), A('shot', [86, 47], [96, 50])]],
+    ['Erobert Blau den Ball, schießt Blau auf die linken Tore', [o('d', 'blue', 62, 30), b('db', 59, 30), p('a', 'red', 72, 42), p('w1', 'red', 6, 58), p('w2', 'red', 14, 58), o('w3', 'blue', 86, 58), o('w4', 'blue', 94, 58)],
+      [A('dribble', [58, 29], [18, 18], 3), A('run', [69, 41], [52, 36])]]),
+
+  'f-funino-joker': S('funino', [],
+    ['Der Joker (J) spielt immer mit dem Team am Ball', [p('a', 'red', 34, 22), b('ab', 37, 23), p('d', 'red', 40, 46), p('j', 'yellow', 56, 34, 'J'), o('e', 'blue', 68, 20), o('f', 'blue', 70, 44)],
+      [A('pass', [38, 24], [53, 33], 1), A('run', [43, 46], [74, 54], 1, [60, 56])]],
+    ['Der Joker passt, aber schießt nie selbst', [p('a', 'red', 50, 16), p('d', 'red', 80, 52), p('j', 'yellow', 58, 36, 'J'), b('jb', 61, 37), o('e', 'blue', 72, 22), o('f', 'blue', 90, 30)],
+      [A('pass', [62, 38], [78, 50], 2), A('shot', [83, 52], [96, 50], 2)]],
+    ['Blau erobert den Ball, der Joker wechselt zu Blau', [o('e', 'blue', 64, 26), b('eb', 61, 27), o('f', 'blue', 74, 46), p('j', 'yellow', 42, 32, 'J'), p('a', 'red', 54, 16), p('d', 'red', 56, 48)],
+      [A('pass', [60, 28], [45, 31], 3), A('run', [72, 44], [36, 50], 3, [56, 58])]]),
+
+  'x-trick-des-tages': S('halle', [cone(8, 6), cone(92, 6), cone(8, 58), cone(92, 58)],
+    ['Trainer zeigt den Trick langsam vor', [c(50, 14), b('cb', 54, 16), p('a', 'red', 28, 40), p('d', 'blue', 42, 46), p('e', 'yellow', 58, 46), p('f', 'green', 72, 40)],
+      [A('dribble', [55, 17], [56, 25], 1, [62, 20])]],
+    ['Alle dribbeln frei und probieren den Trick immer wieder', [p('a', 'red', 22, 16), b('ab', 25, 17), p('d', 'blue', 76, 18), b('db', 73, 19), p('e', 'yellow', 26, 46), b('eb', 29, 46), p('f', 'green', 74, 48), b('fb', 71, 48)],
+      [A('dribble', [26, 18], [26, 28], 2, [46, 22]), A('dribble', [72, 20], [72, 30], 2, [54, 24]), A('dribble', [30, 46], [48, 52]), A('dribble', [70, 48], [56, 40])]],
+    ['Trick-Spiegel: Eines macht vor, das andere nach', [p('a', 'red', 36, 30), b('ab', 39, 30), p('d', 'blue', 64, 30), b('db', 61, 30)],
+      [A('dribble', [40, 31], [38, 40], 3, [46, 36]), A('dribble', [60, 31], [62, 40], 3, [54, 36])]]),
+
+  'h-trollbruecke': S('halle', [zone(42, 2, 16, 60, 'orange'), cone(42, 2), cone(58, 2), cone(42, 62), cone(58, 62), line(8, 4, 8, 60), line(92, 4, 92, 60), label(50, 60, 'Brücke')],
+    ['Alle rufen „Troll, Troll, wir kommen!“ und dribbeln los', [p('a', 'red', 6, 12), b('ab', 9, 13), p('d', 'blue', 6, 25), b('db', 9, 26), p('e', 'yellow', 6, 38), b('eb', 9, 39), p('f', 'green', 6, 51), b('fb', 9, 52), o('t', 'orange', 50, 30, 'T')],
+      [A('dribble', [10, 13], [36, 14], 1), A('dribble', [10, 26], [36, 24], 1), A('dribble', [10, 39], [36, 40], 1), A('dribble', [10, 52], [36, 52], 1)]],
+    ['Der Troll darf nur auf der Brücke Bälle wegspielen', [p('a', 'red', 62, 12), b('ab', 65, 13), p('d', 'blue', 46, 22), b('db', 49, 23), p('e', 'yellow', 60, 40), b('eb', 63, 40), p('f', 'green', 44, 50), b('fb', 47, 50), o('t', 'orange', 54, 32, 'T')],
+      [A('dribble', [66, 13], [88, 14], 2), A('run', [53, 35], [48, 46], 2), A('dribble', [64, 41], [88, 44])]],
+    ['Ball verloren? Holen und einfach noch einmal starten', [p('a', 'red', 94, 14), p('d', 'blue', 94, 26), p('e', 'yellow', 94, 42), p('f', 'green', 44, 52), b('fb', 30, 58), o('t', 'orange', 50, 40, 'T')],
+      [A('run', [42, 54], [32, 58]), A('dribble', [28, 57], [12, 50], 3)]]),
+
+  'h-tore-express': S('halle', [...gate(30, 12, 20), ...gate(70, 12, 20), ...gate(30, 44, 52), ...gate(70, 44, 52), ...gate(50, 28, 36)],
+    ['A passt durch das Hütchentor zu B', [p('a', 'red', 18, 16, 'A'), b('ab', 21, 16), p('d', 'red', 42, 16, 'B'), p('e', 'blue', 58, 48, 'A'), b('eb', 61, 48), p('f', 'blue', 82, 48, 'B')],
+      [A('pass', [22, 16], [39, 16], 1), A('pass', [62, 48], [79, 48], 1)]],
+    ['B dribbelt zum nächsten freien Tor, A läuft mit auf die andere Seite', [p('a', 'red', 18, 13, 'A'), p('d', 'red', 42, 18, 'B'), b('db', 45, 18), p('e', 'blue', 58, 48, 'A'), p('f', 'blue', 82, 48, 'B'), b('fb', 79, 48)],
+      [A('dribble', [46, 18], [62, 16], 2), A('run', [20, 13], [80, 10], 2, [50, 0])]],
+    ['Jetzt passt B durch das Tor zu A', [p('a', 'red', 82, 16, 'A'), p('d', 'red', 60, 16, 'B'), b('db', 63, 16), p('e', 'blue', 58, 48, 'A'), p('f', 'blue', 82, 48, 'B')],
+      [A('pass', [64, 16], [79, 16], 3)]]),
+
+  'v-leuchttuerme': S('rasen', [hoop(22, 14), hoop(50, 10), hoop(78, 14), hoop(22, 50), hoop(50, 54), hoop(78, 50)],
+    ['Ein Schiff passt flach zu einem Leuchtturm im Reifen', [p('l1', 'yellow', 22, 50), p('l2', 'yellow', 78, 14), p('l3', 'yellow', 50, 54), p('s1', 'red', 38, 30), b('s1b', 36, 33), p('s2', 'red', 64, 32), b('s2b', 66, 35)],
+      [A('pass', [35, 34], [24, 47], 1), A('dribble', [67, 36], [76, 44])]],
+    ['Das Schiff läuft sofort in einen freien Reifen', [p('l1', 'yellow', 22, 50), b('l1b', 24, 48), p('l2', 'yellow', 78, 14), p('l3', 'yellow', 50, 54), p('s1', 'red', 38, 30), p('s2', 'red', 74, 42), b('s2b', 76, 44)],
+      [A('run', [39, 27], [49, 14], 2)]],
+    ['Der alte Leuchtturm ist jetzt ein Schiff und dribbelt los', [p('l1', 'yellow', 24, 46), b('l1b', 26, 44), p('l2', 'yellow', 78, 14), p('l3', 'yellow', 50, 54), p('s1', 'red', 50, 10), p('s2', 'red', 74, 42), b('s2b', 76, 44)],
+      [A('dribble', [27, 43], [44, 32], 3)]]),
+
+  'd-huetchen-kegeln': S('rasen', [cone(50, 12), cone(50, 22), cone(50, 32), cone(50, 42), cone(50, 52), line(26, 4, 26, 60), line(74, 4, 74, 60)],
+    ['Von der eigenen Linie aus auf die Hütchen passen', [p('a', 'red', 20, 14), b('ab', 23, 15), p('d', 'red', 20, 32), b('db', 23, 33), p('e', 'red', 20, 50), b('eb', 23, 50), p('f', 'blue', 80, 22), p('g', 'blue', 80, 40), p('h', 'blue', 80, 56)],
+      [A('pass', [24, 15], [48, 21], 1), A('pass', [24, 50], [48, 43], 1)]],
+    ['Durchgerollte Bälle nimmt das andere Team an und passt zurück', [p('a', 'red', 20, 14), p('d', 'red', 20, 32), p('e', 'red', 20, 50), p('f', 'blue', 80, 22), b('fb', 77, 23), p('g', 'blue', 80, 40), b('gb', 77, 40), p('h', 'blue', 80, 56)],
+      [A('pass', [76, 23], [52, 31], 2), A('pass', [76, 41], [52, 51], 2)]]),
+
+  'h-ritterduell': S('halle', [zone(8, 4, 84, 24, 'blue'), zone(8, 36, 84, 24, 'green'), goal(6, 16, 90, 8), goal(94, 16, -90, 8), goal(6, 48, 90, 8), goal(94, 48, -90, 8)],
+    ['1 gegen 1 auf die beiden Tore', [p('a', 'red', 40, 16), b('ab', 43, 16), o('d', 'blue', 62, 18), p('e', 'yellow', 62, 48), b('eb', 59, 48), o('f', 'green', 40, 46)],
+      [A('dribble', [44, 15], [86, 12], 1, [60, 8]), A('dribble', [58, 49], [14, 50], 1, [38, 58])]],
+    ['Tor! Der Verteidiger holt am eigenen Tor einen neuen Ball', [p('a', 'red', 80, 10), o('d', 'blue', 88, 22), b('db', 85, 22), p('e', 'yellow', 14, 46), o('f', 'green', 22, 54)],
+      [A('dribble', [84, 22], [54, 20], 2)]],
+    ['Nach 30–40 Sekunden rückt das Kind mit Leibchen ein Feld weiter', [p('a', 'red', 72, 12), o('d', 'blue', 40, 20), p('e', 'yellow', 30, 50), o('f', 'green', 60, 44)],
+      [A('run', [40, 23], [40, 42], 3), A('run', [60, 41], [60, 22], 3)]]),
+
+  'x-eltern-tunnel': S('halle', [cone(4, 4), cone(80, 4), cone(4, 60), cone(80, 60), cone(93, 24), cone(93, 40), label(86, 58, 'E = Eltern')],
+    ['Ball durch die Beine eines Elternteils spielen', [o('e1', 'orange', 36, 24, 'E'), o('e2', 'orange', 52, 44, 'E'), o('e3', 'orange', 62, 16, 'E'), o('e4', 'orange', 92, 32, 'E'),
+      p('a', 'red', 12, 14), b('ab', 15, 15), p('d', 'blue', 20, 52), b('db', 23, 51)],
+      [A('pass', [16, 16], [44, 28], 1), A('pass', [24, 50], [62, 40])]],
+    ['Selbst außen herumlaufen und den Ball wieder mitnehmen', [o('e1', 'orange', 36, 24, 'E'), o('e2', 'orange', 52, 44, 'E'), o('e3', 'orange', 62, 16, 'E'), o('e4', 'orange', 92, 32, 'E'),
+      p('a', 'red', 14, 16), b('ab', 44, 28), p('d', 'blue', 26, 50), b('db', 62, 40)],
+      [A('run', [16, 13], [44, 25], 2, [36, 6]), A('run', [28, 53], [60, 43], 2, [50, 60])]],
+    ['Nach 3 Tunneln aufs Hütchentor, Torwart hält nur auf Knien', [o('e1', 'orange', 36, 24, 'E'), o('e2', 'orange', 52, 44, 'E'), o('e3', 'orange', 62, 16, 'E'), o('e4', 'orange', 92, 32, 'E'),
+      p('a', 'red', 74, 28), b('ab', 77, 29), p('d', 'blue', 66, 46), b('db', 69, 45)],
+      [A('shot', [78, 29], [92, 38], 3)]]),
+
+  'x-rollender-riese': S('halle', [line(4, 14, 96, 14), line(4, 50, 96, 50)],
+    ['Der Trainer rollt den Riesen (R) langsam durch die Mitte', [c(8, 38), o('r', 'orange', 20, 32, 'R'), p('a', 'red', 30, 8), b('ab', 32, 11), p('d', 'blue', 54, 8), b('db', 56, 11), p('e', 'yellow', 42, 56), b('eb', 44, 53), p('f', 'green', 68, 56), b('fb', 70, 53)],
+      [A('run', [23, 32], [44, 32], 1)]],
+    ['Alle schießen gleichzeitig von ihrer Linie auf den Riesen', [c(8, 38), o('r', 'orange', 50, 32, 'R'), p('a', 'red', 30, 8), p('d', 'blue', 70, 8), p('e', 'yellow', 36, 56), p('f', 'green', 66, 56)],
+      [A('shot', [32, 11], [47, 29], 2), A('shot', [68, 11], [53, 29], 2), A('shot', [38, 53], [48, 36], 2), A('run', [53, 32], [72, 32])]],
+    ['Treffer: Alle rufen „Bumm!“. Ball holen, zurück hinter die Linie', [c(8, 38), o('r', 'orange', 70, 32, 'R'), p('a', 'red', 46, 24), b('ab', 48, 26), p('d', 'blue', 58, 40), b('db', 56, 42)],
+      [A('dribble', [47, 23], [36, 10], 3), A('dribble', [57, 44], [50, 56], 3)]]),
+
+  'h-champions-league': S('halle', [line(50, 2, 50, 62, false), goal(26, 4, 0, 10), goal(26, 60, 0, 10), goal(74, 4, 0, 10), goal(74, 60, 0, 10), label(10, 59, 'Feld 1'), label(90, 59, 'Finale')],
+    ['Auf jedem Feld 2 gegen 2, ca. 2–3 Minuten', [p('a', 'red', 20, 44), b('ab', 22, 41), p('d', 'red', 34, 50), o('e', 'blue', 28, 22), o('f', 'blue', 34, 30),
+      p('g', 'yellow', 70, 22), b('gb', 72, 19), p('h', 'yellow', 84, 28), o('i', 'green', 66, 42), o('j', 'green', 80, 46)],
+      [A('dribble', [22, 40], [26, 12], 1, [12, 26]), A('shot', [72, 18], [74, 6], 1)]],
+    ['Pfiff: Gewinner ein Feld Richtung Finale, Verlierer eins zurück', [p('a', 'red', 22, 14), p('d', 'red', 32, 24), o('e', 'blue', 12, 46), o('f', 'blue', 12, 30),
+      p('g', 'yellow', 66, 16), p('h', 'yellow', 84, 16), o('i', 'green', 68, 46), o('j', 'green', 80, 52)],
+      [A('run', [25, 13], [62, 26], 2, [44, 4]), A('run', [35, 26], [76, 30], 2, [52, 18]), A('run', [65, 46], [24, 36], 2, [44, 56]), A('run', [77, 53], [28, 56], 2, [52, 62])]],
+    ['Nach Tor oder Aus: neuen Ball vom eigenen Tor aus eindribbeln', [p('a', 'red', 66, 56), b('ab', 68, 53), p('d', 'red', 82, 50), p('g', 'yellow', 66, 18), p('h', 'yellow', 84, 24),
+      o('i', 'green', 20, 30), o('j', 'green', 32, 38), o('e', 'blue', 22, 16), o('f', 'blue', 34, 20)],
+      [A('dribble', [69, 52], [72, 34], 3)]]),
+};
+
+writeFileSync(new URL('../../data-src/sketches/bestand-01.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+console.log(Object.keys(out).length);

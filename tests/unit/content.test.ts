@@ -57,3 +57,15 @@ describe('Übungsinhalte', () => {
     for (const e of T) expect(e.players[1] >= 8 || !!e.funino, e.id).toBe(true);
   });
 });
+
+describe('Skizzen-Pakete', () => {
+  const PAKET1 = ['f-funino-3gegen3', 'f-funino-festival', 'f-vier-garagen', 'h-schatzraeuber', 'f-offenes-tor', 'f-funino-joker', 'x-trick-des-tages', 'h-trollbruecke',
+    'h-tore-express', 'v-leuchttuerme', 'd-huetchen-kegeln', 'h-ritterduell', 'x-eltern-tunnel', 'x-rollender-riese', 'h-champions-league'];
+  it('Paket 1: diese 15 IDs haben gültige sketch', () => {
+    for (const id of PAKET1) {
+      const e = EXERCISES.find((x) => x.id === id);
+      expect(e?.sketch, id).toBeTruthy();
+      expect(validateSketch(e!.sketch), id).toEqual([]);
+    }
+  });
+});
