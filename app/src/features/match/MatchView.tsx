@@ -6,6 +6,7 @@ import { matchdayText, shareText } from '../../logic/share';
 import { state, update } from '../../state/store';
 import { Button, Empty, PageHead } from '../../ui/components';
 import { MatchAttendance, TeamBuilder } from './TeamBuilder';
+import { goLive } from './MatchLive';
 
 export function MatchView({ id }: { id: string }) {
   const s = state.value;
@@ -19,6 +20,14 @@ export function MatchView({ id }: { id: string }) {
       <PageHead label={`${fmtDay(md.date, { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${relDay(md.date)}`} title={md.place || 'Spielfest'}>
         <Button variant="secondary" icon="pen" href={`#/spiele/${md.id}/bearbeiten`} aria-label="Bearbeiten" />
       </PageHead>
+      <div class="row">
+        <Button variant="primary" size="l" icon="play" data-go-live disabled={!md.teams.some((t) => t.order.length)} onClick={() => {
+          if (s.liveMatch && s.liveMatch.matchdayId !== md.id && !confirm('Ein anderer Spieltag läuft noch. Beenden und diesen starten?')) return;
+          if (s.liveMatch && s.liveMatch.matchdayId !== md.id) update((st) => { st.liveMatch = null; });
+          goLive(md.id);
+        }}>{s.liveMatch?.matchdayId === md.id ? 'Live fortsetzen' : 'Live starten'}</Button>
+        {md.log.length > 0 && <Button variant="secondary" href={`#/spiele/${md.id}/auswertung`} data-summary-link>Auswertung</Button>}
+      </div>
       <div class="facts"><span>Beginn {md.time} Uhr</span>{md.meet && <span>Treffpunkt {md.meet}</span>}{md.organizer && <span>{md.organizer}</span>}<span>{md.playMin}′ Spiel · {md.pauseMin}′ Pause · bis {md.maxRounds} Runden</span></div>
       <MatchAttendance md={md} />
       <TeamBuilder md={md} />

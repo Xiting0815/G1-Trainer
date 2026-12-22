@@ -1,6 +1,6 @@
 /* Spieltag: Anlegen, Mannschaften, Checkliste, Normalisierung */
 import { cleanLabel, extraNormalizers, idOrNull, int, isDay, obj, safeId, str } from '../state/normalize';
-import type { Kid, Matchday, RoundLog, State, Team } from '../state/types';
+import type { Kid, LiveMatch, LiveTeam, Matchday, RoundLog, State, Team } from '../state/types';
 
 export const TEAM_SIZE = 5, TEAM_MIN = 4;
 export const teamName = (i: number, count: number) => (count === 1 ? 'Hochstadt' : `Hochstadt ${i + 1}`);
@@ -102,3 +102,150 @@ extraNormalizers.matchdays = (v, s) => {
   const seen = new Set<string>();
   return (Array.isArray(v) ? v : []).map((m) => normMatchday(m, s)).filter((m): m is Matchday => !!m && !seen.has(m.id) && !!seen.add(m.id)).slice(-100);
 };
+
+/* ---------- Live: Runden, Rotation, Feldwechsel (alle Funktionen rein, `now` als Parameter) ---------- */
+
+export const ON_FIELD = 3;
+const MIN = 60_000;
+
+export function newLive(md: Matchday, now: number): LiveMatch {
+  const done = md.log.length ? Math.max(...md.log.map((l) => l.round)) : 0;
+  return {
+    matchdayId: md.id, round: done + 1, phase: done + 1 > md.maxRounds ? 'done' : 'idle', endsAt: null, pausedLeft: null,
+    teams: md.teams.map((t, i) => {
+      const last = [...md.log].reverse().find((l) => l.team === i);
+      const field = last ? nextField(last.field, last.result, md.fields) : md.startField[i] ?? md.startField[0] ?? 1;
+      const seconds: Record<string, number> = {};
+      md.log.filter((l) => l.team === i).forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => (seconds[k] = (seconds[k] || 0) + v)));
+      const onField = t.order.slice().sort((a, b) => (seconds[a] || 0) - (seconds[b] || 0) || t.order.indexOf(a) - t.order.indexOf(b)).slice(0, ON_FIELD);
+      return { order: t.order.slice(), onField: t.order.filter((k) => onField.includes(k)), since: {}, seconds, goalsUs: 0, goalsThem: 0, lastGoal: null, lastEventAt: now, field, outCursor: 0 };
+    }),
+  };
+}
+const nextField = (field: number, result: 'win' | 'loss', fields: number) => (result === 'win' ? Math.max(1, field - 1) : Math.min(fields, field + 1));
+
+export function startRound(lm: LiveMatch, md: Matchday, now: number): void {
+  if (lm.phase === 'play' || lm.phase === 'done') return;
+  lm.phase = 'play'; lm.endsAt = now + md.playMin * MIN; lm.pausedLeft = null;
+  lm.teams.forEach((t) => { t.goalsUs = 0; t.goalsThem = 0; t.lastGoal = null; t.lastEventAt = now; t.since = {}; t.onField.forEach((k) => (t.since[k] = now)); });
+}
+
+/** Spielzeit (s) eines Kindes bis `now`, laufende Einsatzzeit eingerechnet */
+export function playedSec(t: LiveTeam, kid: string, now: number): number {
+  return (t.seconds[kid] || 0) + (t.onField.includes(kid) && t.since[kid] != null ? Math.round((now - t.since[kid]) / 1000) : 0);
+}
+
+/** Wer geht, wer kommt? Raus: meiste Spielzeit (bei Gleichstand am längsten am Stück); rein: wenigste Spielzeit (bei Gleichstand nach Reihenfolge) */
+export function nextSwap(t: LiveTeam, now: number): { out: string; in: string } | null {
+  const bench = t.order.filter((k) => !t.onField.includes(k));
+  if (!bench.length || !t.onField.length) return null;
+  const out = t.onField.slice().sort((a, b) => playedSec(t, b, now) - playedSec(t, a, now) || (t.since[a] ?? now) - (t.since[b] ?? now) || t.onField.indexOf(a) - t.onField.indexOf(b))[0];
+  const n = t.order.length, pos = (k: string) => (t.order.indexOf(k) - t.outCursor + n) % n;
+  const inn = bench.slice().sort((a, b) => playedSec(t, a, now) - playedSec(t, b, now) || pos(a) - pos(b))[0];
+  return { out, in: inn };
+}
+
+export function rotate(lm: LiveMatch, ti: number, now: number): void {
+  const t = lm.teams[ti]; if (!t) return;
+  t.lastEventAt = now;
+  if (lm.phase !== 'play') return;
+  const sw = nextSwap(t, now); if (!sw) return;
+  t.seconds[sw.out] = playedSec(t, sw.out, now);
+  delete t.since[sw.out];
+  t.onField = t.onField.map((k) => (k === sw.out ? sw.in : k));
+  t.since[sw.in] = now;
+  t.outCursor = (t.order.indexOf(sw.in) + 1) % t.order.length;
+}
+
+export function goal(lm: LiveMatch, ti: number, who: 'us' | 'them', now: number): void {
+  const t = lm.teams[ti]; if (!t || lm.phase !== 'play') return;
+  if (who === 'us') t.goalsUs++; else t.goalsThem++;
+  t.lastGoal = who;
+  rotate(lm, ti, now);
+}
+
+/** Ergebnis ohne Tabelle: mehr Tore; Gleichstand → letztes Tor; 0:0 → Schere-Stein-Papier */
+export function roundResult(t: LiveTeam, rps?: 'won' | 'lost' | null): 'win' | 'loss' {
+  if (t.goalsUs !== t.goalsThem) return t.goalsUs > t.goalsThem ? 'win' : 'loss';
+  if (t.lastGoal) return t.lastGoal === 'us' ? 'win' : 'loss';
+  return rps === 'lost' ? 'loss' : 'win';
+}
+
+/** Runde beenden; gibt false zurück, wenn keine Runde lief (z. B. doppelt nach Neuladen) */
+export function endRound(lm: LiveMatch, md: Matchday, now: number, rps?: 'won' | 'lost' | (('won' | 'lost' | null)[]) | null): boolean {
+  if (lm.phase !== 'play') return false;
+  lm.teams.forEach((t, ti) => {
+    const before: Record<string, number> = {};
+    md.log.filter((l) => l.team === ti).forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => (before[k] = (before[k] || 0) + v)));
+    t.onField.forEach((k) => { t.seconds[k] = playedSec(t, k, now); t.since[k] = now; });
+    const sec: Record<string, number> = {};
+    t.order.forEach((k) => { const d = (t.seconds[k] || 0) - (before[k] || 0); if (d > 0) sec[k] = d; });
+    const r = Array.isArray(rps) ? rps[ti] ?? null : rps ?? null;
+    const result = roundResult(t, r);
+    md.log.push({ team: ti, round: lm.round, field: t.field, goalsUs: t.goalsUs, goalsThem: t.goalsThem, lastGoal: t.lastGoal, rps: !t.lastGoal && t.goalsUs === t.goalsThem ? r : null, result, seconds: sec });
+    t.field = nextField(t.field, result, md.fields);
+    t.lastEventAt = now;
+  });
+  lm.round++;
+  lm.phase = lm.round > md.maxRounds ? 'done' : 'pause';
+  lm.endsAt = lm.phase === 'pause' ? now + md.pauseMin * MIN : null;
+  return true;
+}
+
+export function hints(lm: LiveMatch, md: Matchday, now: number, ti?: number): string[] {
+  const out: string[] = [];
+  if (lm.round > md.maxRounds) out.push('Tageslimit erreicht');
+  if (lm.phase !== 'play') return out;
+  const idx = ti == null ? lm.teams.map((_, i) => i) : [ti];
+  const pre = (i: number) => (ti == null && lm.teams.length > 1 ? (md.teams[i]?.name || 'Mannschaft ' + (i + 1)) + ': ' : '');
+  idx.forEach((i) => {
+    const t = lm.teams[i]; if (!t) return;
+    if (now - t.lastEventAt >= 3 * MIN && t.order.length > t.onField.length) out.push(pre(i) + '3 Minuten ohne Tor – jetzt wechseln');
+    if (t.goalsThem - t.goalsUs >= 3) out.push(pre(i) + '3-Tore-Regel: Ihr dürft mit einem Kind mehr spielen');
+    if (t.goalsUs - t.goalsThem >= 3) out.push(pre(i) + '3-Tore-Regel: Der Gegner darf mit einem Kind mehr spielen');
+  });
+  return out;
+}
+
+export function totalSeconds(md: Matchday): Record<string, number> {
+  const r: Record<string, number> = {};
+  md.log.forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => (r[k] = (r[k] || 0) + v)));
+  return r;
+}
+
+export function seasonMinutes(s: State): Record<string, { minutes: number; matchdays: number }> {
+  const r: Record<string, { minutes: number; matchdays: number }> = {};
+  s.matchdays.filter((m) => m.log.length).forEach((m) => {
+    const sec = totalSeconds(m);
+    m.teams.flatMap((t) => t.order).forEach((k) => { const x = (r[k] ||= { minutes: 0, matchdays: 0 }); x.matchdays++; x.minutes += Math.round((sec[k] || 0) / 60); });
+  });
+  return r;
+}
+
+/** Ampel: Abweichung vom Mittel > 20 % */
+export function fairness(sec: Record<string, number>, ids: string[]): Record<string, 'ok' | 'low' | 'high'> {
+  const v = ids.map((k) => sec[k] || 0), avg = v.reduce((a, b) => a + b, 0) / (v.length || 1);
+  const r: Record<string, 'ok' | 'low' | 'high'> = {};
+  ids.forEach((k) => { const x = sec[k] || 0; r[k] = !avg || Math.abs(x - avg) <= avg * 0.2 ? 'ok' : x < avg ? 'low' : 'high'; });
+  return r;
+}
+
+function normLive(v: unknown, s: State): LiveMatch | null {
+  const o = obj(v);
+  const md = s.matchdays.find((m) => m.id === o.matchdayId);
+  if (!md || !Array.isArray(o.teams)) return null;
+  const phase = ['idle', 'play', 'pause', 'done'].includes(o.phase) ? o.phase : 'idle';
+  const num = (x: unknown) => (typeof x === 'number' && isFinite(x) ? x : null);
+  const rec = (x: unknown, ok: Set<string>) => { const r: Record<string, number> = {}; Object.entries(obj(x)).forEach(([k, n]) => { if (ok.has(k) && num(n) != null) r[k] = n as number; }); return r; };
+  const teams: LiveTeam[] = md.teams.map((mt, i) => {
+    const t = obj(o.teams[i]), ok = new Set(mt.order);
+    const onField = (Array.isArray(t.onField) ? t.onField : []).filter((k: unknown): k is string => typeof k === 'string' && ok.has(k)).slice(0, ON_FIELD);
+    return {
+      order: mt.order.slice(), onField: onField.length ? onField : mt.order.slice(0, ON_FIELD), since: rec(t.since, ok), seconds: rec(t.seconds, ok),
+      goalsUs: int(t.goalsUs, 0, 99) ?? 0, goalsThem: int(t.goalsThem, 0, 99) ?? 0, lastGoal: t.lastGoal === 'us' || t.lastGoal === 'them' ? t.lastGoal : null,
+      lastEventAt: num(t.lastEventAt) ?? Date.now(), field: int(t.field, 1, md.fields) ?? 1, outCursor: int(t.outCursor, 0, 20) ?? 0,
+    };
+  });
+  return { matchdayId: md.id, round: int(o.round, 1, 20) ?? 1, phase, endsAt: num(o.endsAt), pausedLeft: num(o.pausedLeft), teams };
+}
+extraNormalizers.liveMatch = (v, s) => normLive(v, s);

@@ -47,7 +47,7 @@ export interface Matchday {
 }
 export interface LiveTeam {
   order: string[]; onField: string[]; since: Record<string, number>; seconds: Record<string, number>;
-  goalsUs: number; goalsThem: number; lastGoal: 'us' | 'them' | null; lastEventAt: number; field: number;
+  goalsUs: number; goalsThem: number; lastGoal: 'us' | 'them' | null; lastEventAt: number; field: number; outCursor: number;
 }
 export interface LiveMatch { matchdayId: string; round: number; phase: 'idle' | 'play' | 'pause' | 'done'; endsAt: number | null; pausedLeft: number | null; teams: LiveTeam[] }
 

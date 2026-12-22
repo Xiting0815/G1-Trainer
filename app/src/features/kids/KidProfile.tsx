@@ -1,3 +1,4 @@
+import { seasonMinutes } from '../../logic/match';
 import { useState } from 'preact/hooks';
 import { attendanceInfo, previousValue, RATING_AREAS } from '../../logic/rating';
 import { fmtDay } from '../../logic/plan';
@@ -59,6 +60,7 @@ export function KidProfile({ id }: { id: string }) {
     try { setMsg((await setPhoto(kid.id, await resizePhoto(f))) ? 'Foto gespeichert' : 'Foto konnte nicht gespeichert werden.'); }
     catch (err) { setMsg((err as Error).message); }
   };
+  const sm = seasonMinutes(state.value)[kid.id];
   const meta = [kid.year ? 'Jahrgang ' + kid.year : '', kid.eligible ? 'spielberechtigt' : 'nicht spielberechtigt', kid.active ? '' : 'inaktiv'].filter(Boolean).join(' · ');
   return (
     <div class="stack-l" data-kid-profile={kid.id}>
@@ -74,6 +76,7 @@ export function KidProfile({ id }: { id: string }) {
         {kid.passNr && <span title="nur auf diesem Gerät">Pass {kid.passNr}</span>}
         <span>{att.expected ? `${att.present} von ${att.expected} Trainings (${att.rate} %)` : 'noch kein Training'}</span>
         {att.last && <span>zuletzt {fmtDay(att.last)}</span>}
+        {sm && <span data-season-minutes>Spieltage: {sm.matchdays} · Minuten: {sm.minutes}</span>}
         {att.missedInRow >= 2 && <span class="warn-text">{att.missedInRow}× in Folge gefehlt</span>}
       </div>
       <GoalCard kid={kid} />

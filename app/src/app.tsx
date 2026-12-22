@@ -15,6 +15,8 @@ import { Finish } from './features/plan/Finish';
 import { MatchList } from './features/match/MatchList';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
+import { MatchLive } from './features/match/MatchLive';
+import { MatchSummary } from './features/match/MatchSummary';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -40,6 +42,8 @@ function Page() {
   if (r.tab === 'spiele') {
     if (!a) return <MatchList />;
     if (a === 'neu') return <MatchForm />;
+    if (r.path[2] === 'live') return <MatchLive id={a} />;
+    if (r.path[2] === 'auswertung') return <MatchSummary id={a} />;
     return r.path[2] === 'bearbeiten' ? <MatchForm id={a} /> : <MatchView id={a} />;
   }
   return <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTeams, CHECKLIST, newMatchday } from '../../app/src/logic/match';
+import { buildTeams, CHECKLIST, newMatchday, newLive, startRound, goal, rotate, endRound, hints, totalSeconds, seasonMinutes } from '../../app/src/logic/match';
 import { matchdayText } from '../../app/src/logic/share';
 import { normState } from '../../app/src/state/normalize';
 import type { Kid } from '../../app/src/state/types';
@@ -61,5 +61,88 @@ describe('Mannschaften', () => {
     expect(t).toContain('Bitte mindestens 3 Meter Abstand zum Feld');
     expect(t).toContain('Die Kinder entscheiden selbst – bitte nicht reinrufen');
     expect(t).toContain('Nach dem Spiel gibt es den Handshake');
+  });
+});
+
+const T0 = 1_800_000_000_000;
+const md5 = () => ({ ...newMatchday('2027-01-16', 'md1'), teamCount: 1 as const, teams: [{ name: 'Hochstadt', order: ['a', 'b', 'c', 'd', 'e'] }] });
+
+describe('Spieltag live', () => {
+  it('rotate nimmt längsten Feldspieler raus, ersten Wartenden rein', () => {
+    const md = md5(), lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    expect(lm.teams[0].onField).toEqual(['a', 'b', 'c']);
+    lm.teams[0].since.b = T0 - 5000; // b spielt am längsten
+    rotate(lm, 0, T0 + 60_000);
+    expect(lm.teams[0].onField.sort()).toEqual(['a', 'c', 'd']);
+    expect(lm.teams[0].seconds.b).toBe(65);
+    expect(lm.teams[0].lastEventAt).toBe(T0 + 60_000);
+    rotate(lm, 0, T0 + 120_000);
+    expect(lm.teams[0].onField).toContain('e');
+  });
+  it('5 Kinder, 7 min Runde, Tor alle 60 s → Spielzeiten je Kind unterscheiden sich um ≤ 90 s (über 2 Runden; in einer Runde ≤ 120 s)', () => {
+    const md = md5(), lm = newLive(md, T0);
+    const spread = () => { const sec = totalSeconds(md); const v = ['a', 'b', 'c', 'd', 'e'].map((k) => sec[k] || 0); return [Math.max(...v) - Math.min(...v), v.reduce((x, y) => x + y, 0)]; };
+    startRound(lm, md, T0);
+    for (let i = 1; i <= 6; i++) goal(lm, 0, i % 2 ? 'us' : 'them', T0 + i * 60_000);
+    endRound(lm, md, T0 + 7 * 60_000);
+    expect(spread()).toEqual([120, 3 * 7 * 60]);
+    const T1 = T0 + 10 * 60_000;
+    startRound(lm, md, T1);
+    for (let i = 1; i <= 6; i++) goal(lm, 0, 'us', T1 + i * 60_000);
+    endRound(lm, md, T1 + 7 * 60_000);
+    const [d, sum] = spread();
+    expect(sum).toBe(2 * 3 * 7 * 60);
+    expect(d).toBeLessThanOrEqual(90);
+  });
+  it('endRound 2:2, letztes Tor wir → win, Feld 5 → 4', () => {
+    const md = { ...md5(), startField: [5] }, lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    goal(lm, 0, 'them', T0 + 10_000); goal(lm, 0, 'them', T0 + 20_000); goal(lm, 0, 'us', T0 + 30_000); goal(lm, 0, 'us', T0 + 40_000);
+    expect(endRound(lm, md, T0 + 420_000)).toBe(true);
+    expect(md.log[0]).toMatchObject({ round: 1, field: 5, goalsUs: 2, goalsThem: 2, result: 'win' });
+    expect(lm.teams[0].field).toBe(4);
+    expect(lm.phase).toBe('pause');
+    expect(lm.endsAt).toBe(T0 + 420_000 + 3 * 60_000);
+    expect(lm.round).toBe(2);
+  });
+  it('endRound 0:0 rps lost → loss, Feld 8 bleibt 8', () => {
+    const md = { ...md5(), startField: [8] }, lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    endRound(lm, md, T0 + 420_000, 'lost');
+    expect(md.log[0].result).toBe('loss');
+    expect(md.log[0].rps).toBe('lost');
+    expect(lm.teams[0].field).toBe(8);
+  });
+  it('Neuladen-Fall: since bleibt, seconds werden nur einmal verbucht', () => {
+    const md = md5(), lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    const copy = JSON.parse(JSON.stringify(lm));
+    expect(copy.teams[0].since.a).toBe(T0);
+    endRound(copy, md, T0 + 420_000);
+    const once = JSON.stringify(totalSeconds(md));
+    expect(endRound(copy, md, T0 + 420_000)).toBe(false);
+    expect(JSON.stringify(totalSeconds(md))).toBe(once);
+    expect(md.log).toHaveLength(1);
+  });
+  it('hints nach 180 s ohne Ereignis', () => {
+    const md = md5(), lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    expect(hints(lm, md, T0 + 170_000)).toEqual([]);
+    expect(hints(lm, md, T0 + 180_000)).toContain('3 Minuten ohne Tor – jetzt wechseln');
+  });
+  it('hints 3-Tore-Regel bei 0:3', () => {
+    const md = md5(), lm = newLive(md, T0);
+    startRound(lm, md, T0);
+    [1, 2, 3].forEach((i) => goal(lm, 0, 'them', T0 + i * 1000));
+    expect(hints(lm, md, T0 + 4000)).toContain('3-Tore-Regel: Ihr dürft mit einem Kind mehr spielen');
+  });
+  it('Spielminuten über die Saison', () => {
+    const md = md5(), lm = newLive(md, T0);
+    startRound(lm, md, T0); endRound(lm, md, T0 + 420_000);
+    const s = normState({ kids: ['a', 'b', 'c', 'd', 'e'].map((id, i) => kid(i, { id })), matchdays: [md] });
+    const sm = seasonMinutes(s);
+    expect(sm.a).toEqual({ minutes: 7, matchdays: 1 });
+    expect(sm.d).toEqual({ minutes: 0, matchdays: 1 });
   });
 });
