@@ -4,5 +4,5 @@ const SECOND = { 't-rette-tinkerbell': ['ueberblick'], 't-weltraum-invasoren': [
 const out = [];
 for (const [tech, list] of [['schuss', schuss], ['annahme', annahme], ['ueberblick', ueberblick], ['dribbling', dribbling]])
   for (const e of list) out.push({ id: e.id, name: e.name, short: e.short, tech: [tech, ...(SECOND[e.id] || [])], ...e });
-writeFileSync('new URL('../../data-src/neu-technik.json', import.meta.url)', JSON.stringify(out, null, 1) + '\n');
+writeFileSync(new URL('../../data-src/neu-technik.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 console.log(out.length);
