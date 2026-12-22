@@ -1,0 +1,5958 @@
+[
+ {
+  "id": "t-loeschwasser",
+  "name": "Löschwasser",
+  "short": "Alle schießen gleichzeitig von der Linie auf 4 Minitore und löschen das Feuer.",
+  "tech": [
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "torschuss",
+   "ballgefuehl"
+  ],
+  "duration": 10,
+  "players": [
+   6,
+   12
+  ],
+  "level": 1,
+  "material": [
+   "minitore",
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "12",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 3,
+  "story": "Böse Kobolde haben im Schloss Feuer gelegt. Die Tore sind die brennenden Fenster, eure Bälle sind das Löschwasser. Erst wenn jedes Fenster getroffen ist, ist das Schloss gerettet.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. Je 2 Minitore an beiden Grundlinien, 5–7 m davor jeweils eine Schusslinie aus Hütchen. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle legen ihren Ball an eine Schusslinie.",
+   "Auf „Wasser marsch!“ schießen alle gleichzeitig auf ein Tor.",
+   "Ball holen, zu einer Linie dribbeln, neues Tor aussuchen.",
+   "Ein Fenster ist gelöscht, wenn jedes Kind dort einmal getroffen hat."
+  ],
+  "tips": [
+   "Standbein neben den Ball stellen.",
+   "Fußspitze zeigt beim Zielen auf das Tor.",
+   "Erst aufs Tor schauen, dann schießen."
+  ],
+  "calls": [
+   "Standbein neben den Ball!",
+   "Schau aufs Tor – dann schießen!"
+  ],
+  "easier": "Näher an die Tore, oder Hütchentore (2 m breit) statt Minitore.",
+  "harder": "Gelöscht wird nur mit dem schwächeren Fuß oder nur mit flachem Innenseitstoß.",
+  "source": "https://dfb.de/fileadmin/_dfbdam/111616-394-bam-sp4-01.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "goal",
+     "x": 30,
+     "y": 4,
+     "rot": 0
+    },
+    {
+     "type": "goal",
+     "x": 70,
+     "y": 4,
+     "rot": 0
+    },
+    {
+     "type": "goal",
+     "x": 30,
+     "y": 60,
+     "rot": 180
+    },
+    {
+     "type": "goal",
+     "x": 70,
+     "y": 60,
+     "rot": 180
+    },
+    {
+     "type": "cone",
+     "x": 22,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 38,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 62,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 70,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 78,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 22,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 38,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 62,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 70,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 78,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "label",
+     "x": 50,
+     "y": 20,
+     "text": "Schusslinie"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Alle schießen gleichzeitig von der Linie",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 26,
+       "y": 25
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 26,
+       "y": 21.5
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 25
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 70,
+       "y": 21.5
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 30,
+       "y": 39
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 30,
+       "y": 42.5
+      },
+      {
+       "id": "e",
+       "kind": "player",
+       "color": "green",
+       "x": 74,
+       "y": 39
+      },
+      {
+       "id": "eb",
+       "kind": "ball",
+       "x": 74,
+       "y": 42.5
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        26,
+        20
+       ],
+       "to": [
+        29,
+        7
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        70,
+        20
+       ],
+       "to": [
+        70,
+        7
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        30,
+        44
+       ],
+       "to": [
+        30,
+        57
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        74,
+        44
+       ],
+       "to": [
+        71,
+        57
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Ball holen, an eine andere Linie dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 29,
+       "y": 9
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 31,
+       "y": 9
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 9
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 72,
+       "y": 9
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 30,
+       "y": 55
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 32,
+       "y": 55
+      },
+      {
+       "id": "e",
+       "kind": "player",
+       "color": "green",
+       "x": 71,
+       "y": 55
+      },
+      {
+       "id": "eb",
+       "kind": "ball",
+       "x": 73,
+       "y": 55
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        31,
+        10
+       ],
+       "to": [
+        64,
+        40
+       ],
+       "via": [
+        50,
+        28
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        72,
+        10
+       ],
+       "to": [
+        74,
+        18
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        32,
+        54
+       ],
+       "to": [
+        36,
+        46
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        73,
+        54
+       ],
+       "to": [
+        26,
+        25
+       ],
+       "via": [
+        50,
+        38
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "caption": "Jedes Fenster einmal treffen – dann ist das Feuer aus",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 64,
+       "y": 39
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 64,
+       "y": 42.5
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 74,
+       "y": 25
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 74,
+       "y": 21.5
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 36,
+       "y": 39
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 36,
+       "y": 42.5
+      },
+      {
+       "id": "e",
+       "kind": "player",
+       "color": "green",
+       "x": 26,
+       "y": 25
+      },
+      {
+       "id": "eb",
+       "kind": "ball",
+       "x": 26,
+       "y": 21.5
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        64,
+        44
+       ],
+       "to": [
+        68,
+        57
+       ],
+       "n": 3
+      },
+      {
+       "kind": "shot",
+       "from": [
+        74,
+        20
+       ],
+       "to": [
+        72,
+        7
+       ],
+       "n": 3
+      },
+      {
+       "kind": "shot",
+       "from": [
+        36,
+        44
+       ],
+       "to": [
+        32,
+        57
+       ],
+       "n": 3
+      },
+      {
+       "kind": "shot",
+       "from": [
+        26,
+        20
+       ],
+       "to": [
+        28,
+        7
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-stangentor",
+  "name": "Knochen durchs Hundetor",
+  "short": "Frei dribbeln und den Ball durch Hütchentore in der Mitte schießen – von beiden Seiten.",
+  "tech": [
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "torschuss",
+   "ballgefuehl"
+  ],
+  "duration": 10,
+  "players": [
+   6,
+   12
+  ],
+  "level": 1,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "10",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 2,
+  "story": "Jedes Kind ist ein Hund und hat einen Knochen. Die Knochen werden durch die Hundetore gestoßen – von vorne und von hinten. Wie viele Knochen schaffst du?",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. In der Mitte 3 Tore aus je 2 Hütchen (oder Stangen), 2–3 m breit. 3 m vor und hinter jedem Tor eine kleine Schusslinie aus Hütchen. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln frei durchs Feld.",
+   "An einer Schusslinie stoppen und den Ball durch ein Tor schießen.",
+   "Hinterherlaufen, Ball holen, von der anderen Seite durch das nächste Tor schießen.",
+   "Trainer ruft „Links!“ oder „Rechts!“ – jetzt nur mit diesem Fuß."
+  ],
+  "tips": [
+   "Ball kurz vor dem Schuss mit der Sohle stoppen.",
+   "Mit der Innenseite flach schießen."
+  ],
+  "calls": [
+   "Stopp – zielen – schießen!",
+   "Jetzt mit links!"
+  ],
+  "easier": "Tore breiter machen, Schusslinie näher.",
+  "harder": "Tore schmaler, mit einem Tennisball oder ohne Stoppen direkt aus dem Dribbling schießen.",
+  "source": "https://www.dfb.de/fileadmin/_dfbdam/304-bam-sp4-01.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 26,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 38,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 50,
+     "y": 26,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 50,
+     "y": 38,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 70,
+     "y": 26,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 70,
+     "y": 38,
+     "color": "orange"
+    },
+    {
+     "type": "line",
+     "x1": 18,
+     "y1": 32,
+     "x2": 18,
+     "y2": 32.1,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 42,
+     "y1": 24,
+     "x2": 42,
+     "y2": 40,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 58,
+     "y1": 24,
+     "x2": 58,
+     "y2": 40,
+     "dash": true
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Frei dribbeln, an der Linie stoppen und durchs Tor schießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 14,
+       "y": 32
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 17,
+       "y": 32
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 63,
+       "y": 20
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 61,
+       "y": 22
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 80,
+       "y": 46
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 78,
+       "y": 45
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        18,
+        32
+       ],
+       "to": [
+        40,
+        32
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        61,
+        23
+       ],
+       "to": [
+        58,
+        31
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        78,
+        44
+       ],
+       "to": [
+        76,
+        34
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Ball holen und von der anderen Seite zurückschießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 48,
+       "y": 29
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 46,
+       "y": 32
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 76,
+       "y": 22
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 73,
+       "y": 24
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        45,
+        32
+       ],
+       "to": [
+        24,
+        32
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        72,
+        26
+       ],
+       "to": [
+        64,
+        38
+       ],
+       "via": [
+        74,
+        34
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-super-mario",
+  "name": "Super Mario sammelt Münzen",
+  "short": "Dribbeln und Münzen sammeln: jeder Treffer auf ein Minitor zählt einen Punkt.",
+  "tech": [
+   "schuss",
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "torschuss",
+   "ballgefuehl"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 1,
+  "funino": {
+   "step": 1,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "8",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 3,
+  "story": "Ihr seid Super Mario. In den Toren stecken goldene Münzen – mit jedem Treffer sammelt ihr eine. Wer am Ende die meisten Münzen hat, rettet die Prinzessin.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln im Feld.",
+   "Aus der Schusszone auf ein freies Tor schießen und laut zählen.",
+   "Abwechselnd mit links und rechts schießen.",
+   "Später: 2 Kinder spielen zusammen, einer passt, der andere schießt."
+  ],
+  "tips": [
+   "Mitte vom Fuß trifft Mitte vom Ball.",
+   "Schau, welches Tor gerade frei ist."
+  ],
+  "calls": [
+   "Welches Tor ist frei?",
+   "Und jetzt mit dem anderen Fuß!"
+  ],
+  "easier": "Aus jeder Entfernung schießen, ohne Schusszone.",
+  "harder": "Münze zählt doppelt mit dem schwächeren Fuß; danach 2:2 auf alle 4 Tore.",
+  "source": "https://www.hfv.de/wp-content/uploads/2022/04/Trainingsvorschlaege-Kinderfussball-Bambini.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Dribbeln und in der Schusszone auf ein freies Tor schießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 19,
+       "y": 18
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 78,
+       "y": 44
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 81,
+       "y": 46
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 50,
+       "y": 30
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 52,
+       "y": 30
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        19,
+        18
+       ],
+       "to": [
+        5,
+        14
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        81,
+        46
+       ],
+       "to": [
+        95,
+        50
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        52,
+        30
+       ],
+       "to": [
+        76,
+        18
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Ball holen, zur Mitte dribbeln, anderes Tor suchen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 7,
+       "y": 16
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 8,
+       "y": 18
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 93,
+       "y": 48
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 92,
+       "y": 46
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 78,
+       "y": 18
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 81,
+       "y": 17
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        8,
+        19
+       ],
+       "to": [
+        40,
+        40
+       ],
+       "via": [
+        24,
+        36
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        92,
+        45
+       ],
+       "to": [
+        62,
+        22
+       ],
+       "via": [
+        78,
+        26
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        81,
+        17
+       ],
+       "to": [
+        95,
+        14
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-raketenstart",
+  "name": "Raketenstart",
+  "short": "Ball aus der Hand mit dem Spann hochschießen und wieder fangen.",
+  "tech": [
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "aufwaermen",
+  "focus": [
+   "torschuss",
+   "koordination"
+  ],
+  "duration": 8,
+  "players": [
+   4,
+   16
+  ],
+  "level": 2,
+  "material": [
+   "baelle"
+  ],
+  "materialQty": {
+   "baelle": "1/Kind"
+  },
+  "setupMin": 0,
+  "story": "Jeder Ball ist eine Rakete. Fallen lassen, mit dem Schuh nach oben schießen – und die Rakete sicher wieder landen lassen, also fangen.",
+  "setup": "Freie Fläche, jedes Kind hat einen Ball und genug Abstand zu den anderen (Arme ausstrecken, niemand berühren).",
+  "steps": [
+   "Ball in beiden Händen vor dem Bauch halten.",
+   "Ball fallen lassen und mit dem Schuhband (Spann) nach oben schießen.",
+   "Ball fangen – jeder Fang ist ein Punkt, wer hat zuerst 5?",
+   "Fuß wechseln."
+  ],
+  "tips": [
+   "Fußspitze nach unten strecken, wie eine Ballerina.",
+   "Nur leicht schießen – die Rakete soll zurückkommen."
+  ],
+  "calls": [
+   "Fußspitze lang!",
+   "Schuhband trifft den Ball!"
+  ],
+  "easier": "Ball erst einmal aufprallen lassen, dann hochschießen; oder nur werfen und fangen.",
+  "harder": "Zweimal hintereinander hochschießen, ohne dass der Ball den Boden berührt; abwechselnd links und rechts.",
+  "source": "https://dfb.de/fileadmin/_dfbdam/43769-348-bam-sp4-01.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Ball fallen lassen und mit dem Spann hochschießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 40
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 36
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 50,
+       "y": 40
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 50,
+       "y": 36
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 75,
+       "y": 40
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 75,
+       "y": 36
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        25,
+        35
+       ],
+       "to": [
+        25,
+        14
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        50,
+        35
+       ],
+       "to": [
+        50,
+        14
+       ],
+       "n": 1
+      },
+      {
+       "kind": "shot",
+       "from": [
+        75,
+        35
+       ],
+       "to": [
+        75,
+        14
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Rakete landet – fangen und Punkt zählen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 40,
+       "label": "1"
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 37
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 50,
+       "y": 40,
+       "label": "1"
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 50,
+       "y": 37
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 75,
+       "y": 40,
+       "label": "1"
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 75,
+       "y": 37
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "run",
+       "from": [
+        27,
+        14
+       ],
+       "to": [
+        27,
+        34
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        52,
+        14
+       ],
+       "to": [
+        52,
+        34
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        77,
+        14
+       ],
+       "to": [
+        77,
+        34
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-halbzeit-schusslinie",
+  "name": "Halbzeit mit Schusslinie",
+  "short": "Erst alle bis zur Linie dribbeln und schießen, dann 2:2 – Tore hinter der Linie zählen doppelt.",
+  "tech": [
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "torschuss",
+   "sozial"
+  ],
+  "duration": 12,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 2,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "8",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 3,
+  "story": "Erste Halbzeit: Training für die großen Stürmer, jeder schießt so oft er kann. Zweite Halbzeit: das echte Spiel – und wer von der Schusslinie trifft, bekommt zwei Tore.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Zwei Teams mit Leibchen.",
+  "steps": [
+   "Teil 1: Alle dribbeln mit Ball bis zur Schusslinie und schießen auf ein Tor, alle gleichzeitig.",
+   "Ball holen, anderes Tor wählen, nach 3 Minuten Schluss.",
+   "Teil 2: 2:2 (oder 3:3) auf alle 4 Tore, die anderen Kinder üben am Rand mit Ball.",
+   "Tor aus der Schusszone zählt doppelt, Wechsel nach jedem Tor."
+  ],
+  "tips": [
+   "Beide Füße loben – links genauso wie rechts.",
+   "In der Schusszone nicht lange warten: schießen!"
+  ],
+  "calls": [
+   "Bis zur Linie – und los!",
+   "Schießen, nicht warten!"
+  ],
+  "easier": "Teil 2 als 1:1 oder mit einem Joker, der immer mit dem Ballteam spielt.",
+  "harder": "Doppelt nur mit dem schwächeren Fuß.",
+  "source": "https://dfb.de/fileadmin/_dfbdam/140574-4147-bam-te.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Teil 1: alle dribbeln bis zur Linie und schießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 18
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 27,
+       "y": 18
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 46
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 73,
+       "y": 46
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 46
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 27,
+       "y": 46
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        27,
+        18
+       ],
+       "to": [
+        15,
+        16
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        73,
+        46
+       ],
+       "to": [
+        85,
+        48
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        27,
+        46
+       ],
+       "to": [
+        15,
+        48
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Teil 2: 2 gegen 2, Tor aus der Schusszone zählt doppelt",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 24
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 44
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 24
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 16,
+       "y": 30
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 30,
+       "y": 36
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        25,
+        25
+       ],
+       "to": [
+        35,
+        41
+       ],
+       "via": [
+        36,
+        30
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        34,
+        45
+       ],
+       "to": [
+        6,
+        50
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-kanonenkugel",
+  "name": "Kanonenkugel aus der Freizone",
+  "short": "2:2 auf 4 Tore: In der Freizone vor den Toren darf der Schütze ungestört schießen.",
+  "tech": [
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "torschuss",
+   "sozial"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 3,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "8",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "6"
+  },
+  "setupMin": 3,
+  "story": "Die Freizone ist das Piratendeck. Wer mit dem Ball dort ankommt, darf seine Kanonenkugel in Ruhe abfeuern – niemand darf stören.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Die Schusszone ist die Freizone: Verteidiger dürfen nicht hinein. Zwei Teams mit Leibchen, Bälle am Rand.",
+  "steps": [
+   "2:2 auf alle 4 Tore, Wechselkinder spielen am Rand mit Ball.",
+   "Wer mit Ball in die Freizone dribbelt, schießt ohne Gegner.",
+   "Nach jedem Tor: neue Kinder rein, Neustart von der Grundlinie."
+  ],
+  "tips": [
+   "In der Freizone: kurz hochschauen, dann zielen.",
+   "Genau vor fest: lieber flach in die Ecke."
+  ],
+  "calls": [
+   "Freizone – Zeit zum Zielen!",
+   "Flach in die Ecke!"
+  ],
+  "easier": "Freizone größer machen.",
+  "harder": "Ein Verteidiger darf in die Freizone; oder Tor zählt nur mit Innenseite.",
+  "source": "https://www.footballaustralia.com.au/sites/ffa/files/2024-05/GFF%20Session%20Plan%20-%20Passing%20and%20Receiving.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "zone",
+     "x": 2,
+     "y": 2,
+     "w": 12,
+     "h": 60,
+     "color": "yellow"
+    },
+    {
+     "type": "zone",
+     "x": 86,
+     "y": 2,
+     "w": 12,
+     "h": 60,
+     "color": "yellow"
+    },
+    {
+     "type": "label",
+     "x": 8,
+     "y": 32,
+     "text": "frei"
+    },
+    {
+     "type": "label",
+     "x": 92,
+     "y": 32,
+     "text": "frei"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "2 gegen 2: in die Freizone dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 22
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 27,
+       "y": 22
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 44
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 22,
+       "y": 30
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 30,
+       "y": 40
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        27,
+        22
+       ],
+       "to": [
+        12,
+        18
+       ],
+       "via": [
+        18,
+        16
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "In der Freizone darf niemand stören – in Ruhe schießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 12,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 10,
+       "y": 18
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 44
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 18,
+       "y": 26
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 26,
+       "y": 38
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        10,
+        18
+       ],
+       "to": [
+        5,
+        14
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-pingpong-bank",
+  "name": "Ping-Pong mit der Bank",
+  "short": "Gegen eine umgekippte Langbank passen und den Ball mit der Sohle stoppen.",
+  "tech": [
+   "annahme"
+  ],
+  "venue": [
+   "halle"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "koordination"
+  ],
+  "duration": 10,
+  "players": [
+   6,
+   12
+  ],
+  "level": 1,
+  "material": [
+   "baenke",
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "baenke": "3–4",
+   "huetchen": "1/Kind",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 3,
+  "story": "Die Bank ist ein Ping-Pong-Schläger, der immer zurückspielt. Den Ball fängst du nicht mit der Hand, sondern mit dem Fuß: „Stopp!“",
+  "setup": "3–4 Langbänke umkippen (Sitzfläche zur Seite), je 3 Kinder an einer Bank. Vor jedem Kind ein Hütchen 3–4 m vor der Bank. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Vom Hütchen flach gegen die Bank passen.",
+   "Den zurückkommenden Ball mit der Sohle stoppen und laut „Stopp!“ rufen.",
+   "Nächste Stufe: Ball mit der Innenseite zur Seite mitnehmen und einmal ums Hütchen dribbeln.",
+   "Wer schafft 10 Mal hintereinander?"
+  ],
+  "tips": [
+   "Fuß dem Ball entgegen, dann leicht nachgeben.",
+   "Auf den Ball schauen, bis er liegt."
+  ],
+  "calls": [
+   "Sohle drauf – Stopp!",
+   "Fuß nachgeben, wie ein Kissen!"
+  ],
+  "easier": "Ball zur Bank rollen statt passen, Hütchen näher.",
+  "harder": "Mit links annehmen, mit rechts passen – dann umgekehrt.",
+  "source": "https://dfb.de/fileadmin/_dfbdam/111616-394-bam-sp4-01.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "bench",
+     "x": 30,
+     "y": 8,
+     "w": 24,
+     "rot": 0
+    },
+    {
+     "type": "bench",
+     "x": 70,
+     "y": 8,
+     "w": 24,
+     "rot": 0
+    },
+    {
+     "type": "cone",
+     "x": 22,
+     "y": 34,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 34,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 38,
+     "y": 34,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 62,
+     "y": 34,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 70,
+     "y": 34,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 78,
+     "y": 34,
+     "color": "orange"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Vom Hütchen gegen die Bank passen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 39
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 22,
+       "y": 31
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 38,
+       "y": 39
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 38,
+       "y": 31
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 70,
+       "y": 39
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 70,
+       "y": 31
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        22,
+        30
+       ],
+       "to": [
+        22,
+        11
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        38,
+        30
+       ],
+       "to": [
+        38,
+        11
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        70,
+        30
+       ],
+       "to": [
+        70,
+        11
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Ball kommt zurück: Sohle drauf, „Stopp!“",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 36
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 22,
+       "y": 32
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 38,
+       "y": 36
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 38,
+       "y": 32
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 70,
+       "y": 36
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 70,
+       "y": 32
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        24,
+        11
+       ],
+       "to": [
+        23,
+        30
+       ],
+       "n": 2
+      },
+      {
+       "kind": "pass",
+       "from": [
+        40,
+        11
+       ],
+       "to": [
+        39,
+        30
+       ],
+       "n": 2
+      },
+      {
+       "kind": "pass",
+       "from": [
+        72,
+        11
+       ],
+       "to": [
+        71,
+        30
+       ],
+       "n": 2
+      }
+     ]
+    },
+    {
+     "caption": "Profi-Stufe: mit der Innenseite mitnehmen und ums Hütchen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 15,
+       "y": 44
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 17,
+       "y": 46
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 46,
+       "y": 44
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 44,
+       "y": 46
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 63,
+       "y": 44
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 65,
+       "y": 46
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        22,
+        32
+       ],
+       "to": [
+        16,
+        44
+       ],
+       "via": [
+        12,
+        36
+       ],
+       "n": 3
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        38,
+        32
+       ],
+       "to": [
+        44,
+        44
+       ],
+       "via": [
+        46,
+        36
+       ],
+       "n": 3
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        70,
+        32
+       ],
+       "to": [
+        64,
+        44
+       ],
+       "via": [
+        62,
+        36
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-ball-in-kasten",
+  "name": "Briefträger",
+  "short": "Paare: Ein Kind läuft in eine Zone, das andere passt – Annahme in der Zone gibt einen Punkt.",
+  "tech": [
+   "annahme"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "sozial"
+  ],
+  "duration": 10,
+  "players": [
+   6,
+   12
+  ],
+  "level": 2,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "16",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 2,
+  "story": "Ihr seid Briefträger. Ein Kind bringt die Post (den Ball), das andere wartet im Briefkasten. Kommt der Brief an und bleibt im Kasten liegen, ist er zugestellt.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. 4 Zonen (Briefkästen) aus Hütchen, ca. 3 × 3 m, in den Ecken. Paare mit einem Ball.",
+  "steps": [
+   "Ein Kind läuft in einen freien Briefkasten.",
+   "Der Partner passt (oder wirft) den Ball hinein.",
+   "Ball im Kasten mit Sohle oder Innenseite stoppen – Punkt fürs Paar.",
+   "Rollen tauschen, nächster Briefkasten."
+  ],
+  "tips": [
+   "Zum Ball hindrehen, bevor er kommt.",
+   "Ball nicht prallen lassen, sondern abfedern."
+  ],
+  "calls": [
+   "Dreh dich zum Ball!",
+   "Im Kasten stoppen!"
+  ],
+  "easier": "Partner wirft mit der Hand, Kasten größer.",
+  "harder": "Ein Kind als Hund vor dem Briefkasten, das die Post abfangen will; danach 2:2.",
+  "source": "https://learn.englandfootball.com/sessions/resources/2024/Receiving-session-pass-and-move",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "zone",
+     "x": 6,
+     "y": 6,
+     "w": 16,
+     "h": 16,
+     "color": "yellow"
+    },
+    {
+     "type": "zone",
+     "x": 78,
+     "y": 6,
+     "w": 16,
+     "h": 16,
+     "color": "yellow"
+    },
+    {
+     "type": "zone",
+     "x": 6,
+     "y": 42,
+     "w": 16,
+     "h": 16,
+     "color": "yellow"
+    },
+    {
+     "type": "zone",
+     "x": 78,
+     "y": 42,
+     "w": 16,
+     "h": 16,
+     "color": "yellow"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Ein Kind läuft in einen freien Briefkasten",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 30
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 42,
+       "y": 31
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 50,
+       "y": 24
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 60,
+       "y": 40
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 62,
+       "y": 40
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "blue",
+       "x": 64,
+       "y": 34
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "run",
+       "from": [
+        50,
+        24
+       ],
+       "to": [
+        84,
+        14
+       ],
+       "n": 1
+      },
+      {
+       "kind": "run",
+       "from": [
+        64,
+        34
+       ],
+       "to": [
+        16,
+        50
+       ],
+       "via": [
+        40,
+        52
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Partner passt hinein – im Kasten stoppen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 42,
+       "y": 30
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 84,
+       "y": 15
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 86,
+       "y": 14
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 62,
+       "y": 40
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 15,
+       "y": 50
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "blue",
+       "x": 13,
+       "y": 49
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        44,
+        30
+       ],
+       "to": [
+        82,
+        15
+       ],
+       "n": 2
+      },
+      {
+       "kind": "pass",
+       "from": [
+        60,
+        41
+       ],
+       "to": [
+        17,
+        50
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-weltraum-invasoren",
+  "name": "Weltraum-Invasoren",
+  "short": "Paare passen sich über die Weltraumzone zu, Invasoren an der Seite wollen abfangen.",
+  "tech": [
+   "annahme",
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "sozial"
+  ],
+  "duration": 10,
+  "players": [
+   8,
+   12
+  ],
+  "level": 2,
+  "material": [
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "8",
+   "leibchen": "2",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 2,
+  "story": "Zwischen zwei Planeten liegt der Weltraum. Funksprüche (Pässe) müssen hinüber, aber Invasoren lauern am Rand und schnappen sich jeden Funkspruch, der zu langsam ist.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. In der Mitte eine Zone (ca. 3 m breit) aus Hütchen quer durchs Feld. Paare stehen sich auf beiden Seiten gegenüber, ein Ball pro Paar. 2 Invasoren mit Leibchen an den Enden der Zone.",
+  "steps": [
+   "Paare passen sich über die Zone zu und nehmen an.",
+   "Invasoren laufen in die Zone und fangen Pässe ab.",
+   "Abgefangen? Invasor und Passgeber tauschen.",
+   "Nach jedem Pass einen Schritt zur Seite – neuer Winkel."
+  ],
+  "tips": [
+   "Vor dem Pass hochschauen: Wo ist der Invasor?",
+   "Erster Kontakt weg vom Invasor."
+  ],
+  "calls": [
+   "Kopf hoch vor dem Pass!",
+   "Annahme weg vom Gegner!"
+  ],
+  "easier": "Nur 1 Invasor, der nur gehen darf.",
+  "harder": "Annahme nur mit dem Fuß, der weiter vom Invasor weg ist.",
+  "source": "https://www.footballaustralia.com.au/sites/ffa/files/2024-05/GFF%20Session%20Plan%20-%20Passing%20and%20Receiving.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "zone",
+     "x": 6,
+     "y": 26,
+     "w": 88,
+     "h": 12,
+     "color": "blue"
+    },
+    {
+     "type": "label",
+     "x": 50,
+     "y": 32,
+     "text": "Weltraum"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Über den Weltraum passen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 14
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 50
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "yellow",
+       "x": 65,
+       "y": 14
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 65,
+       "y": 18
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 65,
+       "y": 50
+      },
+      {
+       "id": "i",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 8,
+       "y": 32,
+       "label": "I"
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        25,
+        19
+       ],
+       "to": [
+        25,
+        46
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        65,
+        19
+       ],
+       "to": [
+        65,
+        46
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Invasor will abfangen – Annahme weg vom Gegner",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 14
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 25,
+       "y": 50
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 27,
+       "y": 47
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "yellow",
+       "x": 65,
+       "y": 14
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 65,
+       "y": 50
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 67,
+       "y": 47
+      },
+      {
+       "id": "i",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 20,
+       "y": 32,
+       "label": "I"
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "run",
+       "from": [
+        8,
+        32
+       ],
+       "to": [
+        18,
+        32
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        25,
+        47
+       ],
+       "to": [
+        38,
+        52
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-tor-pass-jagd",
+  "name": "Tor-Pass-Jagd",
+  "short": "Paare passen durch möglichst viele kleine Hütchentore – Annahme gleich Richtung nächstes Tor.",
+  "tech": [
+   "annahme",
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "sozial"
+  ],
+  "duration": 8,
+  "players": [
+   6,
+   16
+  ],
+  "level": 2,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "16",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 2,
+  "story": "Ihr seid Schatzjäger. Jedes Tor ist eine Schatzkiste. Ein Pass durch das Tor öffnet die Kiste – wie viele Kisten schafft ihr in 30 Sekunden?",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. 8 kleine Tore aus je 2 Hütchen (1 m breit) verteilt. Paare mit einem Ball.",
+  "steps": [
+   "Ein Kind passt durch ein Tor, der Partner nimmt auf der anderen Seite an.",
+   "Sofort zum nächsten freien Tor – beide laufen mit.",
+   "Trainer stoppt 30 Sekunden, Paare zählen ihre Tore.",
+   "Zweite Runde: den Rekord knacken."
+  ],
+  "tips": [
+   "Ersten Kontakt schon Richtung nächstes Tor.",
+   "Nicht durch ein Tor, an dem schon ein Paar steht."
+  ],
+  "calls": [
+   "Mitnehmen zum nächsten Tor!",
+   "Welches Tor ist frei?"
+  ],
+  "easier": "Tore breiter, ohne Zeit.",
+  "harder": "Annahme mit dem einen, Pass mit dem anderen Fuß; ein Paar ohne Ball als Störer.",
+  "source": "https://www.irishfa.com/media/28725/skills-development-programme-coaching-manual-5-6-years.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 20,
+     "y": 14,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 20,
+     "y": 22,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 46,
+     "y": 40,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 46,
+     "y": 48,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 74,
+     "y": 14,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 74,
+     "y": 22,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 48,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 56,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 62,
+     "y": 22,
+     "color": "blue"
+    },
+    {
+     "type": "cone",
+     "x": 62,
+     "y": 30,
+     "color": "blue"
+    },
+    {
+     "type": "cone",
+     "x": 84,
+     "y": 42,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 84,
+     "y": 50,
+     "color": "orange"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Durchs Tor passen, Partner nimmt an",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 12,
+       "y": 18
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 15,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 18
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 54,
+       "y": 26
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 57,
+       "y": 26
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 26
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        16,
+        18
+       ],
+       "to": [
+        28,
+        18
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        58,
+        26
+       ],
+       "to": [
+        68,
+        26
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Annahme gleich Richtung nächstes Tor",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 14,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 18
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 33,
+       "y": 21
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 56,
+       "y": 26
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 26
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 72,
+       "y": 29
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        33,
+        22
+       ],
+       "to": [
+        42,
+        40
+       ],
+       "via": [
+        40,
+        28
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        14,
+        18
+       ],
+       "to": [
+        52,
+        44
+       ],
+       "via": [
+        30,
+        36
+       ]
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        72,
+        30
+       ],
+       "to": [
+        80,
+        42
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        56,
+        26
+       ],
+       "to": [
+        88,
+        46
+       ],
+       "via": [
+        74,
+        40
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-rette-tinkerbell",
+  "name": "Rette Tinkerbell",
+  "short": "2er-Teams passen von Feld zu Feld und sammeln Punkte, bei 10 Punkten geht es aufs Tor.",
+  "tech": [
+   "annahme",
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "ballgefuehl",
+   "sozial",
+   "torschuss"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 2,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "12",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 3,
+  "story": "Tinkerbell ist im Tor gefangen. Mit Feenstaub (Punkten) wird sie befreit: Jeder angekommene Pass bringt Staub. Bei 10 Punkten darf euer Team aufs Tor schießen und sie retten.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Das Mittelfeld mit Hütchen in 6 Felder (2 Reihen à 3) teilen. Paare mit einem Ball.",
+  "steps": [
+   "Ein Kind steht in einem Feld, der Partner im Nachbarfeld.",
+   "Pass ins Nachbarfeld: Ball muss dort zur Ruhe kommen. Gerade = 3, schräg = 5 Punkte.",
+   "Nach dem Pass das Feld wechseln.",
+   "Bei 10 Punkten dribbelt das Paar zur Schusszone und schießt auf ein Tor."
+  ],
+  "tips": [
+   "Im Feld annehmen, nicht rausrollen lassen.",
+   "Mitspieler anschauen, dann passen."
+  ],
+  "calls": [
+   "Ball im Feld zur Ruhe bringen!",
+   "Schräg gibt fünf!"
+  ],
+  "easier": "Jeder angekommene Pass = 1 Punkt, Ziel 5.",
+  "harder": "Ein Kobold-Paar ohne Ball stört; danach 2:2 auf die Tore.",
+  "source": "https://www.hfv.de/wp-content/uploads/2022/04/Trainingsvorschlaege-Kinderfussball-Bambini.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "line",
+     "x1": 36,
+     "y1": 8,
+     "x2": 36,
+     "y2": 56,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 50,
+     "y1": 8,
+     "x2": 50,
+     "y2": 56,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 64,
+     "y1": 8,
+     "x2": 64,
+     "y2": 56,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 22,
+     "y1": 32,
+     "x2": 78,
+     "y2": 32,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 22,
+     "y1": 8,
+     "x2": 22,
+     "y2": 56,
+     "dash": true
+    },
+    {
+     "type": "line",
+     "x1": 78,
+     "y1": 8,
+     "x2": 78,
+     "y2": 56,
+     "dash": true
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Pass ins Nachbarfeld: gerade 3, schräg 5 Punkte",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 32,
+       "y": 20
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 44,
+       "y": 44
+      },
+      {
+       "id": "c",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 20
+      },
+      {
+       "id": "cb",
+       "kind": "ball",
+       "x": 68,
+       "y": 21
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "blue",
+       "x": 56,
+       "y": 20
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        33,
+        21
+       ],
+       "to": [
+        42,
+        42
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        67,
+        20
+       ],
+       "to": [
+        58,
+        20
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "10 Punkte? Ab in die Schusszone und Tinkerbell retten",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 24
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "red",
+       "x": 18,
+       "y": 44
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 15,
+       "y": 44
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        40,
+        44
+       ],
+       "to": [
+        16,
+        44
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        15,
+        44
+       ],
+       "to": [
+        6,
+        50
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-koerperteil-stopp",
+  "name": "Körperteil-Stopp",
+  "short": "Alle dribbeln, auf Zuruf wird der Ball mit Sohle, Knie oder Po gestoppt.",
+  "tech": [
+   "annahme"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "aufwaermen",
+  "focus": [
+   "ballgefuehl",
+   "koordination"
+  ],
+  "duration": 6,
+  "players": [
+   4,
+   16
+  ],
+  "level": 1,
+  "material": [
+   "baelle"
+  ],
+  "materialQty": {
+   "baelle": "1/Kind"
+  },
+  "setupMin": 0,
+  "story": "Ein Zauberer friert Bälle ein, aber jedes Mal mit einem anderen Zauberspruch. Wer zuhört und schnell richtig stoppt, ist vor dem Zauber sicher.",
+  "setup": "Freies Feld, Halle oder Rasen. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln kreuz und quer.",
+   "Trainer ruft „Sohle!“, „Innenseite!“, „Knie!“ oder „Po!“ – Ball so stoppen.",
+   "Wer zuerst richtig stoppt, darf den nächsten Spruch rufen.",
+   "Später: Ball hochwerfen, aufprallen lassen und nach dem Aufprall stoppen."
+  ],
+  "tips": [
+   "Weich stoppen: Fuß über den Ball, nicht draufspringen.",
+   "Ball nah am Fuß halten, dann geht das Stoppen schneller."
+  ],
+  "calls": [
+   "Sohle!",
+   "Und jetzt mit dem Knie!"
+  ],
+  "easier": "Nur „Sohle“ und „Po“.",
+  "harder": "Zwei Kommandos hintereinander („Sohle, dann Po!“) oder Ball nach dem Aufprall stoppen.",
+  "source": "https://assets.dfb.de/uploads/000/288/671/original_dfb_schnuppertraining_em2024_Bambini.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Alle dribbeln kreuz und quer",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 21
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 16
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 67,
+       "y": 18
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 48,
+       "y": 44
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 51,
+       "y": 44
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 84,
+       "y": 50
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        25,
+        22
+       ],
+       "to": [
+        40,
+        30
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        67,
+        19
+       ],
+       "to": [
+        56,
+        28
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        51,
+        45
+       ],
+       "to": [
+        66,
+        40
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "„Sohle!“ – alle stoppen den Ball sofort",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 38,
+       "y": 28,
+       "label": "S"
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 40,
+       "y": 30
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 56,
+       "y": 26,
+       "label": "S"
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 55,
+       "y": 29
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 64,
+       "y": 40,
+       "label": "S"
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 66,
+       "y": 41
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 84,
+       "y": 50
+      }
+     ],
+     "arrows": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-farb-signal",
+  "name": "Farbsignal",
+  "short": "Der Trainer hält eine Farbe hoch, alle dribbeln zu einem Hütchen dieser Farbe und umrunden es.",
+  "tech": [
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "aufwaermen",
+  "focus": [
+   "ballgefuehl",
+   "laufen"
+  ],
+  "duration": 6,
+  "players": [
+   4,
+   16
+  ],
+  "level": 1,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "16 (4 Farben)",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 2,
+  "story": "Die Hütchen sind Tankstellen in vier Farben. Der Trainer zeigt, welche Tankstelle gerade offen hat. Wer den Kopf oben hat, sieht es zuerst und tankt als Erstes.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. 16 Hütchen in 4 Farben bunt verteilt. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln frei durchs Feld.",
+   "Trainer hält ein Hütchen hoch (ohne Rufen).",
+   "Alle dribbeln zu einem Hütchen dieser Farbe und umrunden es.",
+   "Danach weiterdribbeln, bis die nächste Farbe kommt."
+  ],
+  "tips": [
+   "Ball nah am Fuß, Augen beim Trainer.",
+   "Nicht alle zum selben Hütchen – nimm ein freies."
+  ],
+  "calls": [
+   "Kopf hoch – welche Farbe?",
+   "Such dir ein freies Hütchen!"
+  ],
+  "easier": "Farbe laut rufen statt zeigen.",
+  "harder": "Zwei Farben nacheinander zeigen; oder: zur Farbe, die NICHT gezeigt wird.",
+  "source": "https://assets.dfb.de/uploads/000/288/671/original_dfb_schnuppertraining_em2024_Bambini.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 20,
+     "y": 14,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 78,
+     "y": 18,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 50,
+     "color": "blue"
+    },
+    {
+     "type": "cone",
+     "x": 72,
+     "y": 48,
+     "color": "blue"
+    },
+    {
+     "type": "cone",
+     "x": 50,
+     "y": 22,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 14,
+     "y": 36,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 88,
+     "y": 36,
+     "color": "green"
+    },
+    {
+     "type": "cone",
+     "x": 44,
+     "y": 44,
+     "color": "green"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Alle dribbeln, Augen beim Trainer",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 34,
+       "y": 30
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 37,
+       "y": 31
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 60,
+       "y": 34
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 62,
+       "y": 36
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 26,
+       "y": 22
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 28,
+       "y": 24
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 50,
+       "y": 58
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        37,
+        32
+       ],
+       "to": [
+        46,
+        36
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        62,
+        37
+       ],
+       "to": [
+        66,
+        42
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        28,
+        25
+       ],
+       "to": [
+        24,
+        30
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Trainer zeigt Blau: zum blauen Hütchen und drumherum",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 26,
+       "y": 46
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 28,
+       "y": 48
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 76,
+       "y": 44
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 74,
+       "y": 46
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 18,
+       "y": 30
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 20,
+       "y": 32
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 50,
+       "y": 58
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        42,
+        32
+       ],
+       "to": [
+        30,
+        46
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        62,
+        34
+       ],
+       "to": [
+        72,
+        44
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-offene-tore",
+  "name": "Offene und geschlossene Tore",
+  "short": "Durch gelbe Hütchentore dribbeln, rote sind zu – der Trainer tauscht die Farben.",
+  "tech": [
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "laufen"
+  ],
+  "duration": 6,
+  "players": [
+   4,
+   16
+  ],
+  "level": 1,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "16 (2 Farben)",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 2,
+  "story": "In der Stadt gibt es Brücken. Gelbe Brücken sind offen, über rote darf niemand. Plötzlich tauscht der Bürgermeister die Schilder – wer merkt es zuerst?",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. 8 Hütchentore (1,5 m breit), 4 aus gelben und 4 aus roten Hütchen, verteilt. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln durch möglichst viele gelbe Tore.",
+   "Vor einem roten Tor: Richtung wechseln.",
+   "Trainer ruft „Tausch!“ – jetzt sind die roten Tore offen.",
+   "Wer zählt die meisten Tore in einer Minute?"
+  ],
+  "tips": [
+   "Vor dem Tor kurz hochschauen.",
+   "Richtungswechsel mit der Sohle zurückziehen."
+  ],
+  "calls": [
+   "Schau, welches Tor offen ist!",
+   "Rot – umdrehen!"
+  ],
+  "easier": "Nur gelbe Tore, kein Tausch.",
+  "harder": "Trainer zeigt mit dem Arm, welche Farbe offen ist, ohne zu rufen.",
+  "source": "https://www.irishfa.com/media/28725/skills-development-programme-coaching-manual-5-6-years.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 20,
+     "y": 14,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 20,
+     "y": 24,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 46,
+     "y": 40,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 46,
+     "y": 50,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 74,
+     "y": 12,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 74,
+     "y": 22,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 44,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 30,
+     "y": 54,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 60,
+     "y": 28,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 60,
+     "y": 38,
+     "color": "yellow"
+    },
+    {
+     "type": "cone",
+     "x": 86,
+     "y": 40,
+     "color": "red"
+    },
+    {
+     "type": "cone",
+     "x": 86,
+     "y": 50,
+     "color": "red"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Durch gelbe Tore dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 10,
+       "y": 19
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 13,
+       "y": 19
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 52,
+       "y": 33
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 55,
+       "y": 33
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 38,
+       "y": 45
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 40,
+       "y": 45
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        13,
+        19
+       ],
+       "to": [
+        28,
+        19
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        55,
+        33
+       ],
+       "to": [
+        68,
+        33
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        40,
+        45
+       ],
+       "to": [
+        52,
+        45
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Rotes Tor? Mit der Sohle umdrehen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 66,
+       "y": 15
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 68,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 80,
+       "y": 45
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 82,
+       "y": 45
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        68,
+        20
+       ],
+       "to": [
+        52,
+        22
+       ],
+       "via": [
+        66,
+        30
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        82,
+        45
+       ],
+       "to": [
+        70,
+        50
+       ],
+       "via": [
+        80,
+        54
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-tunnelkinder",
+  "name": "Tunnelkinder",
+  "short": "Team A steht breitbeinig, Team B passt durch möglichst viele verschiedene Beintunnel.",
+  "tech": [
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "sozial"
+  ],
+  "duration": 6,
+  "players": [
+   6,
+   16
+  ],
+  "level": 1,
+  "material": [
+   "baelle"
+  ],
+  "materialQty": {
+   "baelle": "1 pro Kind in Team B"
+  },
+  "setupMin": 0,
+  "story": "Die Hälfte der Kinder wird zu Tunneln in einem Berg. Die Züge (die Bälle) müssen durch so viele verschiedene Tunnel wie möglich fahren – aber nie zweimal durch denselben hintereinander.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. Zwei Teams. Team A verteilt sich und steht breitbeinig. Team B hat je einen Ball.",
+  "steps": [
+   "Team B dribbelt und passt den Ball durch einen Beintunnel, läuft drumherum und holt ihn.",
+   "Nicht zweimal hintereinander durch denselben Tunnel.",
+   "Nach 2 Minuten tauschen.",
+   "Zweite Runde: Welches Team schafft mehr Tunnel?"
+  ],
+  "tips": [
+   "Vor dem Pass schauen: Welcher Tunnel ist frei?",
+   "Mit der Innenseite flach passen."
+  ],
+  "calls": [
+   "Welcher Tunnel ist frei?",
+   "Flach durch – und hinterher!"
+  ],
+  "easier": "Tunnelkinder stehen nah beieinander.",
+  "harder": "Tunnel schließen sich, wenn der Trainer „Zu!“ ruft; oder nur mit dem schwächeren Fuß.",
+  "source": "https://www.irishfa.com/media/28725/skills-development-programme-coaching-manual-5-6-years.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Durch einen Beintunnel passen",
+     "actors": [
+      {
+       "id": "t1",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 30,
+       "y": 20,
+       "label": "T"
+      },
+      {
+       "id": "t2",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 62,
+       "y": 18,
+       "label": "T"
+      },
+      {
+       "id": "t3",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 46,
+       "y": 42,
+       "label": "T"
+      },
+      {
+       "id": "t4",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 78,
+       "y": 42,
+       "label": "T"
+      },
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 18,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 21,
+       "y": 20
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 46,
+       "y": 32
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 46,
+       "y": 35
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        22,
+        20
+       ],
+       "to": [
+        48,
+        20
+       ],
+       "n": 1
+      },
+      {
+       "kind": "pass",
+       "from": [
+        46,
+        35
+       ],
+       "to": [
+        46,
+        61
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Herumlaufen, Ball holen, nächster Tunnel",
+     "actors": [
+      {
+       "id": "t1",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 30,
+       "y": 20,
+       "label": "T"
+      },
+      {
+       "id": "t2",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 62,
+       "y": 18,
+       "label": "T"
+      },
+      {
+       "id": "t3",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 46,
+       "y": 44,
+       "label": "T"
+      },
+      {
+       "id": "t4",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 78,
+       "y": 42,
+       "label": "T"
+      },
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 24
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 42,
+       "y": 22
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 52,
+       "y": 54
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 55,
+       "y": 54
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        43,
+        22
+       ],
+       "to": [
+        55,
+        18
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        56,
+        54
+       ],
+       "to": [
+        70,
+        42
+       ],
+       "via": [
+        66,
+        52
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-pirateninseln",
+  "name": "Pirateninseln",
+  "short": "Um eine Hütcheninsel dribbeln, dann hochschauen und auf ein freies Minitor schießen.",
+  "tech": [
+   "ueberblick",
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "torschuss",
+   "ballgefuehl"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 1,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "12",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 3,
+  "story": "Ihr seid Piraten. Erst segelt ihr um eine Insel, dann sucht ihr einen freien Hafen (ein Tor), wo ihr den Schatz abladet. Wer immer in denselben Hafen fährt, wird von den anderen Piraten gesehen!",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. In der Mitte 3 kleine Hütchendreiecke als Inseln. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Um eine Insel herumdribbeln.",
+   "Danach hochschauen: Welches Tor ist frei?",
+   "In der Schusszone auf dieses Tor schießen.",
+   "Ball holen, andere Insel, anderes Tor."
+  ],
+  "tips": [
+   "Nach der Insel immer erst hochschauen.",
+   "Jedes Mal ein anderes Tor."
+  ],
+  "calls": [
+   "Insel geschafft – Kopf hoch!",
+   "Welcher Hafen ist frei?"
+  ],
+  "easier": "Ohne Schusszone, eine große Insel.",
+  "harder": "Ein Kind ist Kapitän Haken ohne Ball und stellt sich vor ein Tor: dort darf keiner hin; danach 1:3.",
+  "source": "https://www.hfv.de/wp-content/uploads/2022/04/Trainingsvorschlaege-Kinderfussball-Bambini.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 40,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 46,
+     "y": 28,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 34,
+     "y": 28,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 60,
+     "y": 38,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 66,
+     "y": 46,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 54,
+     "y": 46,
+     "color": "orange"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Um eine Insel dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 32,
+       "y": 18
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 35,
+       "y": 17
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 70,
+       "y": 38
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 68,
+       "y": 36
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        35,
+        17
+       ],
+       "to": [
+        48,
+        22
+       ],
+       "via": [
+        44,
+        14
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        68,
+        36
+       ],
+       "to": [
+        56,
+        40
+       ],
+       "via": [
+        62,
+        32
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Hochschauen, freies Tor wählen, schießen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 80,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 84,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 22,
+       "y": 48
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 18,
+       "y": 49
+      },
+      {
+       "id": "x",
+       "kind": "opponent",
+       "color": "yellow",
+       "x": 90,
+       "y": 50
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        48,
+        24
+       ],
+       "to": [
+        82,
+        19
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        84,
+        18
+       ],
+       "to": [
+        95,
+        14
+       ],
+       "n": 3
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        56,
+        42
+       ],
+       "to": [
+        20,
+        48
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        18,
+        49
+       ],
+       "to": [
+        5,
+        50
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-arm-zeigt-tor",
+  "name": "Der Arm zeigt das Tor",
+  "short": "Funino 2:2: Der Trainer zeigt mit dem Arm, auf welche Seite gerade angegriffen wird.",
+  "tech": [
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "sozial",
+   "torschuss"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 3,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "8",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "6"
+  },
+  "setupMin": 3,
+  "story": "Der Trainer ist der Leuchtturm. Sein Arm zeigt den Schiffen, in welchen Hafen sie fahren dürfen. Wer nur auf den Ball schaut, fährt in den falschen Hafen.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Zwei Teams mit Leibchen. Der Trainer steht an der Seitenlinie in der Mitte.",
+  "steps": [
+   "2:2 (oder 3:3) auf alle 4 Tore, Wechselkinder warten an der Grundlinie.",
+   "Der Trainer zeigt mit dem Arm: Jetzt greifen die Roten die Tore auf dieser Seite an.",
+   "Nach 20–30 Sekunden zeigt der Arm auf eine andere Seite oder ein einzelnes Tor.",
+   "Tor zählt nur auf die gezeigte Seite."
+  ],
+  "tips": [
+   "Alle 3 Sekunden zum Trainer schauen.",
+   "Ball abschirmen, bis klar ist, wohin."
+  ],
+  "calls": [
+   "Wo zeigt der Arm?",
+   "Schau zum Leuchtturm!"
+  ],
+  "easier": "Trainer ruft zusätzlich „Links!“ oder „Rechts!“.",
+  "harder": "Arm zeigt auf ein einzelnes Tor; oder er wechselt mitten im Angriff.",
+  "source": "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/F-Jugend/F-Jugend_Phase_3_Spielform_2_Funino_0.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Arm zeigt nach links: Rot greift links an",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 24
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 37,
+       "y": 25
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 46,
+       "y": 42
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 28,
+       "y": 30
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 34,
+       "y": 44
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 50,
+       "y": 60
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        37,
+        25
+       ],
+       "to": [
+        18,
+        18
+       ],
+       "n": 1
+      },
+      {
+       "kind": "run",
+       "from": [
+        50,
+        58
+       ],
+       "to": [
+        30,
+        58
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Arm wechselt nach rechts – sofort umdrehen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 26,
+       "y": 22
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 28,
+       "y": 24
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 46,
+       "y": 42
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 20,
+       "y": 30
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 34,
+       "y": 44
+      },
+      {
+       "id": "tr",
+       "kind": "coach",
+       "x": 50,
+       "y": 60
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        29,
+        25
+       ],
+       "to": [
+        44,
+        40
+       ],
+       "n": 2
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        48,
+        42
+       ],
+       "to": [
+        80,
+        48
+       ],
+       "n": 3
+      },
+      {
+       "kind": "run",
+       "from": [
+        50,
+        58
+       ],
+       "to": [
+        70,
+        58
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-letztes-tor-zu",
+  "name": "Letztes Tor ist zu",
+  "short": "Funino: Das Tor, in das zuletzt getroffen wurde, ist gesperrt – ein anderes suchen.",
+  "tech": [
+   "ueberblick",
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "sozial",
+   "torschuss"
+  ],
+  "duration": 10,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 3,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "9",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "6"
+  },
+  "setupMin": 3,
+  "story": "Nach jedem Tor kommt ein Hausmeister und schließt dieses Tor ab (ein Hütchen hinein). Wer schlau ist, schaut, wo das nächste offene Tor ist.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Zwei Teams mit Leibchen. Ein extra Hütchen liegt bereit als Schloss.",
+  "steps": [
+   "2:2 auf alle 4 Tore.",
+   "Nach einem Tor legt der Trainer das Schloss-Hütchen in dieses Tor.",
+   "Dort zählt kein Treffer, bis ein anderes Tor fällt – dann wandert das Schloss.",
+   "Wechselkinder kommen nach jedem Tor ins Spiel."
+  ],
+  "tips": [
+   "Vor dem Schuss schauen: Wo liegt das Schloss?",
+   "Seite wechseln, wenn ein Tor zu ist."
+  ],
+  "calls": [
+   "Wo ist das Schloss?",
+   "Andere Seite – da ist es frei!"
+  ],
+  "easier": "Schloss nur nach jedem zweiten Tor.",
+  "harder": "Beide Tore der Seite, auf der zuletzt getroffen wurde, sind zu.",
+  "source": "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/F-Jugend/F-Jugend_Phase_3_Spielform_2_Funino_0.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 4,
+     "y": 14,
+     "color": "red"
+    },
+    {
+     "type": "label",
+     "x": 10,
+     "y": 8,
+     "text": "zu"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Tor oben links ist zu (Schloss-Hütchen)",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 28,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 25,
+       "y": 20
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 44
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 20,
+       "y": 26
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 28,
+       "y": 40
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        25,
+        21
+       ],
+       "to": [
+        18,
+        20
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Also: Pass quer und aufs freie Tor unten",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 22
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 18,
+       "y": 44
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 16,
+       "y": 46
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 16,
+       "y": 26
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 24,
+       "y": 38
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        22,
+        24
+       ],
+       "to": [
+        20,
+        42
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        16,
+        46
+       ],
+       "to": [
+        5,
+        50
+       ],
+       "n": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-leibchen-werfer",
+  "name": "Leibchen-Werfer",
+  "short": "Zwei Fänger werfen Leibchen auf die Bälle – wer getroffen wird, macht 5 Ballrollen und ist wieder frei.",
+  "tech": [
+   "dribbling"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "aufwaermen",
+  "focus": [
+   "ballgefuehl",
+   "laufen"
+  ],
+  "duration": 6,
+  "players": [
+   6,
+   16
+  ],
+  "level": 1,
+  "material": [
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "leibchen": "2–3 (zusammengeknotet)",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 0,
+  "story": "Zwei Schneemänner werfen Schneebälle (Leibchen) auf eure Fußbälle. Wessen Ball getroffen wird, ist eingeschneit und muss sich mit 5 Sohlenrollern freischaufeln.",
+  "setup": "Halle: Volleyballfeld (ca. 18 × 9 m). Draußen: ca. 25 × 20 m. Alle Kinder mit Ball, 2 Fänger ohne Ball mit je einem zusammengeknoteten Leibchen.",
+  "steps": [
+   "Alle dribbeln, die Fänger werfen ihr Leibchen auf die Bälle (nicht auf Kinder).",
+   "Getroffen? 5 Sohlenroller am Ort, dann weiter.",
+   "Runde 30 Sekunden, dann neue Fänger."
+  ],
+  "tips": [
+   "Große Berührung zum Weglaufen, kleine zum Ausweichen.",
+   "Körper zwischen Fänger und Ball."
+  ],
+  "calls": [
+   "Körper vor den Ball!",
+   "Schnell weg – große Schritte mit Ball!"
+  ],
+  "easier": "Nur 1 Fänger, oder Fänger gehen nur.",
+  "harder": "3 Fänger; getroffene Kinder werden selbst Fänger.",
+  "source": "https://www.thefa.com/bootroom/resources/coaching/england-dna-5-11-bib-tag",
+  "sketch": {
+   "field": "halle",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Fänger wirft das Leibchen auf einen Ball",
+     "actors": [
+      {
+       "id": "f",
+       "kind": "opponent",
+       "color": "orange",
+       "x": 36,
+       "y": 32,
+       "label": "F"
+      },
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 54,
+       "y": 28
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 56,
+       "y": 30
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 24,
+       "y": 16
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 26,
+       "y": 18
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 70,
+       "y": 46
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 72,
+       "y": 44
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        38,
+        31
+       ],
+       "to": [
+        54,
+        30
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        26,
+        19
+       ],
+       "to": [
+        14,
+        26
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        72,
+        44
+       ],
+       "to": [
+        84,
+        36
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Getroffen: 5 Sohlenroller, dann weiter",
+     "actors": [
+      {
+       "id": "f",
+       "kind": "opponent",
+       "color": "orange",
+       "x": 46,
+       "y": 34,
+       "label": "F"
+      },
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 56,
+       "y": 28,
+       "label": "5"
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 58,
+       "y": 30
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 14,
+       "y": 26
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 16,
+       "y": 28
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 84,
+       "y": 36
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 86,
+       "y": 34
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        58,
+        31
+       ],
+       "to": [
+        70,
+        22
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-drei-leben",
+  "name": "Drei Leben",
+  "short": "Alle dribbeln und versuchen, anderen den Ball aus dem Feld zu spitzeln – wer 3 Leben verliert, holt sich an der Bank ein neues.",
+  "tech": [
+   "dribbling"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "laufen"
+  ],
+  "duration": 6,
+  "players": [
+   6,
+   16
+  ],
+  "level": 2,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "8",
+   "baelle": "1/Kind"
+  },
+  "setupMin": 2,
+  "story": "Jeder ist ein Videospiel-Held mit drei Leben. Ein Leben weg, wenn dein Ball aus dem Feld rollt. Am Trainer gibt es ein Bonusleben, wenn man 3 Kunststücke zeigt.",
+  "setup": "Feld 12 × 12 m (Halle: halbes Volleyballfeld) mit Hütchen. Jedes Kind hat einen Ball.",
+  "steps": [
+   "Alle dribbeln im Feld und schützen ihren Ball.",
+   "Gleichzeitig darf man anderen den Ball aus dem Feld spitzeln.",
+   "Ball draußen = ein Leben weg; Ball holen, weiter.",
+   "Nach 3 Leben: beim Trainer 3 Sohlenroller zeigen = wieder 3 Leben."
+  ],
+  "tips": [
+   "Ball nah am Fuß, Kopf oft hoch.",
+   "Körper zwischen Gegner und Ball."
+  ],
+  "calls": [
+   "Ball nah am Fuß!",
+   "Dreh dich weg vom Gegner!"
+  ],
+  "easier": "Größeres Feld, nur Trainer darf spitzeln.",
+  "harder": "Kleineres Feld; Hand am Ball kostet auch ein Leben.",
+  "source": "https://www.irishfa.com/media/28725/skills-development-programme-coaching-manual-5-6-years.pdf",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "line",
+     "x1": 22,
+     "y1": 8,
+     "x2": 78,
+     "y2": 8,
+     "dash": false
+    },
+    {
+     "type": "line",
+     "x1": 78,
+     "y1": 8,
+     "x2": 78,
+     "y2": 56,
+     "dash": false
+    },
+    {
+     "type": "line",
+     "x1": 78,
+     "y1": 56,
+     "x2": 22,
+     "y2": 56,
+     "dash": false
+    },
+    {
+     "type": "line",
+     "x1": 22,
+     "y1": 56,
+     "x2": 22,
+     "y2": 8,
+     "dash": false
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Ball schützen und anderen wegspitzeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 22
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 39,
+       "y": 23
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 50,
+       "y": 31
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 52,
+       "y": 34
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 62,
+       "y": 44
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 60,
+       "y": 45
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "run",
+       "from": [
+        48,
+        30
+       ],
+       "to": [
+        41,
+        24
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        60,
+        46
+       ],
+       "to": [
+        46,
+        50
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Ball draußen = ein Leben weg",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 24,
+       "label": "2"
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 86,
+       "y": 18
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 46,
+       "y": 30
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 48,
+       "y": 33
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 46,
+       "y": 50
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 44,
+       "y": 51
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "pass",
+       "from": [
+        43,
+        24
+       ],
+       "to": [
+        84,
+        18
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-einbrecher",
+  "name": "Einbrecher",
+  "short": "Tore zählen nur, wenn man mit dem Ball durch ein Hütchentor dribbelt – nicht schießen.",
+  "tech": [
+   "dribbling",
+   "ueberblick"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "ballgefuehl",
+   "laufen",
+   "sozial"
+  ],
+  "duration": 8,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 2,
+   "type": "lernen"
+  },
+  "material": [
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "8",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "6"
+  },
+  "setupMin": 2,
+  "story": "Die Hütchentore sind Fenster eines Hauses. Ein Einbrecher kommt nur rein, wenn er mitsamt Beute (dem Ball) durch das Fenster schlüpft. Wer schießt, wirft die Beute weg!",
+  "setup": "Funino-Grundfeld (Halle: Volleyballfeld) mit 4 Hütchentoren (2 m breit) statt Minitoren in den Ecken. Zwei Teams mit Leibchen.",
+  "steps": [
+   "2:2 auf die 4 Hütchentore.",
+   "Tor zählt nur, wenn der Ball durchs Tor gedribbelt und dahinter gestoppt wird.",
+   "Gegner dürfen nicht im Tor stehen.",
+   "Nach jedem Tor: Wechsel und Neustart von der Grundlinie."
+  ],
+  "tips": [
+   "Tempo aufs freie Tor.",
+   "Wenn ein Tor zugestellt ist: andere Seite."
+  ],
+  "calls": [
+   "Mit Tempo zum freien Tor!",
+   "Durch – und Sohle drauf!"
+  ],
+  "easier": "1:1, alle anderen dribbeln am Rand mit eigenem Ball.",
+  "harder": "Tor zählt doppelt nach einer Finte.",
+  "source": "https://assets.dfb.de/uploads/000/288/671/original_dfb_schnuppertraining_em2024_Bambini.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 3,
+     "y": 10,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 3,
+     "y": 18,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 3,
+     "y": 46,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 3,
+     "y": 54,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 97,
+     "y": 10,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 97,
+     "y": 18,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 97,
+     "y": 46,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 97,
+     "y": 54,
+     "color": "orange"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Zum freien Hütchentor dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 40
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 27,
+       "y": 41
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 22
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 16,
+       "y": 16
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 28,
+       "y": 28
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        27,
+        42
+       ],
+       "to": [
+        10,
+        50
+       ],
+       "via": [
+        16,
+        46
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Durchdribbeln und dahinter stoppen = Tor",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 10,
+       "y": 42
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 1.5,
+       "y": 50
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 30,
+       "y": 30
+      },
+      {
+       "id": "c",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 14,
+       "y": 22
+      },
+      {
+       "id": "e",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 16,
+       "y": 38
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        18,
+        48
+       ],
+       "to": [
+        2,
+        50
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-el-caos",
+  "name": "El Caos 1 gegen 1",
+  "short": "Alle Paare spielen gleichzeitig 1:1 auf 4 Minitore, jede Minute neuer Gegner.",
+  "tech": [
+   "dribbling",
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "ballgefuehl",
+   "torschuss",
+   "sozial"
+  ],
+  "duration": 8,
+  "players": [
+   4,
+   16
+  ],
+  "level": 2,
+  "funino": {
+   "step": 2,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "8",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 3,
+  "story": "Auf dem großen Markt herrscht Chaos: Überall spielen Paare gegeneinander. Jeder verteidigt zwei Tore und greift die zwei anderen an. Nach jeder Minute ruft der Marktschreier „Wechsel!“.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. Paare (Rot gegen Blau) mit je einem Ball. Rot greift links an, Blau rechts.",
+  "steps": [
+   "Alle Paare spielen gleichzeitig 1:1.",
+   "Rot schießt auf die Tore links, Blau auf die Tore rechts.",
+   "Nach einem Tor: Ball zum Gegner, er startet.",
+   "Nach 1 Minute „Wechsel!“: neuer Gegner."
+  ],
+  "tips": [
+   "Mit Tempo am Gegner vorbei.",
+   "Nicht stehen bleiben – Lücke suchen."
+  ],
+  "calls": [
+   "Mut – ab am Gegner vorbei!",
+   "Wechsel – neuer Gegner!"
+  ],
+  "easier": "Nur 2 Paare gleichzeitig, die anderen üben am Rand.",
+  "harder": "Tor nur aus der Schusszone.",
+  "source": "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/F-Jugend/F-Jugend_Phase_3_Spielform_2_Funino_0.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [],
+   "steps": [
+    {
+     "caption": "Alle Paare spielen gleichzeitig 1 gegen 1",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 40,
+       "y": 20
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 37,
+       "y": 21
+      },
+      {
+       "id": "x",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 32,
+       "y": 22
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 60,
+       "y": 44
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 57,
+       "y": 44
+      },
+      {
+       "id": "y",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 50,
+       "y": 42
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        37,
+        21
+       ],
+       "to": [
+        16,
+        14
+       ],
+       "via": [
+        32,
+        12
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        57,
+        45
+       ],
+       "to": [
+        18,
+        50
+       ],
+       "via": [
+        36,
+        52
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "„Wechsel!“ – neuer Gegner",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 20
+      },
+      {
+       "id": "x",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 64,
+       "y": 36
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "red",
+       "x": 64,
+       "y": 44
+      },
+      {
+       "id": "y",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 36,
+       "y": 28
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "run",
+       "from": [
+        33,
+        22
+       ],
+       "to": [
+        62,
+        34
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        50,
+        42
+       ],
+       "to": [
+        38,
+        30
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-bleib-am-ball",
+  "name": "Bleib am Ball",
+  "short": "Zwei Felder: 1:1, wer den Ball erobert, dribbelt ins andere Feld und ist sicher.",
+  "tech": [
+   "dribbling"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "hauptteil",
+  "focus": [
+   "ballgefuehl",
+   "laufen"
+  ],
+  "duration": 6,
+  "players": [
+   6,
+   16
+  ],
+  "level": 2,
+  "material": [
+   "huetchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "huetchen": "12",
+   "baelle": "1 pro Paar"
+  },
+  "setupMin": 2,
+  "story": "Zwei Inseln, dazwischen ein schmaler Steg. Wer den Schatz (den Ball) hat, will ihn behalten. Wer ihn erobert, rennt damit über den Steg auf die andere Insel.",
+  "setup": "Zwei Felder (je ca. 8 × 8 m) nebeneinander, 3 m dazwischen. Paare mit einem Ball, alle starten im linken Feld.",
+  "steps": [
+   "Kind mit Ball schirmt den Ball ab, Partner will ihn erobern.",
+   "Erobert? Sofort mit Ball ins andere Feld dribbeln.",
+   "Dort wieder 1:1, Rollen getauscht.",
+   "Wer hat nach 1 Minute den Ball?"
+  ],
+  "tips": [
+   "Körper zwischen Gegner und Ball, Arme breit (nicht schubsen).",
+   "Nach der Eroberung: schnell weg mit großer Berührung."
+  ],
+  "calls": [
+   "Körper vor den Ball!",
+   "Erobert – ab auf die andere Insel!"
+  ],
+  "easier": "Verteidiger nur mit einem Bein.",
+  "harder": "Feld kleiner, oder 2:1 mit einem Joker.",
+  "source": "https://www.thefa.com/bootroom/resources/coaching/england-dna-5-11-staying-on-the-ball",
+  "sketch": {
+   "field": "halle",
+   "objects": [
+    {
+     "type": "zone",
+     "x": 8,
+     "y": 10,
+     "w": 34,
+     "h": 44,
+     "color": "blue"
+    },
+    {
+     "type": "zone",
+     "x": 58,
+     "y": 10,
+     "w": 34,
+     "h": 44,
+     "color": "blue"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Ball abschirmen – Partner will erobern",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 20,
+       "y": 28
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 17,
+       "y": 30
+      },
+      {
+       "id": "x",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 27,
+       "y": 24
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 30,
+       "y": 46
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 33,
+       "y": 48
+      },
+      {
+       "id": "y",
+       "kind": "opponent",
+       "color": "green",
+       "x": 36,
+       "y": 40
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        17,
+        31
+       ],
+       "to": [
+        12,
+        43
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "Erobert: mit Ball ins andere Feld",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 22,
+       "y": 34
+      },
+      {
+       "id": "x",
+       "kind": "opponent",
+       "color": "blue",
+       "x": 66,
+       "y": 30
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 69,
+       "y": 30
+      },
+      {
+       "id": "d",
+       "kind": "player",
+       "color": "yellow",
+       "x": 30,
+       "y": 46
+      },
+      {
+       "id": "db",
+       "kind": "ball",
+       "x": 33,
+       "y": 48
+      },
+      {
+       "id": "y",
+       "kind": "opponent",
+       "color": "green",
+       "x": 36,
+       "y": 40
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        28,
+        28
+       ],
+       "to": [
+        63,
+        30
+       ],
+       "n": 2
+      },
+      {
+       "kind": "run",
+       "from": [
+        24,
+        36
+       ],
+       "to": [
+        58,
+        36
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "t-piratenschiff",
+  "name": "Erobere das Piratenschiff",
+  "short": "Schätze aus dem Hütchen-Schiff in die Tore dribbeln, danach 2:2 um die letzten Schätze.",
+  "tech": [
+   "dribbling",
+   "schuss"
+  ],
+  "venue": [
+   "halle",
+   "draussen"
+  ],
+  "phase": "abschluss",
+  "focus": [
+   "ballgefuehl",
+   "laufen",
+   "torschuss"
+  ],
+  "duration": 12,
+  "players": [
+   4,
+   12
+  ],
+  "level": 2,
+  "funino": {
+   "step": 2,
+   "type": "lernen"
+  },
+  "material": [
+   "minitore",
+   "huetchen",
+   "leibchen",
+   "baelle"
+  ],
+  "materialQty": {
+   "minitore": "4",
+   "huetchen": "20",
+   "leibchen": "1/Kind (2 Farben)",
+   "baelle": "12"
+  },
+  "setupMin": 3,
+  "story": "In der Mitte liegt ein Piratenschiff voller Schätze (Bälle). Die Kinder holen sich je einen Schatz, segeln um das Schiff herum und bringen ihn in ihren Hafen. Am Ende kämpfen alle um die letzten Schätze.",
+  "setup": "Funino-Grundfeld: Halle Volleyballfeld, draußen ca. 25 × 20 m; je 2 Minitore in den Ecken beider Grundlinien, Schusszone 6 m (Halle 4 m) mit Hütchen markiert. In der Mitte ein Schiff aus Hütchen, darin alle Bälle. Zwei Teams mit Leibchen: Rot bringt die Schätze in die Tore links, Blau rechts.",
+  "steps": [
+   "Alle holen sich einen Ball aus dem Schiff.",
+   "Einmal ums Schiff dribbeln, dann in einen eigenen Hafen (Tor) schießen.",
+   "Zurück zum Schiff, nächster Schatz.",
+   "Schiff leer? 2:2 (oder 3:3) mit einem Ball auf alle 4 Tore."
+  ],
+  "tips": [
+   "Richtung wechseln, wenn jemand im Weg ist.",
+   "Kopf hoch – welcher Hafen ist frei?"
+  ],
+  "calls": [
+   "Rum ums Schiff!",
+   "Richtung wechseln!"
+  ],
+  "easier": "Ohne ums Schiff zu dribbeln.",
+  "harder": "Schatz zählt nur mit dem schwächeren Fuß; im 2:2 Tor nur aus der Schusszone.",
+  "source": "https://www.hfv.de/wp-content/uploads/2022/04/Trainingsvorschlaege-Kinderfussball-Bambini.pdf",
+  "sketch": {
+   "field": "funino",
+   "objects": [
+    {
+     "type": "cone",
+     "x": 42,
+     "y": 24,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 50,
+     "y": 20,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 58,
+     "y": 24,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 58,
+     "y": 40,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 50,
+     "y": 44,
+     "color": "orange"
+    },
+    {
+     "type": "cone",
+     "x": 42,
+     "y": 40,
+     "color": "orange"
+    },
+    {
+     "type": "label",
+     "x": 50,
+     "y": 32,
+     "text": "Schiff"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Schatz holen und ums Schiff dribbeln",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 36,
+       "y": 30
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 38,
+       "y": 33
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 64,
+       "y": 34
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 62,
+       "y": 31
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "dribble",
+       "from": [
+        37,
+        35
+       ],
+       "to": [
+        48,
+        50
+       ],
+       "via": [
+        34,
+        50
+       ],
+       "n": 1
+      },
+      {
+       "kind": "dribble",
+       "from": [
+        63,
+        29
+       ],
+       "to": [
+        52,
+        14
+       ],
+       "via": [
+        66,
+        14
+       ],
+       "n": 1
+      }
+     ]
+    },
+    {
+     "caption": "In den eigenen Hafen bringen",
+     "actors": [
+      {
+       "id": "a",
+       "kind": "player",
+       "color": "red",
+       "x": 14,
+       "y": 46
+      },
+      {
+       "id": "ab",
+       "kind": "ball",
+       "x": 12,
+       "y": 48
+      },
+      {
+       "id": "b",
+       "kind": "player",
+       "color": "blue",
+       "x": 86,
+       "y": 18
+      },
+      {
+       "id": "bb",
+       "kind": "ball",
+       "x": 88,
+       "y": 16
+      }
+     ],
+     "arrows": [
+      {
+       "kind": "shot",
+       "from": [
+        12,
+        48
+       ],
+       "to": [
+        5,
+        50
+       ],
+       "n": 2
+      },
+      {
+       "kind": "shot",
+       "from": [
+        88,
+        16
+       ],
+       "to": [
+        95,
+        14
+       ],
+       "n": 2
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

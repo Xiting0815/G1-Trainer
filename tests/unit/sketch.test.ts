@@ -30,3 +30,29 @@ describe('Skizzen', () => {
     for (const e of withSketch) expect(validateSketch(e.sketch), e.id).toEqual([]);
   });
 });
+
+describe('Lesbarkeit der Skizzen', () => {
+  const mid = (r: any) => {
+    const t = 0.5;
+    return r.via ? [(1 - t) ** 2 * r.from[0] + 2 * t * (1 - t) * r.via[0] + t * t * r.to[0], (1 - t) ** 2 * r.from[1] + 2 * t * (1 - t) * r.via[1] + t * t * r.to[1]] : [(r.from[0] + r.to[0]) / 2, (r.from[1] + r.to[1]) / 2];
+  };
+  const d = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  it('keine Figuren übereinander, keine Mini-Pfeile, Nummern frei', () => {
+    const bad: string[] = [];
+    for (const e of EXERCISES.filter((x) => x.sketch)) e.sketch!.steps.forEach((s, i) => {
+      const at = `${e.id} Schritt ${i + 1}`;
+      const ac = s.actors.filter((a) => a.kind !== 'ball');
+      ac.forEach((a, j) => ac.slice(j + 1).forEach((b) => { if (d([a.x, a.y], [b.x, b.y]) < 6) bad.push(`${at}: ${a.id}/${b.id} überlappen`); }));
+      const badges: number[][] = [];
+      for (const r of s.arrows) {
+        if (d(r.from, r.to) < 6) bad.push(`${at}: Pfeil zu kurz`);
+        if (!r.n) continue;
+        const m = mid(r);
+        if (ac.some((a) => d([a.x, a.y], m) < 4.5)) bad.push(`${at}: Nummer liegt auf Figur`);
+        if (badges.some((q) => d(q, m) < 4.5)) bad.push(`${at}: Nummern überlappen`);
+        badges.push(m);
+      }
+    });
+    expect(bad).toEqual([]);
+  });
+});

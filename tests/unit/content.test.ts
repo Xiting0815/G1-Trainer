@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { EXERCISES, ACTIVE, MATERIAL, TECH, byId } from '../../app/src/content';
 import { CHANT_START, CHANT_END } from '../../app/src/content/rituals';
+import { validateSketch } from '../../app/src/content/sketch';
 
 const MAT = new Set(MATERIAL.map((m) => m.key));
 const TK = new Set(TECH.map((t) => t.key));
@@ -34,5 +35,25 @@ describe('Übungsinhalte', () => {
   it('Rufe wörtlich', () => {
     expect(CHANT_START).toBe('Alle zusammen:\nEins, zwei, drei –\nHochstadt ist dabei!');
     expect(CHANT_END).toBe('Alle zusammen:\n1, 2, 3, 4 – Lila, Weiß, das sind wir!\n5, 6, 7, 8 – jetzt wird aber Schluss gemacht!\n9, 10 – auf Wiedersehen!');
+  });
+
+  const T = ACTIVE.filter((e) => e.id.startsWith('t-'));
+  it('24 Übungen mit Präfix t-, je Bereich 6', () => {
+    expect(T.length).toBe(24);
+    for (const k of TK) expect(T.filter((e) => e.tech[0] === k).length, k).toBe(6);
+  });
+  it('jede t-Übung hat gültigen sketch, source, calls und Texte', () => {
+    for (const e of T) {
+      expect(validateSketch(e.sketch), e.id).toEqual([]);
+      expect(e.source, e.id).toMatch(/^https:\/\//);
+      expect(e.calls?.length, e.id).toBeGreaterThanOrEqual(2);
+      expect(e.steps.length, e.id).toBeGreaterThanOrEqual(3);
+      expect(e.steps.length, e.id).toBeLessThanOrEqual(4);
+      expect(e.tips.length, e.id).toBeGreaterThanOrEqual(2);
+      for (const f of ['story', 'setup', 'easier', 'harder', 'short'] as const) expect(((e as any)[f] || '').length, e.id + ' ' + f).toBeGreaterThan(10);
+    }
+  });
+  it('kein Anstellen: players[1] >= 8 oder funino gesetzt', () => {
+    for (const e of T) expect(e.players[1] >= 8 || !!e.funino, e.id).toBe(true);
   });
 });
