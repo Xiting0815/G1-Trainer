@@ -124,6 +124,15 @@ Nach `docs/recherche/spieltag-hfv.md` (HFV 2026/27, Kreis Hanau als Standard):
 ### 6.8 Mehr
 Rufe bearbeiten, Standard-Material, fester Trainingstag, Hell/Dunkel, Daten (Sicherung teilen, Kinderliste teilen ohne Fotos/Passnummern, Import, automatische Sicherung/Wiederherstellen, alles löschen), App-Version + Update-Hinweis mit „Was ist neu“, DFB-Infos.
 
+### 6.9 Taktiktafel (Wunsch des Trainers)
+Für das Tablet am Spieltag (auch im Training), um den Kindern ihre Position zu zeigen:
+- **Funino-Feld** (4 Minitore, Schusszonen) im Querformat, groß und kontrastreich; Hoch- und Querformat möglich.
+- **Kinder-Kreise**: aus der Kinderliste bzw. der Mannschaft des Spieltags wählbar; zeigen das **Foto** (ohne Foto: Initialen + Vorname). Per Finger frei verschiebbar. Dazu neutrale Gegner-Kreise (andere Farbe) und ein Ball.
+- **Zeichnen**: Freihand-Stift in 2–3 Farben, dazu Pfeil-Werkzeug (Laufweg/Angriffsrichtung) und Markierung von Bereichen („hier angreifen“); Rückgängig, Radierer, „Zeichnung löschen“ (Kreise bleiben).
+- **Vorlagen speichern**: z. B. „Aufstellung Mannschaft 1“, schnell wieder aufrufbar; aus dem Spieltag direkt mit der Mannschaft vorbelegt.
+- Vollbild-Ansicht ohne Bedienelemente zum Zeigen; nur lokal gespeichert (Fotos verlassen das Gerät nicht).
+- Erreichbar unter **Spiele** und aus der Spieltag-Live-Ansicht.
+
 ## 7. Daten und Umstieg
 
 - Die neue App läuft unter **derselben Adresse**, liest beim ersten Start die vorhandenen Daten (`g1trainer.v1`, `g1trainer.v1.photos`, `g1trainer.v1.bak`) und migriert sie in ihr neues Format – **ohne Verlust**: Kinder (inkl. Bewertungs-Historie, Notizen, Passnummer, Fotos, aktiv/inaktiv, spielberechtigt), Verlauf, geplante Trainings (ggf. als „alter Ablauf“ übernommen oder neu vorgeschlagen), Favoriten, Einstellungen (Rufe, Material, Trainingstag), laufender Timer-Stand.
@@ -143,7 +152,7 @@ Rufe bearbeiten, Standard-Material, fester Trainingstag, Hell/Dunkel, Daten (Sic
 ## 9. Entscheidungen nach der Bauprüfung
 
 **Vom Trainer entschieden**
-- **Veröffentlichung auf einmal**: Die alte App bleibt online, bis die neue mit allen Bereichen (§6.1–6.8) fertig ist; dann wird umgeschaltet. Ausnahme: Skizzen (nächster Punkt).
+- **Veröffentlichung auf einmal**: Die alte App bleibt online, bis die neue mit allen Bereichen (§6.1–6.9) fertig ist; dann wird umgeschaltet. Ausnahme: Skizzen (nächster Punkt).
 - **Skizzen schrittweise**: Die neue App darf erscheinen, auch wenn noch nicht alle Übungen Schritt-Skizzen haben. Übungen ohne neue Skizze zeigen die bisherige Animation. Skizzen kommen danach in Paketen; der Trainer sieht jedes Paket kurz durch. Die ~24 neuen Übungen haben zum Start eine Skizze.
 - **Spieltag – Mannschaften per Schalter**: Eine Mannschaft hat **5 Kinder (3 auf dem Feld, 2 Wechsel)**. Beim Spieltag wählt der Trainer per Schalter **1 oder 2 Mannschaften**. Bei 2 Mannschaften zeigt die Live-Ansicht beide nebeneinander/untereinander (je eigener Tor-Knopf, nächster Wechsel, Feldnummer, Spielzeit); bei 1 Mannschaft eine große Ansicht. Mehr Kinder als Plätze → Hinweis; weniger als 5 → Mannschaft mit 4 (1 Wechsel) erlaubt.
 - **Variante je Kind automatisch**: leichter/normal/schwerer leitet die App aus der Bewertung des Kindes im Technik-Bereich der Übung ab (unbewertet = normal); im Timer per Tipp änderbar (gilt für dieses Training). Zusätzlich steht der Zuruf aus dem Förderziel.
