@@ -46,6 +46,7 @@ export function KidList() {
   return (
     <div class="stack-l">
       <PageHead label={`${active.length} aktiv`} title="Kinder">
+        <Button variant="secondary" icon="medal" href="#/kinder/challenges" data-challenges-link aria-label="Challenges" />
         {unrated.length > 0 && <Button variant="secondary" icon="star" onClick={() => setRating(true)} data-rate-all>Bewerten</Button>}
         <Button variant="primary" icon="plus" href="#/kinder/neu" aria-label="Kind anlegen">Kind</Button>
       </PageHead>

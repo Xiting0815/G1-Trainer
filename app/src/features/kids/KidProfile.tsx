@@ -1,4 +1,6 @@
 import { seasonMinutes } from '../../logic/match';
+import { kidBadges } from '../../logic/challenge';
+import { KidBadges } from '../challenges/Challenges';
 import { useState } from 'preact/hooks';
 import { attendanceInfo, previousValue, RATING_AREAS } from '../../logic/rating';
 import { fmtDay } from '../../logic/plan';
@@ -80,6 +82,7 @@ export function KidProfile({ id }: { id: string }) {
         {att.missedInRow >= 2 && <span class="warn-text">{att.missedInRow}× in Folge gefehlt</span>}
       </div>
       <GoalCard kid={kid} />
+      <KidBadges kid={kid} badges={kidBadges(state.value, kid.id)} />
       <section class="card stack">
         <div class="row"><h2 class="grow">Bewertung</h2><span class="soft small">{kid.updatedAt ? 'Stand ' + new Date(kid.updatedAt).toLocaleDateString('de-DE') : 'noch offen'}</span></div>
         <Radar kid={kid} />

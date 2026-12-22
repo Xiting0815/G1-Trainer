@@ -5,6 +5,7 @@ import { migrateFromV1 } from './migrate';
 import { importPhotos, probePhotos } from './photos';
 import type { State } from './types';
 import '../logic/match'; // registriert die Spieltag-Normalisierung
+import '../logic/challenge'; // registriert die Challenge-Normalisierung
 
 export const KEY = 'g1trainer.v2';
 export const BAK = KEY + '.bak';

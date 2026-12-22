@@ -14,6 +14,7 @@ import { KidForm } from './features/kids/KidForm';
 import { Finish } from './features/plan/Finish';
 import { MatchList } from './features/match/MatchList';
 import { Season } from './features/season/Season';
+import { ChallengeList, ChallengeRecord } from './features/challenges/Challenges';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
 import { MatchLive } from './features/match/MatchLive';
@@ -37,6 +38,7 @@ function Page() {
     if (!a) return <PlanList />;
   }
   if (r.tab === 'kinder') {
+    if (a === 'challenges') return r.path[2] ? <ChallengeRecord id={r.path[2]} /> : <ChallengeList />;
     if (!a) return <KidList />;
     if (a === 'neu') return <KidForm />;
     return r.path[2] === 'bearbeiten' ? <KidForm id={a} /> : <KidProfile id={a} />;

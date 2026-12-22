@@ -30,3 +30,13 @@ export async function shareText(text: string, title = 'Spielfest'): Promise<bool
   try { if (navigator.share) { await navigator.share({ title, text }); return true; } } catch (e) { if ((e as Error).name === 'AbortError') return false; }
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
+
+/** Datei teilen (z. B. Urkunde), sonst herunterladen. true = geteilt */
+export async function shareFile(blob: Blob, filename: string, title = 'Urkunde'): Promise<boolean> {
+  const file = new File([blob], filename, { type: blob.type });
+  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title }); return true; } } catch (e) { if ((e as Error).name === 'AbortError') return false; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return false;
+}
