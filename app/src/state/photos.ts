@@ -19,7 +19,12 @@ const valid = (v: unknown): v is string => typeof v === 'string' && v.length < 4
 export async function probePhotos(): Promise<boolean> {
   const s = st();
   let ok = false;
-  if (s) { try { await set('__probe', 1, s); ok = (await get('__probe', s)) === 1; await del('__probe', s); } catch { ok = false; } }
+  if (s) {
+    // Manche WebKit-Versionen öffnen IndexedDB nie: nach 1,5 s ohne Antwort startet die App ohne Fotos
+    const probe = (async () => { await set('__probe', 1, s); const r = (await get('__probe', s)) === 1; await del('__probe', s); return r; })();
+    try { ok = await Promise.race([probe, new Promise<boolean>((r) => setTimeout(() => r(false), 1500))]); } catch { ok = false; }
+    if (!ok) store = null;
+  }
   photosAvailable.value = ok;
   return ok;
 }

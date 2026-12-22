@@ -31,7 +31,7 @@ export function ChallengeList() {
   return (
     <div class="stack-l" data-challenges>
       <PageHead label="Kinder" title="Challenges" />
-      <p class="soft">Kurze Aufgaben, die jedes Kind für sich schafft. Jeder Punkt zählt, ab 1 Punkt gibt es Bronze. Es gibt keine Rangliste.</p>
+      <p class="soft">Kurze Aufgaben, die jedes Kind für sich schafft. Ab 1 Punkt gibt es Bronze, eine Rangliste gibt es nicht.</p>
       <section class="stack"><h3 class="label">Paule-Abzeichen (3 Teile)</h3>{CHALLENGES.filter((c) => c.kind === 'paule').map(row)}</section>
       <section class="stack"><h3 class="label">Eigene Challenges</h3>{CHALLENGES.filter((c) => c.kind === 'eigene').map(row)}</section>
     </div>
@@ -111,8 +111,8 @@ export function KidBadges({ kid, badges }: { kid: Kid; badges: Badge[] }) {
   const cert = async (b: Badge) => {
     try {
       const blob = await certificatePng(firstName(kid), b.name, b.level, fmtDay(todayIso(), { day: '2-digit', month: 'long', year: 'numeric' }), state.value.settings.club || '1. FC Hochstadt');
-      const shared = await shareFile(blob, `urkunde-${firstName(kid).toLowerCase()}-${b.id}.png`);
-      setMsg(shared ? 'Urkunde geteilt.' : 'Urkunde gespeichert.');
+      const r = await shareFile(blob, `urkunde-${firstName(kid).toLowerCase()}-${b.id}.png`);
+      setMsg(r === 'shared' ? 'Urkunde geteilt.' : r === 'downloaded' ? 'Urkunde gespeichert.' : '');
     } catch (e) { setMsg((e as Error).message); }
   };
   return (

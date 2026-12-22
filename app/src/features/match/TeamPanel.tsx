@@ -35,7 +35,7 @@ export function TeamPanel({ lm, md, ti, kids, now, onGoal, onSwap, big }: {
       </div>
       <div class="tp-row" aria-label="Auf dem Feld">{t.onField.map((id) => <Person id={id} on />)}</div>
       {bench.length > 0 && <div class="tp-row bench" aria-label="Wechselbank">{bench.map((id) => <Person id={id} on={false} />)}</div>}
-      <p class="tp-next" data-next-swap>{sw ? <>Nächster Wechsel: <b>{firstName(kid(sw.out)!)}</b> raus, <b>{firstName(kid(sw.in)!)}</b> rein</> : 'Keine Wechselspieler'}</p>
+      <p class="tp-next" data-next-swap>{sw ? <>Nächster Wechsel: <b>{kid(sw.out) ? firstName(kid(sw.out)!) : '–'}</b> raus, <b>{kid(sw.in) ? firstName(kid(sw.in)!) : '–'}</b> rein</> : 'Keine Wechselspieler'}</p>
       {hs.length > 0 && <ul class="warn-list" data-live-hint>{hs.map((h) => <li><Icon name="alert" />{h}</li>)}</ul>}
       <div class="tp-btns">
         <button type="button" class="btn primary l" data-goal="us" disabled={!play} onClick={() => onGoal(ti, 'us')}>Tor wir</button>

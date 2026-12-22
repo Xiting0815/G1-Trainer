@@ -2,7 +2,7 @@
 import { signal } from '@preact/signals';
 import { normState, defaults, uid as mkUid } from './normalize';
 import { migrateFromV1 } from './migrate';
-import { importPhotos, probePhotos } from './photos';
+import { importPhotos, photosAvailable, probePhotos } from './photos';
 import type { State } from './types';
 import '../logic/match'; // registriert die Spieltag-Normalisierung
 import '../logic/challenge'; // registriert die Challenge-Normalisierung
@@ -28,7 +28,7 @@ export async function init(): Promise<void> {
   try { localStorage.getItem(KEY); } catch { available = false; loadProblem.value = 'Speicher nicht verfügbar (privater Modus?). Änderungen gehen beim Schließen verloren.'; }
   const raw = available ? read(KEY) : null;
   if (raw) {
-    try { state.value = normState(JSON.parse(raw)); return; } catch {
+    try { state.value = normState(JSON.parse(raw)); await catchUpPhotos(); return; } catch {
       write(KEY + '.corrupt.' + Date.now(), raw);
       loadProblem.value = 'Gespeicherte Daten waren beschädigt und wurden gesichert. Bitte unter „Mehr“ eine Sicherungsdatei importieren.';
       state.value = defaults();
@@ -50,7 +50,16 @@ export async function init(): Promise<void> {
     return;
   }
   migrated.value = true;
-  try { await importPhotos(JSON.parse(read(V1_PHOTOS) || '{}'), false); } catch { /* Fotos optional */ }
+  await catchUpPhotos();
+}
+
+/** Fotos der alten App übernehmen – auch noch später, falls IndexedDB bei der Übernahme nicht verfügbar war */
+async function catchUpPhotos(): Promise<void> {
+  if (state.value.settings.photosV1Done || !photosAvailable.value) return;
+  const raw = read(V1_PHOTOS);
+  if (raw) { try { await importPhotos(JSON.parse(raw), false); } catch { return; } }
+  state.value = { ...state.value, settings: { ...state.value.settings, photosV1Done: true } };
+  save();
 }
 
 export function save(): boolean {

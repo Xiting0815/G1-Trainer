@@ -147,6 +147,7 @@ export function normSettings(s0: unknown): Settings {
     lastMode: s.lastMode === 'team' ? 'team' : s.lastMode === 'solo' ? 'solo' : undefined,
     lastExport: isoOrNull(s.lastExport),
     theme: s.theme === 'dark' || s.theme === 'light' ? s.theme : 'auto',
+    ...(s.photosV1Done === true ? { photosV1Done: true } : {}),
   };
   (Object.keys(st) as (keyof Settings)[]).forEach((k) => st[k] === undefined && delete st[k]);
   return st;

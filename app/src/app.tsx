@@ -2,6 +2,7 @@ import { route, TABS } from './router';
 import { Icon } from './ui/icons';
 import { Empty, PageHead } from './ui/components';
 import { loadProblem, saveError } from './state/store';
+import { photosAvailable } from './state/photos';
 import { PlanList } from './features/plan/PlanList';
 import { PlanNew } from './features/plan/PlanNew';
 import { PlanView } from './features/plan/PlanView';
@@ -80,6 +81,7 @@ export function App() {
         {loadProblem.value && <div class="banner bad" role="alert" data-load-problem><Icon name="alert" /><span>{loadProblem.value}</span></div>}
         {saveError.value && <div class="banner bad" role="alert" data-save-error><Icon name="alert" /><span>{saveError.value}</span></div>}
         {r.tab !== 'mehr' && <UpdateBanner />}
+        {!photosAvailable.value && (r.tab === 'kinder' || r.path[1] === 'taktik') && <div class="banner" role="status" data-photo-problem><Icon name="info" /><span>Fotos und Taktik-Vorlagen können auf diesem Gerät gerade nicht gespeichert werden (privater Modus oder Speicher voll). Alles andere wird gespeichert.</span></div>}
         <Page />
       </main>
     </div>

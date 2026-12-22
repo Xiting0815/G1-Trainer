@@ -179,7 +179,8 @@ export function endRound(lm: LiveMatch, md: Matchday, now: number, rps?: 'won' |
     md.log.filter((l) => l.team === ti).forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => (before[k] = (before[k] || 0) + v)));
     t.onField.forEach((k) => { t.seconds[k] = playedSec(t, k, now); t.since[k] = now; });
     const sec: Record<string, number> = {};
-    t.order.forEach((k) => { const d = (t.seconds[k] || 0) - (before[k] || 0); if (d > 0) sec[k] = d; });
+    // auch Kinder, die während der Runde herausgenommen wurden (syncLive), behalten ihre Zeit
+    [...new Set([...t.order, ...Object.keys(t.seconds)])].forEach((k) => { const d = (t.seconds[k] || 0) - (before[k] || 0); if (d > 0) sec[k] = d; });
     const r = Array.isArray(rps) ? rps[ti] ?? null : rps ?? null;
     const result = roundResult(t, r);
     md.log.push({ team: ti, round: lm.round, field: t.field, goalsUs: t.goalsUs, goalsThem: t.goalsThem, lastGoal: t.lastGoal, rps: !t.lastGoal && t.goalsUs === t.goalsThem ? r : null, result, seconds: sec });
@@ -190,6 +191,49 @@ export function endRound(lm: LiveMatch, md: Matchday, now: number, rps?: 'won' |
   lm.phase = lm.round > md.maxRounds ? 'done' : 'pause';
   lm.endsAt = lm.phase === 'pause' ? now + md.pauseMin * MIN : null;
   return true;
+}
+
+/** Mannschaften während eines laufenden Spieltags geändert: Live-Stand angleichen.
+ *  Neue Kinder kommen auf die Bank, herausgenommene behalten ihre bisherige Zeit, freie Feldplätze werden aufgefüllt. */
+export function syncLive(lm: LiveMatch, md: Matchday, now: number, alive?: Set<string>): void {
+  const ok = (k: string) => !alive || alive.has(k);
+  const play = lm.phase === 'play';
+  md.teams.forEach((mt, i) => {
+    const order = mt.order.filter(ok);
+    let t = lm.teams[i];
+    if (!t) {
+      t = newLive({ ...md, teams: md.teams.map((x) => ({ ...x, order: x.order.filter(ok) })) }, now).teams[i];
+      if (play) t.onField.forEach((k) => (t.since[k] = now));
+      lm.teams[i] = t;
+      return;
+    }
+    t.onField.filter((k) => !order.includes(k)).forEach((k) => { t.seconds[k] = playedSec(t, k, now); delete t.since[k]; });
+    t.onField = t.onField.filter((k) => order.includes(k));
+    t.order = order;
+    t.outCursor = order.length ? t.outCursor % order.length : 0;
+    while (t.onField.length < ON_FIELD) {
+      const bench = order.filter((k) => !t.onField.includes(k)).sort((a, b) => playedSec(t, a, now) - playedSec(t, b, now) || order.indexOf(a) - order.indexOf(b));
+      if (!bench.length) break;
+      t.onField.push(bench[0]);
+      if (play) t.since[bench[0]] = now;
+    }
+  });
+  if (lm.teams.length > md.teams.length) lm.teams.length = md.teams.length;
+}
+
+/** Kind endgültig löschen: auch aus Spieltagen, Live-Stand und geplanten Gruppen entfernen */
+export function removeKid(s: State, id: string, now: number): void {
+  s.kids = s.kids.filter((k) => k.id !== id);
+  s.matchdays.forEach((m) => {
+    m.teams.forEach((t) => { t.order = t.order.filter((k) => k !== id); });
+    if (m.attendees) m.attendees = m.attendees.filter((k) => k !== id);
+  });
+  const lm = s.liveMatch, md = lm && s.matchdays.find((m) => m.id === lm.matchdayId);
+  if (lm && md) syncLive(lm, md, now);
+  s.planned.forEach((p) => {
+    if (p.attendees) p.attendees = p.attendees.filter((k) => k !== id);
+    if (p.groupOverride) p.groupOverride = p.groupOverride.map((g) => g.filter((k) => k !== id));
+  });
 }
 
 export function hints(lm: LiveMatch, md: Matchday, now: number, ti?: number): string[] {

@@ -13,6 +13,16 @@ export default async ({ browser, base, test, assert, eq }) => {
     eq(await page.getAttribute('html', 'data-theme'), 'light');
     await context.close();
   });
+  await test('Abgebrochenes Teilen der Sicherung zählt nicht als Sicherung', async () => {
+    const { context, page } = await newPage(browser); await seed(context, ST);
+    await context.addInitScript(() => { navigator.canShare = () => true; navigator.share = () => Promise.reject(Object.assign(new Error('abgebrochen'), { name: 'AbortError' })); });
+    await page.goto(base + '#/mehr/daten');
+    await page.click('[data-export-full]');
+    await page.waitForSelector('[data-import-msg]');
+    assert((await page.textContent('[data-import-msg]')).includes('Abgebrochen'), await page.textContent('[data-import-msg]'));
+    eq(JSON.parse(await page.evaluate(() => localStorage.getItem('g1trainer.v2'))).settings.lastExport, null);
+    await context.close();
+  });
   await test('Kinderliste teilen erzeugt Datei ohne passNr', async () => {
     const { context, page } = await newPage(browser); await seed(context, ST);
     await page.goto(base + '#/mehr/daten');
@@ -49,6 +59,8 @@ export default async ({ browser, base, test, assert, eq }) => {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('g1trainer.v2')).kids.length === 0);
     eq(await page.evaluate(() => localStorage.getItem('g1trainer.v1')), '{"kids":[],"sessions":[]}');
     assert(await page.evaluate(() => !!localStorage.getItem('g1trainer.v2.bak')), 'Sicherung angelegt');
+    assert((await page.textContent('[data-import-msg]')).includes('Fotos und Taktik-Vorlagen nicht'), 'Meldung verspricht zu viel');
+    assert(!(await page.textContent('[data-data-page]')).includes('enthält alles'), 'Sicherung verspricht alles');
     await context.close();
   });
 };

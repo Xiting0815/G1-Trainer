@@ -16,13 +16,15 @@ export function DataPage() {
   };
   const json = (t: string) => new Blob([t], { type: 'application/json' });
   const shareFull = () => run(async () => {
-    const shared = await shareFile(json(await exportFull()), `g1-trainer-sicherung-${todayIso()}.json`, 'G1 Trainer Sicherung');
+    const r = await shareFile(json(await exportFull()), `g1-trainer-sicherung-${todayIso()}.json`, 'G1 Trainer Sicherung');
+    if (r === 'cancelled') return 'Abgebrochen – keine Sicherung erstellt.';
     markExported();
-    return shared ? 'Sicherung geteilt.' : 'Sicherungsdatei gespeichert.';
+    return r === 'shared' ? 'Sicherung geteilt.' : 'Sicherungsdatei gespeichert.';
   });
   const shareKids = () => run(async () => {
-    const shared = await shareFile(json(exportKids()), `g1-kinderliste-${todayIso()}.json`, 'G1 Kinderliste');
-    return (shared ? 'Kinderliste geteilt.' : 'Kinderliste gespeichert.') + ' Ohne Fotos und Passnummern.';
+    const r = await shareFile(json(exportKids()), `g1-kinderliste-${todayIso()}.json`, 'G1 Kinderliste');
+    if (r === 'cancelled') return 'Abgebrochen.';
+    return (r === 'shared' ? 'Kinderliste geteilt.' : 'Kinderliste gespeichert.') + ' Ohne Fotos und Passnummern.';
   });
   const onFile = (e: Event) => {
     const f = (e.target as HTMLInputElement).files?.[0];
@@ -44,7 +46,7 @@ export function DataPage() {
       {msg && <p class={'banner' + (msg.bad ? ' bad' : '')} role="status" data-import-msg>{msg.text}</p>}
       <section class="card stack">
         <h2>Sichern</h2>
-        <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält alles, auch Fotos und Passnummern. Lege sie an einem sicheren Ort ab.</p>
+        <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält Kinder mit Fotos und Passnummern, Trainings, Spieltage, Saisonplan und Challenges, aber keine Taktik-Vorlagen. Lege sie an einem sicheren Ort ab.</p>
         <Button variant="primary" icon="share" data-export-full disabled={busy} onClick={shareFull}>Sicherung teilen</Button>
         <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Jahrgang, Spielberechtigung und Bewertungen – ohne Fotos und Passnummern.</p>
         <Button variant="secondary" icon="kinder" data-export-kids disabled={busy} onClick={shareKids}>Kinderliste teilen</Button>
@@ -62,7 +64,7 @@ export function DataPage() {
       </section>
       <Sheet open={restoreOpen} onClose={() => setRestoreOpen(false)} title="Sicherung wiederherstellen?">
         <div class="stack">
-          <p>Der aktuelle Stand wird durch die Sicherung ersetzt. Der aktuelle Stand wird dabei selbst zur Sicherung, du kannst also zurück.</p>
+          <p>Die Sicherung ersetzt den aktuellen Stand. Der aktuelle Stand wird dabei zur neuen Sicherung, du kannst also zurückwechseln.</p>
           <Button variant="primary" data-restore-ok onClick={() => { setRestoreOpen(false); run(async () => { restoreBackup(); return 'Sicherung wiederhergestellt.'; }); }}>Wiederherstellen</Button>
         </div>
       </Sheet>
@@ -70,12 +72,12 @@ export function DataPage() {
         <div class="stack" data-reset-sheet>
           <p>Die Daten der alten App bleiben unberührt.</p>
           {reset === 1 && <>
-            <p>Vorher wird automatisch eine Sicherung angelegt. Teile zur Sicherheit vorher eine Sicherungsdatei.</p>
+            <p>Die App legt vorher automatisch eine Sicherung auf diesem Gerät an. Für den Notfall zusätzlich eine Sicherungsdatei teilen.</p>
             <Button variant="secondary" data-reset-1 onClick={() => setReset(2)}>Ja, weiter</Button>
           </>}
           {reset === 2 && <>
             <p><b>Wirklich alle Kinder, Trainings, Spieltage, Fotos und Vorlagen löschen?</b></p>
-            <Button variant="danger" data-reset-2 onClick={() => { setReset(0); run(async () => { await resetAll(); return 'Alles gelöscht. Die Sicherung kann wiederhergestellt werden.'; }); }}>Endgültig löschen</Button>
+            <Button variant="danger" data-reset-2 onClick={() => { setReset(0); run(async () => { await resetAll(); return 'Alles gelöscht. Kinder, Trainings und Spieltage holst du über „Sicherung wiederherstellen“ zurück, Fotos und Taktik-Vorlagen nicht.'; }); }}>Endgültig löschen</Button>
           </>}
           <Button variant="ghost" onClick={() => setReset(0)}>Abbrechen</Button>
         </div>

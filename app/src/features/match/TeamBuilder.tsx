@@ -1,11 +1,16 @@
-import { buildTeams, candidates, mdAttendees, teamName, teamWarnings } from '../../logic/match';
+import { buildTeams, candidates, mdAttendees, syncLive, teamName, teamWarnings } from '../../logic/match';
 import { state, update } from '../../state/store';
 import type { Kid, Matchday, State } from '../../state/types';
 import { Button, Segmented } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { KidAvatar } from '../kids/KidAvatar';
 
-const edit = (id: string, fn: (m: Matchday, s: State) => void) => update((s) => { const m = s.matchdays.find((x) => x.id === id); if (m) fn(m, s); });
+const edit = (id: string, fn: (m: Matchday, s: State) => void) => update((s) => {
+  const m = s.matchdays.find((x) => x.id === id); if (!m) return;
+  fn(m, s);
+  // Läuft dieser Spieltag gerade, übernimmt der Live-Stand die Änderung sofort (nachgemeldete Kinder, Verletzte)
+  if (s.liveMatch?.matchdayId === id) syncLive(s.liveMatch, m, Date.now(), new Set(s.kids.map((k) => k.id)));
+});
 
 /** Warnungen für die aktuelle Aufstellung */
 export function matchWarnings(md: Matchday, s: State): string[] {
@@ -42,12 +47,14 @@ export function TeamBuilder({ md }: { md: Matchday }) {
   const placed = new Set(md.teams.flatMap((t) => t.order));
   const bench = mdAttendees(md, s).filter((id) => !placed.has(id)).map(kid);
   const warn = matchWarnings(md, s);
+  const live = s.liveMatch?.matchdayId === md.id;
   if (!md.teams.length) md = { ...md, teams: [{ name: teamName(0, 1), order: [] }] };
   return (
     <section class="card stack" data-teams>
       <div class="row between"><h2>Mannschaften</h2>
-        <div data-teamcount><Segmented label="Anzahl Mannschaften" value={md.teamCount} onChange={(v) => rebuild(md, v)} options={[{ value: 1, label: '1 Mannschaft' }, { value: 2, label: '2 Mannschaften' }]} /></div>
+        {!live && <div data-teamcount><Segmented label="Anzahl Mannschaften" value={md.teamCount} onChange={(v) => rebuild(md, v)} options={[{ value: 1, label: '1 Mannschaft' }, { value: 2, label: '2 Mannschaften' }]} /></div>}
       </div>
+      {live && <p class="banner" data-live-lock>Spieltag läuft: Die Anzahl der Mannschaften bleibt. Kinder dazunehmen oder herausnehmen geht, die Live-Ansicht übernimmt es sofort.</p>}
       <p class="soft small">Je Mannschaft 5 Kinder: 3 spielen, 2 wechseln. Reihenfolge = Wechselreihenfolge. Tippen auf ein Kind schiebt es weiter.</p>
       {warn.length > 0 && <ul class="warn-list" data-match-warn>{warn.map((w) => <li><Icon name="alert" />{w}</li>)}</ul>}
       <div class={'teams teams-' + md.teams.length}>
@@ -73,7 +80,7 @@ export function TeamBuilder({ md }: { md: Matchday }) {
         <div class="stack" data-bench><span class="label">Ohne Platz</span>
           <div class="chips">{bench.map((k) => <button type="button" class="chip" data-bench-kid={k.id} onClick={() => moveKid(md, k.id)}>{k.name}{!k.eligible && ' (n. s.)'}</button>)}</div></div>
       )}
-      <Button variant="ghost" icon="swap" onClick={() => rebuild(md, md.teamCount)}>Neu einteilen</Button>
+      {!live && <Button variant="ghost" icon="swap" onClick={() => rebuild(md, md.teamCount)}>Neu einteilen</Button>}
     </section>
   );
 }

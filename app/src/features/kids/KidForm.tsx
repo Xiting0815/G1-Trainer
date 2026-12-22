@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { removeKid } from '../../logic/match';
 import { navigate } from '../../router';
 import { setPhoto } from '../../state/photos';
 import { normKid } from '../../state/normalize';
@@ -45,7 +46,7 @@ export function KidForm({ id }: { id?: string }) {
   };
   const del = () => {
     if (!old || !confirm(`${old.name} endgültig löschen (mit Foto)? Nur ausblenden: „Aktiv im Team“ ausschalten, dann bleibt der Verlauf.`)) return;
-    update((s) => { s.kids = s.kids.filter((k) => k.id !== old.id); });
+    update((s) => removeKid(s, old.id, Date.now()));
     setPhoto(old.id, null);
     navigate('#/kinder');
   };
@@ -70,7 +71,7 @@ export function KidForm({ id }: { id?: string }) {
       {!isNew && <div class="row"><span class="grow">Aktiv im Team (erscheint in der Anwesenheit)</span><Toggle checked={active} onChange={setActive} label="Aktiv im Team" /></div>}
       {err && <p class="banner bad" role="alert">{err}</p>}
       <div class="row">
-        {!isNew && <Button variant="danger" icon="trash" onClick={del}>Löschen</Button>}
+        {!isNew && <Button variant="danger" icon="trash" data-delete-kid onClick={del}>Löschen</Button>}
         <span class="grow" />
         <Button variant="ghost" onClick={() => history.back()}>Abbrechen</Button>
         <button type="submit" class="btn primary" data-save-kid>Speichern</button>

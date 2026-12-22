@@ -33,6 +33,7 @@ export function MatchLive({ id }: { id: string }) {
   const live = !!lm && lm.matchdayId === id;
   const now = useNow(500, live);
   const [rpsOpen, setRpsOpen] = useState(false);
+  const [stopOpen, setStopOpen] = useState(false);
   const [rps, setRps] = useState<('won' | 'lost' | null)[]>([]);
   const [awake, setAwake] = useState(awakeStatus());
   const beeped = useRef<string>('');
@@ -59,7 +60,11 @@ export function MatchLive({ id }: { id: string }) {
     const { lm: plm, log } = JSON.parse(last);
     update((st) => { st.liveMatch = plm; const m = st.matchdays.find((x) => x.id === id); if (m) m.log = log; });
   };
-  const finish = () => { update((st) => { st.liveMatch = null; }); undoStack = []; navigate('#/spiele/' + id + '/auswertung'); };
+  const finish = () => {
+    // Eine laufende Runde wird vor dem Beenden gewertet (bei 0:0 ohne Feldwechsel-Folgen, da kein Spiel mehr kommt)
+    update((st) => { const m = st.matchdays.find((x) => x.id === id); if (st.liveMatch && m) endRound(st.liveMatch, m, Date.now()); st.liveMatch = null; });
+    undoStack = []; setStopOpen(false); navigate('#/spiele/' + id + '/auswertung');
+  };
   const dayHint = hints(L, md, now).includes('Tageslimit erreicht');
   const phaseLabel = L.phase === 'play' ? 'läuft' : L.phase === 'pause' ? 'Pause' : L.phase === 'idle' ? 'bereit' : 'fertig';
 
@@ -86,8 +91,15 @@ export function MatchLive({ id }: { id: string }) {
       <div class="row">
         <Button variant="ghost" icon="undo" data-undo disabled={!undoStack.length} onClick={undo}>Rückgängig</Button>
         <span class="grow" />
-        {L.phase !== 'done' && <Button variant="ghost" data-stop-match onClick={finish}>Spieltag beenden</Button>}
+        {L.phase !== 'done' && <Button variant="ghost" data-stop-match onClick={() => setStopOpen(true)}>Spieltag beenden</Button>}
       </div>
+      <Sheet open={stopOpen} onClose={() => setStopOpen(false)} title="Spieltag beenden?">
+        <div class="stack" data-stop-sheet>
+          <p>{L.phase === 'play' ? `Runde ${L.round} läuft noch. Sie wird mit dem aktuellen Stand gewertet, die Spielzeit bleibt erhalten.` : `${L.round - 1} von ${md.maxRounds} Runden gespielt. Über „Live starten“ geht es später weiter.`}</p>
+          <Button variant="primary" block data-stop-ok onClick={finish}>Beenden und auswerten</Button>
+          <Button variant="ghost" block onClick={() => setStopOpen(false)}>Weiterspielen</Button>
+        </div>
+      </Sheet>
       <Sheet open={rpsOpen} onClose={() => setRpsOpen(false)} title="0:0 – Schere, Stein, Papier">
         <div class="stack">
           {zeroTeams.map((ti) => (

@@ -32,6 +32,8 @@ export interface LiveTimer { planId: string; idx: number; running: boolean; ends
 export interface Settings {
   club: string; team: string; material: MaterialKey[]; sound: boolean; trainingDay: number; g1Year?: number; chantStart?: string;
   chantEnd?: string; lastMode?: 'solo' | 'team'; lastExport: string | null; theme: 'auto' | 'dark' | 'light';
+  /** Fotos der alten App sind übernommen (wird nachgeholt, falls IndexedDB bei der Übernahme fehlte) */
+  photosV1Done?: boolean;
 }
 
 /* Spieltag (Task 13/14) */

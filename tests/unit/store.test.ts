@@ -67,3 +67,26 @@ describe('Speicher v2', () => {
     expect(state.value.kids).toEqual([]);
   });
 });
+
+describe('Fotos: späte Übernahme und hängende Datenbank', () => {
+  it('Fotos der alten App werden nachgeholt, wenn IndexedDB bei der Übernahme fehlte', async () => {
+    const { mem } = fakeStorage();
+    mem['g1trainer.v1'] = JSON.stringify(v1);
+    mem['g1trainer.v1.photos'] = JSON.stringify({ k1: PNG });
+    (globalThis as any).indexedDB = undefined; resetPhotoCache();
+    await init();
+    expect(photosAvailable.value).toBe(false);
+    (globalThis as any).indexedDB = new IDBFactory(); resetPhotoCache();
+    await init();
+    expect(await getPhoto('k1')).toBe(PNG);
+    expect(JSON.parse(mem['g1trainer.v2']).settings.photosV1Done).toBe(true);
+  });
+  it('hängt das Öffnen von IndexedDB, startet die App trotzdem (ohne Fotos)', async () => {
+    fakeStorage();
+    (globalThis as any).indexedDB = { open: () => ({}) }; resetPhotoCache();
+    const t = Date.now();
+    await init();
+    expect(Date.now() - t).toBeLessThan(3000);
+    expect(photosAvailable.value).toBe(false);
+  });
+});

@@ -20,6 +20,17 @@ export default async ({ browser, base, test, assert, eq }) => {
     assert(!(await stored(page)).kids.find((k) => k.id === 'k1').passNr, 'Pass nach Leeren noch da');
     await context.close();
   });
+  await test('Ohne IndexedDB: Hinweis sichtbar, Kinder mit Initialen', async () => {
+    const { context, page } = await newPage(browser); await seed(context, ST);
+    await context.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); });
+    await page.goto(base + '#/kinder');
+    await page.waitForSelector('[data-photo-problem]');
+    assert((await page.textContent('[data-photo-problem]')).includes('Fotos'), 'Hinweis');
+    await page.goto(base + '#/heute');
+    await page.waitForSelector('nav [data-tab]');
+    eq(await page.locator('[data-photo-problem]').count(), 0, 'Hinweis auf Heute');
+    await context.close();
+  });
   await test('Kind ohne Foto zeigt Initialen', async () => {
     const { context, page } = await newPage(browser); await seed(context, ST);
     await page.goto(base + '#/kinder');

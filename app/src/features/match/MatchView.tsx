@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { CHECKLIST } from '../../logic/match';
+import { CHECKLIST, endRound } from '../../logic/match';
 import { downloadIcs } from '../../logic/ics';
 import { fmtDay, relDay } from '../../logic/plan';
 import { matchdayText, shareText } from '../../logic/share';
@@ -23,7 +23,7 @@ export function MatchView({ id }: { id: string }) {
       <div class="row">
         <Button variant="primary" size="l" icon="play" data-go-live disabled={!md.teams.some((t) => t.order.length)} onClick={() => {
           if (s.liveMatch && s.liveMatch.matchdayId !== md.id && !confirm('Ein anderer Spieltag läuft noch. Beenden und diesen starten?')) return;
-          if (s.liveMatch && s.liveMatch.matchdayId !== md.id) update((st) => { st.liveMatch = null; });
+          if (s.liveMatch && s.liveMatch.matchdayId !== md.id) update((st) => { const o = st.matchdays.find((x) => x.id === st.liveMatch!.matchdayId); if (o) endRound(st.liveMatch!, o, Date.now()); st.liveMatch = null; });
           goLive(md.id);
         }}>{s.liveMatch?.matchdayId === md.id ? 'Live fortsetzen' : 'Live starten'}</Button>
         {md.log.length > 0 && <Button variant="secondary" href={`#/spiele/${md.id}/auswertung`} data-summary-link>Auswertung</Button>}

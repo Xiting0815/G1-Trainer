@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTeams, CHECKLIST, newMatchday, newLive, startRound, goal, rotate, endRound, hints, totalSeconds, seasonMinutes } from '../../app/src/logic/match';
+import { buildTeams, CHECKLIST, newMatchday, newLive, startRound, goal, rotate, endRound, hints, totalSeconds, seasonMinutes, syncLive, removeKid, nextSwap } from '../../app/src/logic/match';
 import { matchdayText } from '../../app/src/logic/share';
 import { normState } from '../../app/src/state/normalize';
 import type { Kid } from '../../app/src/state/types';
@@ -144,5 +144,42 @@ describe('Spieltag live', () => {
     const sm = seasonMinutes(s);
     expect(sm.a).toEqual({ minutes: 7, matchdays: 1 });
     expect(sm.d).toEqual({ minutes: 0, matchdays: 1 });
+  });
+});
+
+describe('Spieltag live: Änderungen während des Spiels', () => {
+  it('syncLive: nachgemeldetes Kind kommt auf die Bank und wird eingewechselt', () => {
+    const md = md5(), lm = newLive(md, T0);
+    md.teams[0].order = ['a', 'b', 'c', 'd'];
+    const lm2 = newLive(md, T0); startRound(lm2, md, T0);
+    md.teams[0].order.push('e');
+    syncLive(lm2, md, T0 + 30_000);
+    expect(lm2.teams[0].order).toEqual(['a', 'b', 'c', 'd', 'e']);
+    rotate(lm2, 0, T0 + 60_000);
+    rotate(lm2, 0, T0 + 90_000);
+    expect(lm2.teams[0].onField).toContain('e');
+    expect(lm.teams[0].order).toHaveLength(5);
+  });
+  it('syncLive: entferntes Feldkind wird ersetzt, seine Zeit bleibt in der Runde', () => {
+    const md = md5(), lm = newLive(md, T0); startRound(lm, md, T0);
+    md.teams[0].order = md.teams[0].order.filter((k) => k !== 'b');
+    syncLive(lm, md, T0 + 60_000);
+    expect(lm.teams[0].onField).toHaveLength(3);
+    expect(lm.teams[0].onField).not.toContain('b');
+    expect(lm.teams[0].since[lm.teams[0].onField.find((k) => !['a', 'c'].includes(k))!]).toBe(T0 + 60_000);
+    expect(nextSwap(lm.teams[0], T0 + 90_000)).not.toBeNull();
+    endRound(lm, md, T0 + 7 * 60_000);
+    expect(md.log[0].seconds.b).toBe(60);
+  });
+  it('removeKid: gelöschtes Kind verschwindet aus Spieltag und Live-Stand, Wechsel bleibt möglich', () => {
+    const md = md5(), lm = newLive(md, T0); startRound(lm, md, T0);
+    const s = normState({ version: 3, kids: ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id.toUpperCase() })), matchdays: [md], liveMatch: lm });
+    startRound(s.liveMatch!, s.matchdays[0], T0);
+    removeKid(s, 'd', T0 + 10_000);
+    expect(s.kids.map((k) => k.id)).not.toContain('d');
+    expect(s.matchdays[0].teams[0].order).not.toContain('d');
+    expect(s.liveMatch!.teams[0].order).not.toContain('d');
+    const sw = nextSwap(s.liveMatch!.teams[0], T0 + 20_000)!;
+    expect(['a', 'b', 'c', 'e']).toContain(sw.in);
   });
 });
