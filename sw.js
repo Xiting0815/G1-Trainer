@@ -3,7 +3,7 @@
  * So können sich alte und neue Dateien nie mischen (wichtig bei schwachem Hallen-WLAN).
  * Eine neue Version installiert sich im Hintergrund und gilt erst nach „Aktivieren“ in der App.
  * Diese Datei ist eine Vorlage: scripts/build-sw.mjs setzt VERSION und die Dateiliste ein. */
-const VERSION = 'g1-trainer-v22';
+const VERSION = 'g1-trainer-v23';
 const ASSETS = [
  "./",
  "./assets/archivo-latin-700-normal-D9cHMWGj.woff2",
@@ -11,7 +11,7 @@ const ASSETS = [
  "./assets/archivo-latin-800-normal-DZa_k145.woff",
  "./assets/archivo-latin-800-normal-cB6v3kRN.woff2",
  "./assets/index-BPQENjM5.css",
- "./assets/index-CzRpqeN0.js",
+ "./assets/index-C2xz8Ea4.js",
  "./assets/inter-latin-400-normal-C38fXH4l.woff2",
  "./assets/inter-latin-400-normal-CyCys3Eg.woff",
  "./assets/inter-latin-500-normal-BL9OpVg8.woff",

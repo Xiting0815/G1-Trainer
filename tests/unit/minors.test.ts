@@ -12,7 +12,7 @@ import { normState } from '../../app/src/state/normalize';
 import { candidates, endRound, formerKids, kidMatchNotes, liveConflict, newLive, newMatchday, playedSec, removeKid, startRound } from '../../app/src/logic/match';
 import { timerConflict } from '../../app/src/logic/plan';
 import { shareIcs } from '../../app/src/logic/ics';
-import { defaultSeason, extendSeason, isHoliday, seasonFocus, venueFor } from '../../app/src/logic/season';
+import { defaultSeason, extendSeason, fixKnownHolidays, isHoliday, seasonFocus, venueFor } from '../../app/src/logic/season';
 
 beforeEach(() => { (globalThis as any).indexedDB = new IDBFactory(); resetPhotoCache(); resetBoardStore(); });
 const T0 = 1_800_000_000_000;
@@ -174,5 +174,38 @@ describe('Sicherungsdatei', () => {
     const txt = JSON.stringify({ type: 'g1-backup', version: 3, kids: [], sessions: [], boards: ['Müll', 42, null, { tokens: 'kaputt' }] });
     await importFile(txt);
     expect(await listBoardsRaw()).toEqual([]);
+  });
+});
+
+describe('Ferien laut Kultusministerium', () => {
+  it('Standard-Saison: Weihnachten 2026/27 dabei, Weihnachten 2027/28 bis 11.01., nichts mehr unbestätigt', () => {
+    const se = defaultSeason();
+    expect(isHoliday(se, '2027-01-08')?.name).toBe('Weihnachtsferien');
+    expect(isHoliday(se, '2027-01-13')).toBeNull();
+    expect(isHoliday(se, '2028-01-11')?.name).toBe('Weihnachtsferien');
+    expect(isHoliday(se, '2028-01-12')).toBeNull();
+    expect(isHoliday(se, '2027-10-10')?.name).toBe('Herbstferien');
+    expect(se.holidays.some((h) => /unbestätigt/.test(h.name))).toBe(false);
+  });
+  it('gespeicherte Saison wird einmal korrigiert, eigene Änderungen bleiben', () => {
+    const s = normState({ version: 3 });
+    s.season.holidays = [
+      { from: '2027-03-22', to: '2027-04-02', name: 'Osterferien' },
+      { from: '2027-10-04', to: '2027-10-16', name: 'Herbstferien (unbestätigt)' },
+      { from: '2027-12-23', to: '2028-01-08', name: 'Weihnachtsferien' },
+      { from: '2027-07-01', to: '2027-07-20', name: 'Vereinspause' },
+    ];
+    expect(fixKnownHolidays(s)).toBe(true);
+    expect(s.season.holidays).toEqual([
+      { from: '2026-12-23', to: '2027-01-12', name: 'Weihnachtsferien' },
+      { from: '2027-03-22', to: '2027-04-02', name: 'Osterferien' },
+      { from: '2027-07-01', to: '2027-07-20', name: 'Vereinspause' },
+      { from: '2027-10-04', to: '2027-10-16', name: 'Herbstferien' },
+      { from: '2027-12-23', to: '2028-01-11', name: 'Weihnachtsferien' },
+    ]);
+    s.season.holidays = s.season.holidays.filter((h) => h.from !== '2026-12-23');
+    expect(fixKnownHolidays(s)).toBe(false);
+    expect(s.season.holidays.some((h) => h.from === '2026-12-23')).toBe(false);
+    expect(normState(JSON.parse(JSON.stringify(s))).settings.holidaysFixed).toBe(1);
   });
 });

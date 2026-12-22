@@ -22,7 +22,7 @@ describe('Saison', () => {
   });
   it('isHoliday 2027-03-25 → Osterferien', () => {
     expect(isHoliday(s, '2027-03-25')?.name).toBe('Osterferien');
-    expect(isHoliday(s, '2027-10-05')?.name).toMatch(/unbestätigt/);
+    expect(isHoliday(s, '2027-10-05')?.name).toBe('Herbstferien');
     expect(isHoliday(s, '2027-12-27')?.name).toBe('Weihnachtsferien');
     expect(isHoliday(s, '2027-04-05')).toBe(null);
   });

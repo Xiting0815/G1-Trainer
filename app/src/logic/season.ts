@@ -63,6 +63,22 @@ export function extendSeason(se: Season, today: string): boolean {
   return JSON.stringify(se) !== before;
 }
 
+/** Gespeicherte Saisonpläne einmalig an die amtlichen Ferien anpassen: alte Fehleinträge berichtigen, Weihnachten 2026/27 ergänzen.
+ *  Nur exakt die früher ausgelieferten Einträge werden geändert; eigene Ferien bleiben. true = geändert */
+export function fixKnownHolidays(s: State): boolean {
+  if (s.settings.holidaysFixed === 1) return false;
+  const hs = s.season.holidays;
+  const fix = (from: string, to: string, name: string, next: { to?: string; name?: string }) => hs.forEach((h) => { if (h.from === from && h.to === to && h.name === name) Object.assign(h, next); });
+  fix('2027-10-04', '2027-10-16', 'Herbstferien (unbestätigt)', { name: 'Herbstferien' });
+  fix('2027-12-23', '2028-01-08', 'Weihnachtsferien', { to: '2028-01-11' });
+  fix('2028-04-03', '2028-04-14', 'Osterferien (unbestätigt)', { name: 'Osterferien' });
+  const xmas = { from: '2026-12-23', to: '2027-01-12', name: 'Weihnachtsferien' };
+  if (!hs.some((h) => h.from <= xmas.to && xmas.from <= h.to)) hs.push(xmas);
+  hs.sort((a, b) => a.from.localeCompare(b.from));
+  s.settings.holidaysFixed = 1;
+  return true;
+}
+
 /** Schwerpunkt am Tag: bei Überlappung gewinnt der später beginnende Block */
 export function seasonFocus(season: Season, day: string): TechArea | null {
   const b = season.blocks.filter((x) => x.start <= day && day <= blockEnd(x)).sort((a, c) => c.start.localeCompare(a.start))[0];

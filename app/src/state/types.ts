@@ -34,6 +34,8 @@ export interface Settings {
   chantEnd?: string; lastMode?: 'solo' | 'team'; lastExport: string | null; theme: 'auto' | 'dark' | 'light';
   /** Fotos der alten App sind übernommen (wird nachgeholt, falls IndexedDB bei der Übernahme fehlte) */
   photosV1Done?: boolean;
+  /** Stand der Ferien-Korrektur gespeicherter Saisonpläne (1 = Abgleich mit dem Kultusministerium, Dez. 2026) */
+  holidaysFixed?: number;
 }
 
 /* Spieltag (Task 13/14) */

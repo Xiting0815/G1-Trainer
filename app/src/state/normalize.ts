@@ -148,6 +148,7 @@ export function normSettings(s0: unknown): Settings {
     lastExport: isoOrNull(s.lastExport),
     theme: s.theme === 'dark' || s.theme === 'light' ? s.theme : 'auto',
     ...(s.photosV1Done === true ? { photosV1Done: true } : {}),
+    ...(s.holidaysFixed === 1 ? { holidaysFixed: 1 } : {}),
   };
   (Object.keys(st) as (keyof Settings)[]).forEach((k) => st[k] === undefined && delete st[k]);
   return st;

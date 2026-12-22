@@ -4,7 +4,7 @@ import { normState, defaults, uid as mkUid } from './normalize';
 import { migrateFromV1 } from './migrate';
 import { importPhotos, photosAvailable, probePhotos } from './photos';
 import type { State } from './types';
-import { extendSeason } from '../logic/season';
+import { extendSeason, fixKnownHolidays } from '../logic/season';
 import { todayIso } from '../logic/plan';
 import '../logic/match'; // registriert die Spieltag-Normalisierung
 import '../logic/challenge'; // registriert die Challenge-Normalisierung
@@ -60,7 +60,8 @@ export async function init(): Promise<void> {
 /** Saisonplan beim Start ein halbes Jahr vorausschreiben (Blöcke, Halle/draußen, bekannte Ferien) */
 function keepSeasonGoing() {
   const s = structuredClone(state.value);
-  if (extendSeason(s.season, todayIso())) { state.value = s; save(); }
+  const fixed = fixKnownHolidays(s);
+  if (extendSeason(s.season, todayIso()) || fixed) { state.value = s; save(); }
 }
 
 /** Fotos der alten App übernehmen – auch noch später, falls IndexedDB bei der Übernahme nicht verfügbar war */
