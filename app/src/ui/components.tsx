@@ -5,7 +5,7 @@ import { Icon } from './icons';
 type BtnProps = JSX.HTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger'; size?: 'l' | 'm'; icon?: string; block?: boolean; href?: string; disabled?: boolean; type?: string };
 export function Button({ variant, size, icon, block, href, children, class: cls, ...rest }: BtnProps) {
   const c = ['btn', variant, size === 'l' && 'l', block && 'block', !children && icon && 'icon', cls].filter(Boolean).join(' ');
-  if (href) return <a class={c} href={href}>{icon && <Icon name={icon} />}{children}</a>;
+  if (href) return <a class={c} href={href} {...(rest as any)}>{icon && <Icon name={icon} />}{children}</a>;
   return <button type="button" class={c} {...(rest as any)}>{icon && <Icon name={icon} />}{children}</button>;
 }
 
