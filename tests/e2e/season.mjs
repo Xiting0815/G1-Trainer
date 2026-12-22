@@ -18,6 +18,7 @@ export default async ({ browser, base, test, assert, eq }) => {
     await seed(context, { version: 3, kids: [], matchdays: [{ id: 'md1', date: '2027-03-13', place: 'Halle' }] });
     await page.clock.install({ time: new Date('2027-03-08T10:00:00') });
     await page.goto(base + '#/planen/saison');
+    await page.waitForSelector('[data-timeline] [data-week]');
     assert(await page.locator('.tl-week.now[data-week="2027-03-08"]').count() === 1, 'aktuelle Woche');
     assert((await page.textContent('[data-week="2027-03-08"]')).includes('Spielfest'), 'Spielfest-Markierung');
     assert((await page.textContent('[data-week="2027-03-22"]')).includes('Osterferien'), 'Ferien');
