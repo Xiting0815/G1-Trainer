@@ -22,3 +22,5 @@
   --gut: max(16px, env(safe-area-inset-left, 0px));
   --nav-h: 64px;
 }
+:root, :root[data-theme='dark'] { --sk-ink: #f3f3f0; --sk-line: rgba(255,255,255,.35); }
+:root[data-theme='light'] { --sk-ink: #15171a; --sk-line: rgba(21,23,26,.35); }

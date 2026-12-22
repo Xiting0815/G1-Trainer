@@ -188,3 +188,47 @@ textarea.input { min-height: 90px; resize: vertical; }
 .todo > svg:last-child { color: var(--soft); width: 20px; }
 .nav a.navtimer { display: block; min-height: 0; padding: 6px 12px; color: var(--on-accent); font-size: 15px; font-weight: 700; }
 .nav a.navtimer.over { color: #fff; }
+
+/* Übungen & Skizzen */
+.ex-list { display: grid; gap: 10px; }
+.ex-item { display: flex; gap: 12px; align-items: center; text-decoration: none; background: var(--card); border-radius: var(--r); padding: 10px; }
+.ex-thumb { width: 96px; flex: none; border-radius: 8px; overflow: hidden; aspect-ratio: 100 / 64; background: var(--field); }
+.ex-thumb svg { display: block; width: 100%; height: 100%; }
+.ex-name { display: block; font-family: var(--fh); font-size: 17px; line-height: 1.2; margin: 1px 0 2px; }
+.fav { width: 44px; height: 44px; border: 0; background: transparent; color: var(--soft); display: grid; place-items: center; cursor: pointer; flex: none; }
+.fav svg { width: 22px; height: 22px; }
+.fav.on { color: var(--accent); }
+.fav.on svg { fill: currentColor; }
+.legacy-anim { width: 100%; aspect-ratio: 100 / 64; border-radius: 10px; overflow: hidden; }
+.legacy-anim svg { display: block; width: 100%; height: 100%; }
+.ex-short { font-size: 18px; line-height: 1.45; }
+.ex-steps, .ex-calls { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.ex-calls li { font-weight: 600; }
+.var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 480px) { .var-grid { grid-template-columns: 1fr; } }
+.ex-card h3 { margin-bottom: 4px; }
+.sketch { margin: 0; color: var(--sk-ink); }
+.sketch svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.sk-bg { fill: var(--field); }
+.sk-line { fill: none; stroke: var(--sk-line); stroke-width: .4; }
+.sk-line.dash, .sk-mark.dash { stroke-dasharray: 1.6 1.2; }
+.sk-mark { stroke: var(--sk-ink); stroke-linecap: round; opacity: .8; }
+.sk-goal { fill: none; stroke: var(--sk-ink); stroke-width: .7; stroke-linejoin: round; }
+.sk-cone { stroke: rgba(0,0,0,.35); stroke-width: .2; }
+.sk-label { fill: var(--sk-ink); text-anchor: middle; dominant-baseline: central; font-family: var(--fb); font-weight: 600; opacity: .85; }
+.sk-arrow path { fill: none; stroke: currentColor; stroke-width: .55; stroke-linecap: round; stroke-linejoin: round; }
+.sk-arrow.run path { stroke-dasharray: .2 1.2; stroke-width: .7; }
+.sk-arrow.shot path { stroke-width: 1.1; }
+.sk-num { fill: var(--accent); }
+.sk-numt { fill: var(--on-accent); text-anchor: middle; dominant-baseline: central; font-family: var(--fh); font-weight: 800; }
+.sk-actor { stroke: #fff; stroke-width: .5; }
+.sk-ball { fill: #fff; stroke: #15171a; stroke-width: .4; }
+.sk-at { text-anchor: middle; dominant-baseline: central; font-family: var(--fh); font-weight: 800; fill: #15171a; }
+.sk-at.light { fill: #fff; }
+.sketch figcaption { display: grid; gap: 8px; margin-top: 10px; }
+.sk-steps { display: flex; gap: 8px; }
+.sk-steps button { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; font-weight: 700; font-family: var(--fh); font-size: 17px; cursor: pointer; }
+.sk-steps button[aria-selected='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sk-steps .sk-play { margin-left: auto; display: grid; place-items: center; }
+.sk-play svg { width: 18px; height: 18px; fill: currentColor; }
+.sketch p { font-size: 16px; }

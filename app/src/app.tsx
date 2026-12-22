@@ -7,6 +7,7 @@ import { PlanNew } from './features/plan/PlanNew';
 import { PlanView } from './features/plan/PlanView';
 import { NavTimer, Timer } from './features/timer/Timer';
 import { Today } from './features/today/Today';
+import { ExerciseDetail, Library } from './features/exercises/Library';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -19,6 +20,7 @@ function Page() {
   if (r.tab === 'heute') return <Today />;
   if (tab === 'planen' || r.tab === 'planen') {
     if (a === 'neu') return <PlanNew />;
+    if (a === 'uebungen') return r.path[2] ? <ExerciseDetail id={r.path[2]} /> : <Library />;
     if (a && a !== 'uebungen') return <PlanView id={a} />;
     if (!a) return <PlanList />;
   }
