@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { goalObsSince, goalReachedHint, openGoal, observe, RATING_AREAS, suggestGoal } from '../../logic/rating';
 import { areaLabel } from '../../logic/rating';
-import { fmtDay, planById } from '../../logic/plan';
+import { fmtDay, planById, todayIso } from '../../logic/plan';
 import { navigate } from '../../router';
 import { state, update } from '../../state/store';
 import type { Kid } from '../../state/types';
@@ -28,7 +28,7 @@ function ObsRow({ kid, planId }: { kid: Kid; planId: string }) {
           <span class="grow">{goalObsSince(kid).filter((o) => o.ok).length}× klappt. Ziel erreicht?</span>
           <Button variant="secondary" onClick={() => update((s) => {
             const k = s.kids.find((x) => x.id === kid.id)!;
-            const day = new Date().toISOString().slice(0, 10);
+            const day = todayIso();
             k.goal = { ...g, status: 'erreicht', reachedAt: day };
             const nx = suggestGoal(k, day, g.area);
             if (nx) k.goal = nx;

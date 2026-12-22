@@ -1,4 +1,4 @@
-import { fairness, totalSeconds } from '../../logic/match';
+import { fairness, formerKids, totalSeconds } from '../../logic/match';
 import { fmtDay } from '../../logic/plan';
 import { state, update } from '../../state/store';
 import { Button, Empty, PageHead } from '../../ui/components';
@@ -34,6 +34,12 @@ export function MatchSummary({ id }: { id: string }) {
                 </div>
               );
             })}
+            {formerKids(md, ti, s).map((f) => (
+              <div class="min-row" data-former>
+                <span class="avatar" aria-hidden="true" style={{ width: "32px", height: "32px" }}>?</span>
+                <div class="grow"><div class="row between"><span class="soft">ehemaliges Kind</span><span class="num">{Math.round(f.sec / 60)} min</span></div></div>
+              </div>
+            ))}
             {rounds.length > 0 && <div class="rounds soft small num">{rounds.map((l) => <span>R{l.round} · Feld {l.field} · {l.goalsUs}:{l.goalsThem} {l.result === 'win' ? '▲' : '▼'}</span>)}</div>}
           </section>
         );

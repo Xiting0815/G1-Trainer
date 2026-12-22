@@ -103,3 +103,10 @@ export function relDay(day: string, now = new Date()): string {
 export const fmtDay = (day: string, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: '2-digit', month: '2-digit' }) => parseDay(day).toLocaleDateString('de-DE', opts);
 export const planMinutes = (p: Plan) => p.blocks.reduce((a, b) => a + b.minutes, 0);
 export const planById = (s: State, id: string) => s.planned.find((p) => p.id === id) || s.sessions.find((p) => p.id === id);
+
+/** Läuft im Timer schon ein anderes Training? */
+export function timerConflict(s: State, planId: string): Plan | null {
+  const lt = s.liveTimer;
+  if (!lt || lt.planId === planId) return null;
+  return s.planned.find((p) => p.id === lt.planId) || null;
+}

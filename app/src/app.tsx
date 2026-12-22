@@ -1,6 +1,7 @@
+import { Component, type ComponentChildren } from 'preact';
 import { route, TABS } from './router';
 import { Icon } from './ui/icons';
-import { Empty, PageHead } from './ui/components';
+import { Button, Empty, PageHead } from './ui/components';
 import { loadProblem, saveError } from './state/store';
 import { photosAvailable } from './state/photos';
 import { PlanList } from './features/plan/PlanList';
@@ -65,6 +66,21 @@ function Page() {
   return <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;
 }
 
+/** Fehlergrenze: Ein Fehler auf einer Seite legt nicht die ganze App lahm */
+class Guard extends Component<{ children: ComponentChildren }, { err: boolean }> {
+  state = { err: false };
+  componentDidCatch(e: unknown) { console.error(e); this.setState({ err: true }); }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <Empty icon="alert" title="Etwas ist schiefgelaufen" data-crash>
+        <p class="soft">Deine Daten sind gespeichert. Lade die Seite neu oder geh zurück zur Startseite.</p>
+        <div class="row"><Button variant="primary" onClick={() => location.reload()}>Neu laden</Button><Button variant="secondary" href="#/heute" onClick={() => this.setState({ err: false })}>Zur Startseite</Button></div>
+      </Empty>
+    );
+  }
+}
+
 export function App() {
   const r = route.value;
   return (
@@ -82,7 +98,7 @@ export function App() {
         {saveError.value && <div class="banner bad" role="alert" data-save-error><Icon name="alert" /><span>{saveError.value}</span></div>}
         {r.tab !== 'mehr' && <UpdateBanner />}
         {!photosAvailable.value && (r.tab === 'kinder' || r.path[1] === 'taktik') && <div class="banner" role="status" data-photo-problem><Icon name="info" /><span>Fotos und Taktik-Vorlagen können auf diesem Gerät gerade nicht gespeichert werden (privater Modus oder Speicher voll). Alles andere wird gespeichert.</span></div>}
-        <Page />
+        <Guard key={r.path.join('/')}><Page /></Guard>
       </main>
     </div>
   );

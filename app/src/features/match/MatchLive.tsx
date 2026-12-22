@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { endRound, goal, hints, newLive, rotate, startRound } from '../../logic/match';
+import { endRound, goal, hints, liveConflict, newLive, rotate, startRound } from '../../logic/match';
 import { fmtClock } from '../../logic/time';
 import { beep, wakeAudio } from '../../logic/sound';
 import { awakeStatus, enableAwake, onAwakeChange } from '../../logic/keepawake';
@@ -17,6 +17,16 @@ const act = (fn: (lm: LiveMatch, md: Matchday, now: number, s: State) => void, u
   if (undoable) undoStack = [JSON.stringify({ lm, log: md.log }), ...undoStack].slice(0, 10);
   fn(lm, md, Date.now(), s);
 });
+
+/** Spieltag live starten; läuft ein anderer, erst nachfragen und ihn beenden */
+export function startLive(mdId: string) {
+  const other = liveConflict(state.value, mdId);
+  if (other) {
+    if (!confirm(`Der Spieltag vom ${new Date(other.date + 'T12:00').toLocaleDateString('de-DE')} läuft noch. Beenden und diesen starten?`)) return;
+    update((st) => { const o = st.matchdays.find((x) => x.id === st.liveMatch!.matchdayId); if (o) endRound(st.liveMatch!, o, Date.now()); st.liveMatch = null; });
+  }
+  goLive(mdId);
+}
 
 /** Spieltag live starten (oder fortsetzen) */
 export function goLive(mdId: string) {
@@ -46,7 +56,7 @@ export function MatchLive({ id }: { id: string }) {
   });
 
   if (!md) return <Empty icon="alert" title="Spieltag nicht gefunden"><Button href="#/spiele">Zu den Spielen</Button></Empty>;
-  if (!live) return <Empty icon="spiele" title="Spieltag läuft nicht"><Button variant="primary" onClick={() => goLive(id)}>Live starten</Button></Empty>;
+  if (!live) return <Empty icon="spiele" title="Spieltag läuft nicht"><Button variant="primary" onClick={() => startLive(id)}>Live starten</Button></Empty>;
   const L = lm!;
   const big = L.teams.length === 1;
   const zeroTeams = L.teams.map((t, i) => (t.goalsUs === 0 && t.goalsThem === 0 ? i : -1)).filter((i) => i >= 0);

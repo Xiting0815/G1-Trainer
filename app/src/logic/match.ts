@@ -48,15 +48,15 @@ export function teamWarnings(teams: Team[]): string[] {
 /** Wer ist angemeldet? null = alle aktiven */
 export const mdAttendees = (md: Matchday, s: State) => (md.attendees ?? s.kids.filter((k) => k.active).map((k) => k.id)).filter((id) => s.kids.some((k) => k.id === id));
 
-/** Einsätze pro Kind über alle Spieltage (für die Reihenfolge: wer selten dran war, kommt zuerst) */
-export function appearances(s: State, kidId: string, exceptId?: string): number {
-  return s.matchdays.filter((m) => m.id !== exceptId && m.teams.some((t) => t.order.includes(kidId))).length;
+/** Einsätze pro Kind (für die Reihenfolge: wer selten dran war, kommt zuerst); mit `before` nur Spieltage vor diesem Datum */
+export function appearances(s: State, kidId: string, exceptId?: string, before?: string): number {
+  return s.matchdays.filter((m) => m.id !== exceptId && (!before || m.date < before) && m.teams.some((t) => t.order.includes(kidId))).length;
 }
 
 /** Kinder für die Einteilung: angemeldet, wer seltener gespielt hat zuerst */
 export function candidates(md: Matchday, s: State): Kid[] {
   const ids = mdAttendees(md, s);
-  return s.kids.filter((k) => ids.includes(k.id)).sort((a, b) => appearances(s, a.id, md.id) - appearances(s, b.id, md.id) || a.name.localeCompare(b.name, 'de'));
+  return s.kids.filter((k) => ids.includes(k.id)).sort((a, b) => appearances(s, a.id, md.id, md.date) - appearances(s, b.id, md.id, md.date) || a.name.localeCompare(b.name, 'de'));
 }
 
 export const upcoming = (s: State, today: string) => s.matchdays.filter((m) => m.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -177,7 +177,8 @@ export function endRound(lm: LiveMatch, md: Matchday, now: number, rps?: 'won' |
   lm.teams.forEach((t, ti) => {
     const before: Record<string, number> = {};
     md.log.filter((l) => l.team === ti).forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => (before[k] = (before[k] || 0) + v)));
-    t.onField.forEach((k) => { t.seconds[k] = playedSec(t, k, now); t.since[k] = now; });
+    // Uhr der Feldspieler anhalten: in der Pause und nach dem Spieltag läuft keine Spielzeit weiter
+    t.onField.forEach((k) => { t.seconds[k] = playedSec(t, k, now); delete t.since[k]; });
     const sec: Record<string, number> = {};
     // auch Kinder, die während der Runde herausgenommen wurden (syncLive), behalten ihre Zeit
     [...new Set([...t.order, ...Object.keys(t.seconds)])].forEach((k) => { const d = (t.seconds[k] || 0) - (before[k] || 0); if (d > 0) sec[k] = d; });
@@ -230,10 +231,32 @@ export function removeKid(s: State, id: string, now: number): void {
   });
   const lm = s.liveMatch, md = lm && s.matchdays.find((m) => m.id === lm.matchdayId);
   if (lm && md) syncLive(lm, md, now);
-  s.planned.forEach((p) => {
+  [...s.planned, ...s.sessions].forEach((p) => {
     if (p.attendees) p.attendees = p.attendees.filter((k) => k !== id);
     if (p.groupOverride) p.groupOverride = p.groupOverride.map((g) => g.filter((k) => k !== id));
   });
+  // Spielminuten in den Protokollen bleiben (ohne Namen), damit Ergebnisse und Zeiten stimmen
+  s.matchdays.forEach((m) => { delete m.kidNotes[id]; });
+  s.attempts = s.attempts.filter((a) => a.kidId !== id);
+}
+
+/** Spielminuten von Kindern, die inzwischen gelöscht sind („ehemaliges Kind“) */
+export function formerKids(md: Matchday, ti: number, s: State): { id: string; sec: number }[] {
+  const sec: Record<string, number> = {};
+  md.log.filter((l) => l.team === ti).forEach((l) => Object.entries(l.seconds).forEach(([k, v]) => { if (!s.kids.some((x) => x.id === k)) sec[k] = (sec[k] || 0) + v; }));
+  return Object.entries(sec).map(([id, v]) => ({ id, sec: v }));
+}
+
+/** Notizen zu einem Kind aus allen Spieltagen, neueste zuerst */
+export function kidMatchNotes(s: State, kidId: string): { mdId: string; date: string; text: string }[] {
+  return s.matchdays.filter((m) => m.kidNotes[kidId]).map((m) => ({ mdId: m.id, date: m.date, text: m.kidNotes[kidId] })).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Läuft schon ein anderer Spieltag live? */
+export function liveConflict(s: State, mdId: string): Matchday | null {
+  const lm = s.liveMatch;
+  if (!lm || lm.matchdayId === mdId) return null;
+  return s.matchdays.find((m) => m.id === lm.matchdayId) || null;
 }
 
 export function hints(lm: LiveMatch, md: Matchday, now: number, ti?: number): string[] {

@@ -4,6 +4,15 @@ const ST = { version: 3, kids: [kid('k1', 'Mia Test', { passNr: '0821-5112' }), 
 const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('g1trainer.v2')));
 
 export default async ({ browser, base, test, assert, eq }) => {
+  await test('Spieltag-Notiz erscheint im Kinderprofil', async () => {
+    const { context, page } = await newPage(browser);
+    await seed(context, { ...ST, matchdays: [{ id: 'md1', date: '2027-01-16', teamCount: 1, teams: [{ name: 'Hochstadt', order: ['k1', 'k2'] }], kidNotes: { k1: 'Erstes Tor mit links' } }] });
+    await page.goto(base + '#/kinder/k1');
+    await page.waitForSelector('[data-match-note]');
+    assert((await page.textContent('[data-match-note]')).includes('Erstes Tor mit links'), 'Notiz fehlt');
+    eq(await page.locator('[data-match-note]').count(), 1);
+    await context.close();
+  });
   await test('Passnummer sichtbar, änderbar, leerbar', async () => {
     const { context, page } = await newPage(browser); await seed(context, ST);
     await page.goto(base + '#/kinder');

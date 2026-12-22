@@ -1,5 +1,20 @@
 [
   {
+    "version": 22,
+    "date": "2026-12-22",
+    "items": [
+      "Taktiktafel speichert jetzt automatisch, der Speichern-Knopf ist weg",
+      "Saisonplan läuft ab 2028 von selbst weiter, Schulferien Hessen 2028 sind eingetragen",
+      "Sicherungsdatei enthält jetzt auch die Taktik-Vorlagen",
+      "Spieltag-Notizen zu einem Kind stehen jetzt auch in seinem Profil",
+      "Kind löschen entfernt auch Anwesenheit, Challenge-Versuche und Notizen; Spielminuten bleiben als „ehemaliges Kind“",
+      "Rückfrage, bevor ein neues Training oder ein anderer Spieltag einen laufenden ersetzt",
+      "Spielminuten zählen in der Pause nicht mehr weiter",
+      "Kalender-Termin lässt sich auf dem iPhone über Teilen in den Kalender holen",
+      "Kleinere Korrekturen: Datum nach Mitternacht, Reihenfolge bei der Mannschaftswahl, Fehlerseite statt leerer Seite"
+    ]
+  },
+  {
     "version": 21,
     "date": "2026-12-22",
     "items": [

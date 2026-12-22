@@ -3,7 +3,8 @@ import { state, save, update, replaceState, BAK, KEY, uid } from './store';
 import { normState, normKid, defaults } from './normalize';
 import { migrateFromV1 } from './migrate';
 import { allPhotos, importPhotos, clearPhotos } from './photos';
-import { clearBoards } from './boards';
+import { clearBoards, listBoardsRaw, saveBoardRaw } from './boards';
+import { normBoard } from '../logic/board';
 import type { State } from './types';
 
 const KIDS_TYPE = 'g1-kinderliste';
@@ -27,7 +28,8 @@ export function restoreBackup(): void {
 export async function exportFull(): Promise<string> {
   const ids = new Set(state.value.kids.map((k) => k.id));
   const ph = Object.fromEntries(Object.entries(await allPhotos()).filter(([id]) => ids.has(id)));
-  return JSON.stringify({ type: 'g1-backup', exportedAt: new Date().toISOString(), ...state.value, version: 3, photos: ph }, null, 1);
+  const boards = (await listBoardsRaw()).map(normBoard).filter(Boolean);
+  return JSON.stringify({ type: 'g1-backup', exportedAt: new Date().toISOString(), ...state.value, version: 3, photos: ph, boards }, null, 1);
 }
 
 export function exportKids(): string {
@@ -96,6 +98,10 @@ export async function importFile(text: string): Promise<ImportResult> {
   const s = data.version === 3 ? normState(data) : migrateFromV1(data);
   replaceState(s);
   await importPhotos(data.photos);
+  if (Array.isArray(data.boards)) {
+    await clearBoards();
+    for (const raw of data.boards.slice(0, 200)) { const b = normBoard(raw); if (b) await saveBoardRaw(b.id, b); }
+  }
   return { kind: 'full' };
 }
 

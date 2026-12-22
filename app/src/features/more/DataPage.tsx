@@ -46,7 +46,7 @@ export function DataPage() {
       {msg && <p class={'banner' + (msg.bad ? ' bad' : '')} role="status" data-import-msg>{msg.text}</p>}
       <section class="card stack">
         <h2>Sichern</h2>
-        <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält Kinder mit Fotos und Passnummern, Trainings, Spieltage, Saisonplan und Challenges, aber keine Taktik-Vorlagen. Lege sie an einem sicheren Ort ab.</p>
+        <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält Kinder mit Fotos und Passnummern, Trainings, Spieltage, Saisonplan, Challenges und Taktik-Vorlagen. Lege sie an einem sicheren Ort ab.</p>
         <Button variant="primary" icon="share" data-export-full disabled={busy} onClick={shareFull}>Sicherung teilen</Button>
         <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Jahrgang, Spielberechtigung und Bewertungen – ohne Fotos und Passnummern.</p>
         <Button variant="secondary" icon="kinder" data-export-kids disabled={busy} onClick={shareKids}>Kinderliste teilen</Button>
@@ -77,7 +77,7 @@ export function DataPage() {
           </>}
           {reset === 2 && <>
             <p><b>Wirklich alle Kinder, Trainings, Spieltage, Fotos und Vorlagen löschen?</b></p>
-            <Button variant="danger" data-reset-2 onClick={() => { setReset(0); run(async () => { await resetAll(); return 'Alles gelöscht. Kinder, Trainings und Spieltage holst du über „Sicherung wiederherstellen“ zurück, Fotos und Taktik-Vorlagen nicht.'; }); }}>Endgültig löschen</Button>
+            <Button variant="danger" data-reset-2 onClick={() => { setReset(0); run(async () => { await resetAll(); return 'Alles gelöscht. Kinder, Trainings und Spieltage holst du über „Sicherung wiederherstellen“ zurück, Fotos und Taktik-Vorlagen nur aus einer Sicherungsdatei.'; }); }}>Endgültig löschen</Button>
           </>}
           <Button variant="ghost" onClick={() => setReset(0)}>Abbrechen</Button>
         </div>

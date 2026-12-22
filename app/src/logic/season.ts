@@ -1,6 +1,6 @@
 /* Saisonplan: Phasen (Halle/draußen), 4-Wochen-Blöcke mit Technik-Schwerpunkt, Ferien */
 import { TECH_KEYS } from '../content';
-import { HOLIDAYS_2027 } from '../content/holidays';
+import { HOLIDAYS } from '../content/holidays';
 import type { Matchday, Season, State, TechArea, Venue } from '../state/types';
 import { isoDay, parseDay } from './plan';
 
@@ -27,8 +27,40 @@ export function defaultSeason(_today?: string): Season {
       { from: '2027-11-01', to: '2028-02-29', venue: 'halle' },
     ],
     blocks,
-    holidays: HOLIDAYS_2027.map((h) => ({ ...h })),
+    holidays: HOLIDAYS.map((h) => ({ ...h })),
   };
+}
+
+const LIMIT = { blocks: 60, phases: 20, holidays: 30 };
+const lastDayOfFeb = (y: number) => (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? `${y}-02-29` : `${y}-02-28`);
+/** Halle/draußen eines Jahres wie 2027: draußen ab März bis zu den Sommerferien und danach bis Oktober, Halle von November bis Februar */
+function yearPhases(y: number, holidays: Season['holidays']): Season['phases'] {
+  const summer = holidays.find((h) => h.from.startsWith(y + '-06') || h.from.startsWith(y + '-07'));
+  return [
+    { from: `${y}-03-01`, to: summer ? addDays(summer.from, -1) : `${y}-06-30`, venue: 'draussen' },
+    { from: summer ? addDays(summer.to, 1) : `${y}-08-15`, to: `${y}-10-31`, venue: 'draussen' },
+    { from: `${y}-11-01`, to: lastDayOfFeb(y + 1), venue: 'halle' },
+  ];
+}
+/** Saison über das Planjahr hinaus fortschreiben (gut ein halbes Jahr voraus); alte Einträge fallen weg, wenn die Grenzen erreicht sind. true = geändert */
+export function extendSeason(se: Season, today: string): boolean {
+  const horizon = addDays(today, 200), before = JSON.stringify(se);
+  // nur Ferien nach den letzten eingetragenen: selbst gelöschte kommen nicht wieder
+  const lastHol = se.holidays.map((h) => h.to).sort().at(-1) || addDays(today, -1);
+  HOLIDAYS.forEach((h) => { if (h.from > lastHol && h.from <= horizon) se.holidays.push({ ...h }); });
+  se.holidays.sort((a, b) => a.from.localeCompare(b.from));
+  const lastEnd = () => se.blocks.map(blockEnd).sort().at(-1) || addDays(today, -1);
+  if (!se.blocks.length) se.blocks.push({ id: bid(), start: mondayOf(today), weeks: 4, tech: BLOCK_ORDER[0] });
+  while (lastEnd() < horizon) addBlock(se);
+  const lastTo = () => se.phases.map((p) => p.to).sort().at(-1) || addDays(today, -1);
+  for (let y = +lastTo().slice(0, 4); lastTo() < horizon && y < 2200; y++) {
+    yearPhases(y, se.holidays).forEach((p) => { if (p.from > lastTo() && p.from <= p.to) se.phases.push(p); });
+  }
+  const trim = <T>(list: T[], end: (x: T) => string, max: number) => { list.sort((a, b) => end(a).localeCompare(end(b))); while (list.length > max) list.shift(); };
+  trim(se.blocks, blockEnd, LIMIT.blocks); se.blocks.sort((a, b) => a.start.localeCompare(b.start));
+  trim(se.phases, (p) => p.to, LIMIT.phases); se.phases.sort((a, b) => a.from.localeCompare(b.from));
+  trim(se.holidays, (h) => h.to, LIMIT.holidays);
+  return JSON.stringify(se) !== before;
 }
 
 /** Schwerpunkt am Tag: bei Überlappung gewinnt der später beginnende Block */

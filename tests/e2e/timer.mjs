@@ -19,6 +19,17 @@ const clockSec = async (page) => {
 };
 
 export default async ({ browser, base, test, assert, eq }) => {
+  await test('Anderes Training starten fragt nach, wenn schon eins im Timer läuft', async () => {
+    const { context, page } = await newPage(browser);
+    const p = (id, day) => ({ id, day, venue: 'halle', mode: 'solo', blocks: [{ type: 'ritual', key: 'aufbau', label: 'Aufbau', minutes: 7 }] });
+    await seed(context, { version: 3, planned: [p('pa', '2026-12-23'), p('pb', '2026-12-30')], liveTimer: { planId: 'pa', idx: 0, running: true, endsAt: Date.now() + 300000, remaining: 300, rem: {}, startedAt: Date.now() } });
+    await page.goto(base + '#/planen/pb');
+    await page.click('[data-start]');
+    await page.waitForTimeout(300);
+    assert(/läuft noch/.test(page.__dialog || ''), 'keine Rückfrage: ' + page.__dialog);
+    assert(!page.url().includes('#/timer'), 'Timer wurde trotzdem geöffnet');
+    await context.close();
+  });
   await test('Block-Titel mit HTML wird nur als Text gezeigt', async () => {
     const { context, page } = await newPage(browser);
     await seed(context, { version: 3, planned: [evilPlan], liveTimer: { planId: 'pe', idx: 0, running: false, endsAt: null, remaining: 420, rem: {}, startedAt: Date.now() } });

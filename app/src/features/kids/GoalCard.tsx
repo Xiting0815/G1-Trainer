@@ -2,10 +2,11 @@ import { TECH, techLabel, type TechArea } from '../../content';
 import { CALLS } from '../../content/calls';
 import { goalObsSince, goalReachedHint, openGoal, suggestGoal } from '../../logic/rating';
 import { update } from '../../state/store';
+import { todayIso } from '../../logic/plan';
 import type { Goal, Kid } from '../../state/types';
 import { Button, Chip } from '../../ui/components';
 
-const day = () => new Date().toISOString().slice(0, 10);
+const day = () => todayIso();
 const setGoal = (id: string, fn: (g: Goal | null, k: Kid) => Goal | null) => update((s) => { const k = s.kids.find((x) => x.id === id); if (k) k.goal = fn(k.goal, k); });
 
 /** Förderziel im Kinderprofil: ein aktives Ziel (Bereich + Zuruf) */

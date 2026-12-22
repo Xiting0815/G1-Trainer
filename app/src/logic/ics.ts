@@ -26,6 +26,20 @@ export function matchdayIcs(md: Matchday, now = new Date()): string {
   return lines.map(fold).join('\r\n') + '\r\n';
 }
 
+/** .ics teilen (iPhone-App: Teilen-Blatt mit „Zum Kalender“), sonst herunterladen */
+type ShareNav = { canShare?: (d: { files: File[] }) => boolean; share?: (d: { files: File[]; title?: string }) => Promise<void> };
+export async function shareIcs(md: Matchday, nav: ShareNav = navigator as unknown as ShareNav, fallback: (md: Matchday) => void = downloadIcs): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const name = `spielfest-${md.date}.ics`;
+  try {
+    const file = new File([matchdayIcs(md)], name, { type: 'text/calendar' });
+    if (nav.share && nav.canShare?.({ files: [file] })) {
+      try { await nav.share({ files: [file], title: 'Spielfest G1' }); return 'shared'; } catch (e) { if ((e as Error)?.name === 'AbortError') return 'cancelled'; }
+    }
+  } catch { /* File nicht verfügbar → herunterladen */ }
+  fallback(md);
+  return 'downloaded';
+}
+
 /** .ics-Datei herunterladen */
 export function downloadIcs(md: Matchday) {
   const url = URL.createObjectURL(new Blob([matchdayIcs(md)], { type: 'text/calendar;charset=utf-8' }));

@@ -59,7 +59,7 @@ export default async ({ browser, base, test, assert, eq }) => {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('g1trainer.v2')).kids.length === 0);
     eq(await page.evaluate(() => localStorage.getItem('g1trainer.v1')), '{"kids":[],"sessions":[]}');
     assert(await page.evaluate(() => !!localStorage.getItem('g1trainer.v2.bak')), 'Sicherung angelegt');
-    assert((await page.textContent('[data-import-msg]')).includes('Fotos und Taktik-Vorlagen nicht'), 'Meldung verspricht zu viel');
+    assert((await page.textContent('[data-import-msg]')).includes('Fotos und Taktik-Vorlagen nur aus einer Sicherungsdatei'), 'Meldung verspricht zu viel');
     assert(!(await page.textContent('[data-data-page]')).includes('enthält alles'), 'Sicherung verspricht alles');
     await context.close();
   });

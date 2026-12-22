@@ -6,7 +6,7 @@ const TABLET = { viewport: { width: 1180, height: 820 }, hasTouch: true };
 const center = async (page, sel) => { const b = await page.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
 
 export default async ({ browser, base, test, assert, eq }) => {
-  await test('Kind-Kreis ziehen → Position nach Speichern und Neuladen erhalten', async () => {
+  await test('Kind-Kreis ziehen → wird automatisch gespeichert, Position nach Neuladen erhalten', async () => {
     const { context, page } = await newPage(browser, TABLET); await seed(context, ST);
     await page.goto(base + '#/spiele/taktik/neu?md=md1&team=0');
     await page.waitForSelector('[data-token="tk0"]');
@@ -18,8 +18,8 @@ export default async ({ browser, base, test, assert, eq }) => {
     await page.mouse.up();
     const x1 = +(await page.getAttribute('[data-token="tk0"]', 'data-x'));
     assert(x1 > x0 + 20, `x ${x0} → ${x1}`);
-    await page.click('[data-save]');
     await page.waitForFunction(() => /taktik\/b/.test(location.hash));
+    await page.waitForSelector('[data-save-status="saved"]');
     await page.reload();
     await page.waitForSelector('[data-token="tk0"]');
     eq(+(await page.getAttribute('[data-token="tk0"]', 'data-x')), x1);

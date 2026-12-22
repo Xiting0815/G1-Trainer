@@ -61,10 +61,26 @@ export function BoardEditor({ id }: { id: string }) {
     if (id === 'neu') {
       const q = route.value.query, md = s.matchdays.find((m) => m.id === q.get('md')), team = md?.teams[+(q.get('team') || 0)];
       setB(team ? boardFromTeam(team, s.kids) : { id: bid('b'), name: 'Neue Tafel', updatedAt: new Date().toISOString(), tokens: [{ id: 'ball', kind: 'ball', x: 50, y: 40 }], strokes: [] });
-      setDirty(!!team);
     } else getBoardRaw(id).then((raw) => { if (!on) return; const nb = normBoard(raw); if (nb) setB(resolveBoard(nb, s.kids)); else setMissing(true); });
     return () => { on = false; };
   }, [id]);
+
+  // Automatisch speichern: kurz nach jeder Änderung und beim Verlassen der Seite
+  const latest = useRef<{ b: Board | null; dirty: boolean }>({ b: null, dirty: false });
+  latest.current = { b, dirty };
+  const persist = async (x: Board) => {
+    const out = { ...x, name: x.name.trim() || 'Taktik', updatedAt: new Date().toISOString() };
+    const ok = await saveBoardRaw(out.id, out);
+    setMsg(ok ? '' : 'Speichern nicht möglich (Speicher gesperrt).');
+    if (ok && !location.hash.endsWith('/taktik/' + out.id)) history.replaceState(null, '', '#/spiele/taktik/' + out.id);
+    return ok;
+  };
+  useEffect(() => {
+    if (!b || !dirty || drag.current) return;
+    const t = setTimeout(() => { persist(b).then((ok) => { if (ok && latest.current.b === b) setDirty(false); }); }, 600);
+    return () => clearTimeout(t);
+  }, [b, dirty]);
+  useEffect(() => () => { const l = latest.current; if (l.dirty && l.b) persist(l.b); }, [id]);
 
   if (missing) return <Empty icon="alert" title="Tafel nicht gefunden"><Button href="#/spiele/taktik">Zu den Vorlagen</Button></Empty>;
   if (!b) return null;
@@ -111,12 +127,6 @@ export function BoardEditor({ id }: { id: string }) {
   const addKid = (kidId: string) => change((x) => { const [px, py] = freeSpot(20); return { ...x, tokens: [...x.tokens, { id: bid('t'), kind: 'kid', kidId, x: px, y: Math.min(py, FIELD.h) }] }; });
   const addOpp = () => change((x) => { const [px, py] = freeSpot(62); return { ...x, tokens: [...x.tokens, { id: bid('t'), kind: 'opponent', x: px, y: Math.min(py, FIELD.h) }] }; });
   const toggleBall = () => change((x) => (x.tokens.some((t) => t.kind === 'ball') ? { ...x, tokens: x.tokens.filter((t) => t.kind !== 'ball') } : { ...x, tokens: [...x.tokens, { id: bid('t'), kind: 'ball', x: 50, y: 40 }] }));
-  const save = async () => {
-    const out = { ...b, name: b.name.trim() || 'Taktik', updatedAt: new Date().toISOString() };
-    const ok = await saveBoardRaw(out.id, out);
-    setMsg(ok ? 'Gespeichert.' : 'Speichern nicht möglich (Speicher gesperrt).');
-    if (ok) { setDirty(false); setB(out); if (id !== out.id) navigate('#/spiele/taktik/' + out.id); }
-  };
   const onBoard = new Set(b.tokens.map((t) => t.kidId));
   const kidById = (kid?: string) => s.kids.find((k) => k.id === kid);
   const T = (t: Tool, icon: string, label: string) => <button type="button" class={'bt' + (tool === t ? ' on' : '')} data-tool={t} aria-pressed={tool === t ? 'true' : 'false'} aria-label={label} title={label} onClick={() => setTool(t)}><Icon name={icon} /></button>;
@@ -139,9 +149,8 @@ export function BoardEditor({ id }: { id: string }) {
             <button type="button" class="bt" data-undo aria-label="Rückgängig" disabled={!hist.current.length} onClick={undo}><Icon name="undo" /></button>
             <button type="button" class="bt" data-clear aria-label="Zeichnung löschen" disabled={!b.strokes.length} onClick={() => change((x) => ({ ...x, strokes: [] }))}><Icon name="trash" /></button>
             <button type="button" class="bt txt" data-show onClick={() => setShow(true)}><Icon name="expand" />Zeigen</button>
-            <Button variant={dirty ? 'primary' : 'secondary'} data-save onClick={save}>{dirty ? 'Speichern' : 'Gespeichert'}</Button>
           </div>
-          {msg && <span class="soft small" role="status">{msg}</span>}
+          <span class="soft small" role="status" data-save-status={msg ? 'error' : dirty ? 'pending' : 'saved'}>{msg || (dirty ? 'Wird gespeichert …' : 'Gespeichert')}</span>
         </div>
       )}
       {show && <button type="button" class="board-exit" data-show-exit aria-label="Vollbild beenden" onClick={() => setShow(false)}><Icon name="x" /></button>}

@@ -1,4 +1,4 @@
-import { seasonMinutes } from '../../logic/match';
+import { kidMatchNotes, seasonMinutes } from '../../logic/match';
 import { kidBadges } from '../../logic/challenge';
 import { KidBadges } from '../challenges/Challenges';
 import { useState } from 'preact/hooks';
@@ -108,6 +108,7 @@ export function KidProfile({ id }: { id: string }) {
         </div>
         {kid.notes.slice().reverse().map((n) => <p class="note"><span class="soft small">{new Date(n.date).toLocaleDateString('de-DE')}</span> {n.text}</p>)}
         {kid.note && <p class="note"><span class="soft small">Allgemein</span> {kid.note}</p>}
+        {kidMatchNotes(state.value, kid.id).map((n) => <p class="note" data-match-note><a class="soft small" href={'#/spiele/' + n.mdId + '/auswertung'}>Spieltag {fmtDay(n.date, { day: '2-digit', month: '2-digit' })}</a> {n.text}</p>)}
       </section>
       <div class="row"><Button variant="secondary" icon="pen" href={`#/kinder/${kid.id}/bearbeiten`} data-edit-kid>Daten bearbeiten</Button><span class="grow" /><Button variant="ghost" href="#/kinder">Zur Liste</Button></div>
     </div>

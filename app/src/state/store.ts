@@ -4,6 +4,8 @@ import { normState, defaults, uid as mkUid } from './normalize';
 import { migrateFromV1 } from './migrate';
 import { importPhotos, photosAvailable, probePhotos } from './photos';
 import type { State } from './types';
+import { extendSeason } from '../logic/season';
+import { todayIso } from '../logic/plan';
 import '../logic/match'; // registriert die Spieltag-Normalisierung
 import '../logic/challenge'; // registriert die Challenge-Normalisierung
 
@@ -28,7 +30,7 @@ export async function init(): Promise<void> {
   try { localStorage.getItem(KEY); } catch { available = false; loadProblem.value = 'Speicher nicht verfügbar (privater Modus?). Änderungen gehen beim Schließen verloren.'; }
   const raw = available ? read(KEY) : null;
   if (raw) {
-    try { state.value = normState(JSON.parse(raw)); await catchUpPhotos(); return; } catch {
+    try { state.value = normState(JSON.parse(raw)); keepSeasonGoing(); await catchUpPhotos(); return; } catch {
       write(KEY + '.corrupt.' + Date.now(), raw);
       loadProblem.value = 'Gespeicherte Daten waren beschädigt und wurden gesichert. Bitte unter „Mehr“ eine Sicherungsdatei importieren.';
       state.value = defaults();
@@ -44,13 +46,21 @@ export async function init(): Promise<void> {
     return;
   }
   state.value = s;
-  const json = JSON.stringify(s);
-  if (!write(BAK, JSON.stringify({ backupAt: new Date().toISOString(), ...s })) || !write(KEY, json)) {
+  // Zuerst die eigentlichen Daten schreiben; die Zusatz-Sicherung ist entbehrlich, die alte App bleibt ohnehin unverändert
+  if (!write(KEY, JSON.stringify(s))) {
     loadProblem.value = 'Speicher voll: Die Daten der alten App werden angezeigt, konnten aber noch nicht übernommen werden.';
     return;
   }
+  write(BAK, JSON.stringify({ backupAt: new Date().toISOString(), ...s }));
   migrated.value = true;
+  keepSeasonGoing();
   await catchUpPhotos();
+}
+
+/** Saisonplan beim Start ein halbes Jahr vorausschreiben (Blöcke, Halle/draußen, bekannte Ferien) */
+function keepSeasonGoing() {
+  const s = structuredClone(state.value);
+  if (extendSeason(s.season, todayIso())) { state.value = s; save(); }
 }
 
 /** Fotos der alten App übernehmen – auch noch später, falls IndexedDB bei der Übernahme nicht verfügbar war */

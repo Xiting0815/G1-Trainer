@@ -1,13 +1,15 @@
 /* Start eines Trainings im Timer */
 import { state, update } from '../../state/store';
 import { navigate } from '../../router';
-import { isSolo, planGroups } from '../../logic/plan';
+import { fmtDay, isSolo, planGroups, timerConflict } from '../../logic/plan';
 import { enableAwake } from '../../logic/keepawake';
 import { wakeAudio } from '../../logic/sound';
 
 export function startTraining(planId: string): void {
   const plan = state.value.planned.find((p) => p.id === planId);
   if (!plan) return;
+  const other = timerConflict(state.value, planId);
+  if (other && !confirm(`Im Timer läuft noch das Training vom ${fmtDay(other.day, { weekday: 'short', day: '2-digit', month: '2-digit' })}. Abbrechen und dieses starten?`)) return;
   update((s) => {
     const p = s.planned.find((x) => x.id === planId)!;
     // Zu zweit: Gruppen beim Start festhalten, damit sie sich mitten im Training nicht verschieben
