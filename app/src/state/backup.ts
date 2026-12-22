@@ -27,7 +27,7 @@ export function restoreBackup(): void {
 export async function exportFull(): Promise<string> {
   const ids = new Set(state.value.kids.map((k) => k.id));
   const ph = Object.fromEntries(Object.entries(await allPhotos()).filter(([id]) => ids.has(id)));
-  return JSON.stringify({ type: 'g1-backup', version: 3, exportedAt: new Date().toISOString(), ...state.value, photos: ph }, null, 1);
+  return JSON.stringify({ type: 'g1-backup', exportedAt: new Date().toISOString(), ...state.value, version: 3, photos: ph }, null, 1);
 }
 
 export function exportKids(): string {
