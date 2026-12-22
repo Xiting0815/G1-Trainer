@@ -1,8 +1,11 @@
 /* Update-Weg: alte App (Wurzel, v16) → neue App (dist, v17) → v18. Eigener Server auf 8198 über ein Temp-Verzeichnis. */
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 
+// Letzter Stand der alten App (v16) auf main, aus Git ausgepackt
+const V16 = '5e3c0dd';
 const OLD = ['index.html', 'styles.css', 'sw.js', 'manifest.webmanifest', 'changelog.json', 'js', 'data', 'icons'];
 const swap = (dir, from) => { for (const f of readdirSync(dir)) rmSync(join(dir, f), { recursive: true, force: true }); cpSync(from, dir, { recursive: true }); };
 
@@ -16,7 +19,7 @@ export default async ({ browser, root, serve, test, assert, eq }) => {
   const v1 = readFileSync(join(root, 'tests/fixtures/v1-state.json'), 'utf8');
   try {
     await test('alte App v16 → neue App', async () => {
-      for (const f of OLD) cpSync(join(root, f), join(dir, f), { recursive: true });
+      execSync(`git archive ${V16} ${OLD.join(' ')} | tar -x -C "${dir}"`, { cwd: root, shell: '/bin/bash' });
       await p.goto('http://localhost:8198/index.html#mehr');
       await p.waitForFunction(() => navigator.serviceWorker.controller);
       await p.evaluate((s) => localStorage.setItem('g1trainer.v1', s), v1);

@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test:unit": "vitest run",
     "test:e2e": "npm run build && node tests/e2e/run.mjs",
-    "test": "npm run test:unit && npm run test:e2e"
+    "test": "npm run test:unit && npm run test:e2e",
+    "release": "npm test && node scripts/release.mjs && node scripts/release.mjs --check"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",

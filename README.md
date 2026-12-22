@@ -1,36 +1,38 @@
-# G1 Trainer – 1. FC Hochstadt ⚽
+# G1 Trainer – 1. FC Hochstadt
 
-Trainings-App für die Bambini (G-Jugend) nach DFB-Empfehlungen – für Handy und Tablet, funktioniert offline.
+Trainings-App für die Bambini (G-Jugend) des 1. FC Hochstadt. Läuft auf Handy und Tablet, auch offline, und speichert alles nur auf dem Gerät.
 
-## Funktionen
-- **Training im Voraus planen** – Halle (60′) oder draußen (90′), Datum (Standard: nächster freier Mittwoch).
-  - *Allein:* freies Training & Aufbau → Begrüßung mit Ruf → 1 Station mit allen → Funino lernen → Funino 3:3 → Abschlusskreis mit Ruf.
-  - *Zu zweit (mit 2. Trainer):* 3 Stationen im Wechsel (Gruppen A/B/C) + Funino-Abschluss.
-  - Schlägt nur Übungen vor, für die das Material da ist, Leistungsstand, Favoriten, zuletzt gemachte Übungen; Funino-Lernweg in 4 Schritten.
-  - „Mitnehmen“-Liste mit Mengen, Aufbau-Checkliste, „Heute im Blick“, Geburtstage, „♻️ Letztes Training nochmal planen“.
-- **Trainingsmodus (Timer)** – große Uhr, Phasenfarben, Rufe groß, Stationsrotation, lautes Signal mit Vorwarnung,
-  Display bleibt an, **Stand übersteht Neuladen/App-Wechsel**, Anwesenheit & neues Kind direkt im Timer.
-- **Kinder (nur G1)** – Foto, Name, Jahrgang, spielberechtigt, Leistung in 4 Bereichen (1–5) mit **Entwicklungs-Historie**,
-  datierte Notizen, Anwesenheitsquote; Schnell-Bewertung beim Abschließen eines Trainings.
-- **65 Übungen** (Halle, draußen, Funino-Lernweg, Verteilen, Extras) mit animierten Skizzen; Schwerpunkt „Verteilen statt Haufen“ mit Coaching-Rufen.
-- **Daten** bleiben auf dem Gerät: Sicherung/Kinderliste teilen (WhatsApp, Mail), automatische Sicherung vor Import/Löschen.
+App: https://xiting0815.github.io/G1-Trainer/ – auf dem Handy „Zum Home-Bildschirm“ hinzufügen.
 
-## Aktivieren (GitHub Pages)
-Settings → Pages → *Deploy from a branch* → **main** / **(root)**. App: `https://xiting0815.github.io/G1-Trainer/`
-→ auf dem Handy „Zum Home-Bildschirm“.
+## Was die App kann
+- **Heute:** nächstes Training oder Spielfest, offene Bewertungen, fällige Sicherung.
+- **Planen:** Training für Halle oder draußen mit wählbarem Technik-Schwerpunkt (Dribbling, Annahme, Schuss, Überblick), Saisonplan mit Blöcken, Ferien und Spielfest-Generalprobe, Übungsbibliothek mit Schritt-Skizzen, Timer mit Rufen und Signal.
+- **Kinder:** Bewertung in vier Bereichen, Förderziel pro Kind mit Hinweisen im Training, Challenges mit Bronze/Silber/Gold und Urkunde.
+- **Spiele:** Spieltag mit 1 oder 2 Mannschaften (3 gegen 3 plus 2 Wechsel), Rotation nach Spielzeit, Feldwechsel, Auswertung der Minuten pro Kind, Kalendertermin und Elterntext, Taktiktafel mit Kinderfotos zum Zeichnen.
+- **Mehr:** Thema hell/dunkel, Rufe, Material, Sicherung und Kinderliste teilen, Import, Updates.
 
-## Technik
-HTML/CSS/JavaScript ohne Build. `data/` = Übungen (Format `docs/SCHEMA.md`, `retired: true` blendet aus),
-`docs/DFB-KONZEPT.md` = DFB-Recherche. Versionierung siehe „Neue Version veröffentlichen“.
+Fotos und Passnummern bleiben auf dem Gerät. Die geteilte Kinderliste enthält sie nicht.
 
-## Tests
-- `node tests/unit.test.js` – Datenhaltung (Import-Bereinigung, Sicherungen, Fotos, Export-Zeitpunkt).
-- `node tests/e2e.test.js` – Browser-Tests mit Playwright (startet selbst einen Server auf Port 8199):
-  XSS-Schutz im Timer, Ton nach Neuladen, stabile Gruppen, Aufbau-Text im Allein-Modus,
-  Animationen hinter dem Timer, verzögertes Laden der Übungsliste, kompletter Ablauf, Update-Ablauf, Offline-Start.
+## Aufbau
+- `app/` – Quelltext (Vite, Preact, TypeScript). `app/src/content/` Übungen und Inhalte, `app/src/logic/` Rechenlogik, `app/src/features/` Bildschirme, `app/src/state/` Speicher.
+- `app/sw/sw.js` – Vorlage des Service Workers, `scripts/build-sw.mjs` setzt Version und Dateiliste ein.
+- `data-src/` – Quellen der Übungen (`legacy/` = Übungen der alten App, `sketches/` = Schritt-Skizzen); `node scripts/convert-content.mjs` erzeugt daraus `app/src/content/exercises.json`.
+- Wurzel (`index.html`, `assets/`, `sw.js`, `changelog.json`, `manifest.webmanifest`, `icons/`) – fertiger Build, den GitHub Pages ausliefert. Nicht von Hand ändern.
+- `docs/` – DFB-Konzept, Spezifikation und Plan.
+
+## Entwickeln
+```bash
+npm ci
+npm run dev
+npm test
+```
+`npm test` führt die Unit-Tests (Vitest) und die Browser-Tests (Playwright, Port 8199, Update-Test auf 8198) aus.
 
 ## Neue Version veröffentlichen
-1. `window.APP_VERSION` in `js/version.js` und `VERSION` in `sw.js` um 1 erhöhen (gleiche Zahl).
-2. In `changelog.json` oben einen Eintrag mit 2–4 Stichpunkten ergänzen.
-3. Nach `main` pushen. Die App lädt die neue Version im Hintergrund und zeigt „🆕 Update verfügbar“
-   (oder unter „Mehr“ → „Nach Updates suchen“); aktiv wird sie erst nach „Jetzt aktivieren“.
+1. Version in `app/src/version.ts` hochzählen.
+2. In `app/public/changelog.json` vorne einen Eintrag mit derselben Version und kurzen Punkten ergänzen – den zeigt die App beim Update.
+3. `npm run release` – testet, baut und legt den Build in die Wurzel.
+4. Committen und `main` pushen. Installierte Apps zeigen dann „Neue Version bereit“.
+
+## GitHub Pages
+Settings → Pages → *Deploy from a branch* → **main** / **(root)**.
