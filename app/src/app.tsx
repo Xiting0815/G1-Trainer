@@ -16,6 +16,9 @@ import { MatchList } from './features/match/MatchList';
 import { Season } from './features/season/Season';
 import { ChallengeList, ChallengeRecord } from './features/challenges/Challenges';
 import { BoardEditor, BoardList } from './features/board/Board';
+import { More } from './features/more/More';
+import { DataPage } from './features/more/DataPage';
+import { ChantsPage } from './features/more/ChantsPage';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
 import { MatchLive } from './features/match/MatchLive';
@@ -51,6 +54,11 @@ function Page() {
     if (r.path[2] === 'live') return <MatchLive id={a} />;
     if (r.path[2] === 'auswertung') return <MatchSummary id={a} />;
     return r.path[2] === 'bearbeiten' ? <MatchForm id={a} /> : <MatchView id={a} />;
+  }
+  if (r.tab === 'mehr') {
+    if (a === 'daten') return <DataPage />;
+    if (a === 'rufe') return <ChantsPage />;
+    return <More />;
   }
   return <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;
 }
