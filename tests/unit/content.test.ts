@@ -86,4 +86,9 @@ describe('Skizzen-Pakete', () => {
       expect(validateSketch(e!.sketch), id).toEqual([]);
     }
   });
+  it('Paket 4: jede aktive Übung hat eine gültige sketch', () => {
+    const ohne = ACTIVE.filter((e) => !e.sketch).map((e) => e.id);
+    expect(ohne).toEqual([]);
+    for (const e of ACTIVE) expect(validateSketch(e.sketch), e.id).toEqual([]);
+  });
 });
