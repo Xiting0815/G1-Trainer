@@ -13,6 +13,7 @@ import { KidProfile } from './features/kids/KidProfile';
 import { KidForm } from './features/kids/KidForm';
 import { Finish } from './features/plan/Finish';
 import { MatchList } from './features/match/MatchList';
+import { Season } from './features/season/Season';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
 import { MatchLive } from './features/match/MatchLive';
@@ -29,9 +30,10 @@ function Page() {
   if (r.tab === 'heute') return <Today />;
   if (tab === 'planen' || r.tab === 'planen') {
     if (a === 'neu') return <PlanNew />;
+    if (a === 'saison') return <Season />;
     if (a === 'uebungen') return r.path[2] ? <ExerciseDetail id={r.path[2]} /> : <Library />;
     if (a && r.path[2] === 'abschluss') return <Finish id={a} />;
-    if (a && a !== 'uebungen') return <PlanView id={a} />;
+    if (a && a !== 'uebungen' && a !== 'saison') return <PlanView id={a} />;
     if (!a) return <PlanList />;
   }
   if (r.tab === 'kinder') {

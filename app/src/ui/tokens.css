@@ -24,3 +24,6 @@
 }
 :root, :root[data-theme='dark'] { --sk-ink: #f3f3f0; --sk-line: rgba(255,255,255,.35); }
 :root[data-theme='light'] { --sk-ink: #15171a; --sk-line: rgba(21,23,26,.35); }
+/* Technik-Farben (Saisonplan) */
+:root, :root[data-theme='dark'] { --t-dribbling: #7fb7a4; --t-annahme: #d0ae6c; --t-schuss: #de8e70; --t-ueberblick: #94a8de; --holiday: #3a3f46; }
+:root[data-theme='light'] { --t-dribbling: #2f6b58; --t-annahme: #8a6420; --t-schuss: #a4482a; --t-ueberblick: #3e57a0; --holiday: #e2e3e0; }

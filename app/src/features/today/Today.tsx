@@ -30,7 +30,8 @@ function Training({ c, second }: { c: Extract<TCard, { kind: 'training' }>; seco
       <Card data-card="training">
         <div class="label">Nächstes Training</div>
         <h2>{fmtDay(c.day, { weekday: 'long', day: '2-digit', month: '2-digit' })}</h2>
-        <p class="soft" style={{ margin: '4px 0 14px' }}>{relDay(c.day)} · noch nicht geplant{c.focus ? ` · Schwerpunkt ${techLabel(c.focus)}` : ''}</p>
+        <p class="soft" style={{ margin: '4px 0 14px' }} data-today-focus>{relDay(c.day)} · noch nicht geplant{c.focus ? ` · Schwerpunkt ${techLabel(c.focus)}` : ''}</p>
+        {c.rehearsal && <p class="small" style={{ margin: '-6px 0 14px' }} data-today-probe><Icon name="whistle" /> Spielfest am {fmtDay(c.rehearsal.date, { weekday: 'short', day: '2-digit', month: '2-digit' })}: Generalprobe mit Funino und Wechseln üben</p>}
         <Button variant={second ? 'secondary' : 'primary'} size="l" block icon="plus" href="#/planen/neu">Training vorbereiten</Button>
       </Card>
     );

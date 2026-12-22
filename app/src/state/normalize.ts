@@ -1,7 +1,7 @@
 /* Normalisierung aller geladenen/importierten Daten (Port von js/store.js, erweitert für v3).
  * Schutz gegen kaputte oder präparierte Dateien: Längen begrenzt, IDs bereinigt, nur bekannte Werte. */
 import { MAT_KEYS, TECH_KEYS } from '../content';
-import { defaultSeason } from '../logic/season';
+import { defaultSeason, normSeason } from '../logic/season';
 import type { Block, BlockType, Goal, Kid, LiveTimer, Plan, RatingArea, Ratings, Settings, State, TechArea, Variant } from './types';
 
 export const BASE_AREAS = ['ballgefuehl', 'koordination', 'laufen', 'sozial'] as const;
@@ -176,6 +176,7 @@ export function normState(data: unknown): State {
   st.planned = (Array.isArray(src.planned) ? src.planned : []).map(normPlan).filter((p): p is Plan => !!p);
   st.favorites = (Array.isArray(src.favorites) ? src.favorites : []).map(idOrNull).filter((x): x is string => !!x);
   st.liveTimer = normLiveTimer(src.liveTimer);
+  st.season = normSeason(src.season);
   // 3er-Platzhalter ohne Datum = noch nicht bewertet
   st.kids.forEach((k) => {
     if (k.ratings && !k.updatedAt && !k.history.length && BASE_AREAS.every((a) => k.ratings![a] === 3) && Object.keys(k.ratings).length === 4) k.ratings = null;

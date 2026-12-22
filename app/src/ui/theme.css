@@ -345,3 +345,22 @@ textarea.input { min-height: 90px; resize: vertical; }
 .min-bar span.low, .min-bar span.high { background: var(--warn); }
 .ampel { color: var(--warn); }
 .rounds { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+/* Saison */
+.season-tl { display: grid; gap: 2px; }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--soft); margin-bottom: 8px; }
+.tl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.tl-legend i.hol { background: var(--holiday); }
+.tl-month { font-family: var(--fh); font-weight: 700; font-size: 15px; padding: 14px 0 6px; }
+.tl-week { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 10px; }
+.tl-week.now { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+.tl-week.hol { background: var(--holiday); }
+.tl-kw { width: 96px; flex: none; font-size: 13px; }
+.tl-band { width: 6px; align-self: stretch; border-radius: 3px; background: transparent; flex: none; }
+.tl-what { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 15px; }
+.tl-md { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.tl-md svg { width: 15px; height: 15px; }
+.tl-venue { width: 56px; text-align: right; flex: none; }
+.tl-count { width: 24px; text-align: right; flex: none; color: var(--soft); }
+.block-card { border-left: 6px solid transparent; }
+.row.wrap { flex-wrap: wrap; }

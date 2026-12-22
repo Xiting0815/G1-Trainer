@@ -153,7 +153,7 @@ function pickStation(i: number, ctx: Ctx, used: Set<string>, mode: 'solo' | 'tea
   return pick(STATION_PHASES[i], { ...ctx, count: Math.ceil((ctx.count || 9) / 3) }, used);
 }
 
-export interface GenOpts { venue: Venue; attendees: string[] | null; focus: RatingArea | 'auto' | null; state: State; count?: number | null; material?: MaterialKey[]; mode: 'solo' | 'team'; funinoStep?: number | null; day?: string }
+export interface GenOpts { venue: Venue; attendees: string[] | null; focus: RatingArea | 'auto' | null; state: State; count?: number | null; material?: MaterialKey[]; mode: 'solo' | 'team'; funinoStep?: number | null; day?: string; rehearsal?: boolean }
 
 export function generate(o: GenOpts): Plan {
   const mode = o.mode === 'solo' ? 'solo' : 'team';
@@ -167,6 +167,7 @@ export function generate(o: GenOpts): Plan {
   const funinoLearn = mode === 'solo' ? take(pickFunino('lernen', ctx, used)) : null;
   const funinoPlay = take(pickFunino('spiel', ctx, used));
   const blocks: Block[] = tpl.blocks.map((b) => ({ exerciseId: null, phase: null, key: null, round: null, ...b, label: b.type === 'final' ? 'Abschlussspiel: Funino 3:3' : b.label }));
+  if (o.rehearsal) blocks.filter((b) => b.type === 'funino-play').slice(-1).forEach((b) => { b.label = 'Spielfest-Generalprobe: 3 gegen 3, Wechsel alle 4 Min.'; });
   return {
     id: uid(), day, date: null, venue: o.venue, mode, minutes: tpl.minutes, attendees: o.attendees ? o.attendees.slice() : null, count: o.count ?? null,
     focus: ctx.focus, autoFocus: ctx.autoFocus, level: ctx.level, material: [...ctx.material], funinoStep: ctx.funinoStep,
