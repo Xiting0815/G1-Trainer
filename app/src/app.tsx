@@ -6,6 +6,7 @@ import { PlanList } from './features/plan/PlanList';
 import { PlanNew } from './features/plan/PlanNew';
 import { PlanView } from './features/plan/PlanView';
 import { NavTimer, Timer } from './features/timer/Timer';
+import { Today } from './features/today/Today';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -15,6 +16,7 @@ function Page() {
   const r = route.value;
   const [tab, a] = r.path;
   if (tab === 'timer') return <Timer />;
+  if (r.tab === 'heute') return <Today />;
   if (tab === 'planen' || r.tab === 'planen') {
     if (a === 'neu') return <PlanNew />;
     if (a && a !== 'uebungen') return <PlanView id={a} />;
