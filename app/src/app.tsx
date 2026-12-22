@@ -1,14 +1,28 @@
 import { route, TABS } from './router';
 import { Icon } from './ui/icons';
 import { Empty, PageHead } from './ui/components';
+import { loadProblem, saveError } from './state/store';
+import { PlanList } from './features/plan/PlanList';
+import { PlanNew } from './features/plan/PlanNew';
+import { PlanView } from './features/plan/PlanView';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
 }
 
+function Page() {
+  const r = route.value;
+  const [tab, a] = r.path;
+  if (tab === 'planen' || r.tab === 'planen') {
+    if (a === 'neu') return <PlanNew />;
+    if (a && a !== 'uebungen') return <PlanView id={a} />;
+    if (!a) return <PlanList />;
+  }
+  return <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;
+}
+
 export function App() {
   const r = route.value;
-  const page = <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;
   return (
     <div class="shell">
       <nav class="nav" aria-label="Hauptnavigation">
@@ -18,7 +32,11 @@ export function App() {
           </a>
         ))}
       </nav>
-      <main class="main">{page}</main>
+      <main class="main">
+        {loadProblem.value && <div class="banner bad" role="alert" data-load-problem><Icon name="alert" /><span>{loadProblem.value}</span></div>}
+        {saveError.value && <div class="banner bad" role="alert" data-save-error><Icon name="alert" /><span>{saveError.value}</span></div>}
+        <Page />
+      </main>
     </div>
   );
 }

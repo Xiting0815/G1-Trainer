@@ -82,7 +82,11 @@ function score(ex: Exercise, ctx: Ctx) {
   if (ex.venue.length === 1 && ex.venue[0] === ctx.venue) s += 1;
   if (ctx.light && ex.material.every((m) => LIGHT.has(m))) s += 4;
   if (ctx.venue === 'halle') s -= Math.max(0, ex.setupMin - 2) * 2;
-  if (ctx.venue === 'halle' && ctx.solo && ex.material.includes('minitore')) s += 3; // Funino-Feld wird mitgenutzt
+  if (ctx.venue === 'halle' && ctx.solo) {
+    const total = ex.setupMin + (ex.material.includes('minitore') ? 1 : 3); // Funino-Feld wird mitgenutzt oder kommt dazu
+    if (total > 5) s -= 6; // Ziel Halle: Gesamtaufbau ≤ 5 min
+    if (ex.material.includes('minitore')) s += 1;
+  }
   return s + Math.random() * 3;
 }
 
@@ -96,12 +100,11 @@ function pick(phase: Phase, ctx: Ctx, exclude: Set<string>): Exercise | null {
   let list = candidates(phase, ctx, exclude);
   if (!list.length) for (const alt of FALLBACK[phase]) { list = candidates(alt, ctx, exclude); if (list.length) break; }
   if (isTech(ctx.focus)) {
-    // Technik-Schwerpunkt: passende Übungen haben Vorrang (auch aus anderen Phasen, außer Funino-Spielformen)
-    let m = list.filter((ex) => focusMatches(ex, ctx.focus));
-    if (!m.length) m = ACTIVE.filter((ex) => !ex.funino && ex.phase !== 'aufwaermen' && ex.venue.includes(ctx.venue) && !exclude.has(ex.id) && hasMaterial(ex, ctx.material) && focusMatches(ex, ctx.focus));
+    // Technik-Schwerpunkt: passende Übungen aus allen Phasen (außer Funino-Formen) haben Vorrang, die eigene Phase zählt als Bonus
+    const m = ACTIVE.filter((ex) => !ex.funino && ex.venue.includes(ctx.venue) && !exclude.has(ex.id) && hasMaterial(ex, ctx.material) && focusMatches(ex, ctx.focus));
     if (m.length) list = m;
   }
-  const sorted = list.map((ex) => ({ ex, s: score(ex, ctx) })).sort((a, b) => b.s - a.s);
+  const sorted = list.map((ex) => ({ ex, s: score(ex, ctx) + (ex.phase === phase ? 2 : 0) })).sort((a, b) => b.s - a.s);
   if (!sorted.length) return null;
   const top = sorted.slice(0, 3);
   return top[Math.floor(Math.random() * top.length)].ex;
