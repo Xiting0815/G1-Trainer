@@ -17,7 +17,7 @@ export const int = (v: unknown, min: number, max: number) => { const n = parseIn
 export const num = (v: unknown, d: number) => (typeof v === 'number' && isFinite(v) ? v : d);
 export const cleanLabel = (v: unknown, max = 80) => str(v, max).replace(/[<>"'`&]/g, '');
 export const ids = (a: unknown) => (Array.isArray(a) ? a.map(idOrNull).filter((x): x is string => !!x) : null);
-const obj = (v: unknown): Record<string, any> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as any) : {});
+export const obj = (v: unknown): Record<string, any> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as any) : {});
 const today = () => new Date().toISOString().slice(0, 10);
 
 export function normRatings(r: unknown): Ratings | null {

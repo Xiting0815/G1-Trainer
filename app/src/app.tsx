@@ -12,6 +12,9 @@ import { KidList } from './features/kids/KidList';
 import { KidProfile } from './features/kids/KidProfile';
 import { KidForm } from './features/kids/KidForm';
 import { Finish } from './features/plan/Finish';
+import { MatchList } from './features/match/MatchList';
+import { MatchForm } from './features/match/MatchForm';
+import { MatchView } from './features/match/MatchView';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -33,6 +36,11 @@ function Page() {
     if (!a) return <KidList />;
     if (a === 'neu') return <KidForm />;
     return r.path[2] === 'bearbeiten' ? <KidForm id={a} /> : <KidProfile id={a} />;
+  }
+  if (r.tab === 'spiele') {
+    if (!a) return <MatchList />;
+    if (a === 'neu') return <MatchForm />;
+    return r.path[2] === 'bearbeiten' ? <MatchForm id={a} /> : <MatchView id={a} />;
   }
   return <Placeholder title={TABS.find((t) => t.key === r.tab)!.label} />;
 }

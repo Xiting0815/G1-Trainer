@@ -4,6 +4,7 @@ import { normState, defaults, uid as mkUid } from './normalize';
 import { migrateFromV1 } from './migrate';
 import { importPhotos, probePhotos } from './photos';
 import type { State } from './types';
+import '../logic/match'; // registriert die Spieltag-Normalisierung
 
 export const KEY = 'g1trainer.v2';
 export const BAK = KEY + '.bak';
