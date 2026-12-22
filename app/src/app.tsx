@@ -5,6 +5,7 @@ import { loadProblem, saveError } from './state/store';
 import { PlanList } from './features/plan/PlanList';
 import { PlanNew } from './features/plan/PlanNew';
 import { PlanView } from './features/plan/PlanView';
+import { NavTimer, Timer } from './features/timer/Timer';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -13,6 +14,7 @@ function Placeholder({ title }: { title: string }) {
 function Page() {
   const r = route.value;
   const [tab, a] = r.path;
+  if (tab === 'timer') return <Timer />;
   if (tab === 'planen' || r.tab === 'planen') {
     if (a === 'neu') return <PlanNew />;
     if (a && a !== 'uebungen') return <PlanView id={a} />;
@@ -31,6 +33,7 @@ export function App() {
             <span class="navpill"><Icon name={t.key} /></span>{t.label}
           </a>
         ))}
+        <NavTimer />
       </nav>
       <main class="main">
         {loadProblem.value && <div class="banner bad" role="alert" data-load-problem><Icon name="alert" /><span>{loadProblem.value}</span></div>}

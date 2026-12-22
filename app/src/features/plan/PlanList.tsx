@@ -38,7 +38,7 @@ export function PlanList() {
           <Button variant="primary" icon="plus" href="#/planen/neu">Training planen</Button>
         </Empty>
       )}
-      <a class="card card-link row between" href="#/planen/uebungen"><span><b>Übungen</b><span class="soft small block">Alle Übungen mit Skizze, nach Technik filtern</span></span><Icon name="right" /></a>
+      <a class="card card-link row between" href="#/planen/uebungen"><span><b>Übungen</b><span class="soft small db">Alle Übungen mit Skizze, nach Technik filtern</span></span><Icon name="right" /></a>
       {past.length > 0 && <section><h2 class="section-title">Zuletzt</h2><div class="list">{past.map((p) => <PlanRow p={p} past />)}</div></section>}
     </div>
   );

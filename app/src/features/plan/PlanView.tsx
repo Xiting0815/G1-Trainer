@@ -105,7 +105,7 @@ export function PlanView({ id }: { id: string }) {
             {items.map((it) => (
               <label class="li check">
                 <input type="checkbox" checked={!!sd[it.key]} onChange={(e) => editPlan(id, (x) => { x.setupDone = { ...x.setupDone, [it.key]: (e.target as HTMLInputElement).checked }; })} />
-                <span><b>{it.title}</b>{it.sub && <span class="soft small block">{it.sub}</span>}{it.note && <span class="soft small block">{it.note}</span>}</span>
+                <span><b>{it.title}</b>{it.sub && <span class="soft small db">{it.sub}</span>}{it.note && <span class="soft small db">{it.note}</span>}</span>
               </label>
             ))}
           </div>
