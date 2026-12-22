@@ -3,6 +3,7 @@ export default async ({ browser, base, test, assert, eq }) => {
   await test('Navigation hat fünf Bereiche', async () => {
     const { context, page } = await newPage(browser);
     await page.goto(base);
+    await page.waitForSelector('nav [data-tab]');
     const tabs = await page.$$eval('nav [data-tab]', (els) => els.map((e) => e.textContent.trim()));
     eq(tabs.join(','), 'Heute,Planen,Kinder,Spiele,Mehr');
     await page.click('nav [data-tab="kinder"]');
