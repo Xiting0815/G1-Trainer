@@ -1,0 +1,4309 @@
+{
+ "v-zimmer-aufraeumen-draussen": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 6,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 94,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 6,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 94,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 50,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 50,
+    "y": 18,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 50,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 50,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "pole",
+    "x": 50,
+    "y": 11
+   },
+   {
+    "type": "pole",
+    "x": 50,
+    "y": 32
+   },
+   {
+    "type": "pole",
+    "x": 50,
+    "y": 53
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 4,
+    "x2": 50,
+    "y2": 60,
+    "dash": true
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Auf „Los!“ schießen alle die Bälle flach ins andere Zimmer",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 24,
+      "y": 14
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 28,
+      "y": 15
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 20,
+      "y": 34
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 24,
+      "y": 34
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "red",
+      "x": 26,
+      "y": 52
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 30,
+      "y": 51
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "blue",
+      "x": 76,
+      "y": 16
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 72,
+      "y": 17
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "blue",
+      "x": 80,
+      "y": 36
+     },
+     {
+      "id": "gb",
+      "kind": "ball",
+      "x": 76,
+      "y": 36
+     },
+     {
+      "id": "h",
+      "kind": "player",
+      "color": "blue",
+      "x": 74,
+      "y": 52
+     },
+     {
+      "id": "hb",
+      "kind": "ball",
+      "x": 70,
+      "y": 51
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       29,
+       15
+      ],
+      "to": [
+       44,
+       22
+      ],
+      "n": 1
+     },
+     {
+      "kind": "pass",
+      "from": [
+       25,
+       35
+      ],
+      "to": [
+       44,
+       42
+      ],
+      "n": 1
+     },
+     {
+      "kind": "pass",
+      "from": [
+       71,
+       17
+      ],
+      "to": [
+       56,
+       26
+      ],
+      "n": 1
+     },
+     {
+      "kind": "pass",
+      "from": [
+       69,
+       51
+      ],
+      "to": [
+       56,
+       44
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Niemand läuft über die Linie: Bälle stoppen und gleich wieder rüber",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 36,
+      "y": 22
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 39,
+      "y": 24
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 20,
+      "y": 34
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "red",
+      "x": 38,
+      "y": 46
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 41,
+      "y": 44
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "blue",
+      "x": 64,
+      "y": 20
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 61,
+      "y": 22
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "blue",
+      "x": 80,
+      "y": 36
+     },
+     {
+      "id": "h",
+      "kind": "player",
+      "color": "blue",
+      "x": 66,
+      "y": 50
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       40,
+       25
+      ],
+      "to": [
+       70,
+       34
+      ],
+      "n": 2
+     },
+     {
+      "kind": "pass",
+      "from": [
+       60,
+       23
+      ],
+      "to": [
+       30,
+       30
+      ],
+      "n": 2
+     },
+     {
+      "kind": "pass",
+      "from": [
+       42,
+       44
+      ],
+      "to": [
+       72,
+       56
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "x-ball-zoo": {
+  "field": "halle",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 58,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 58,
+    "color": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "„Känguru!“: Ball mit beiden Händen prellen und dabei hüpfen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 26,
+      "y": 22
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 60,
+      "y": 16
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 60,
+      "y": 20
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 44
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 30,
+      "y": 48
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 68,
+      "y": 42
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 68,
+      "y": 46
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       29,
+       18
+      ],
+      "to": [
+       44,
+       18
+      ],
+      "via": [
+       36,
+       10
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       63,
+       16
+      ],
+      "to": [
+       78,
+       18
+      ],
+      "via": [
+       70,
+       8
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       33,
+       44
+      ],
+      "to": [
+       48,
+       44
+      ],
+      "via": [
+       40,
+       36
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "„Elefant!“: Ball ganz langsam mit dem Fuß vor sich herschieben",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 29,
+      "y": 19
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 60,
+      "y": 16
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 63,
+      "y": 17
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 44
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 33,
+      "y": 45
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 68,
+      "y": 42
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 65,
+      "y": 43
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       30,
+       20
+      ],
+      "to": [
+       42,
+       24
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       64,
+       18
+      ],
+      "to": [
+       76,
+       22
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       34,
+       46
+      ],
+      "to": [
+       46,
+       50
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       64,
+       44
+      ],
+      "to": [
+       52,
+       50
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Die Kinder erfinden ein Tier und zeigen es allen",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 46
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 50,
+      "y": 30
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 53,
+      "y": 31
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 32,
+      "y": 20
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 68,
+      "y": 20
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 30,
+      "y": 40
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "orange",
+      "x": 70,
+      "y": 40
+     }
+    ],
+    "arrows": []
+   }
+  ]
+ },
+ "d-ampel-dribbling": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 10,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 90,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 10,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 90,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 44,
+    "y": 60,
+    "color": "green"
+   },
+   {
+    "type": "cone",
+    "x": 50,
+    "y": 60,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 56,
+    "y": 60,
+    "color": "red"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Grün: normal dribbeln, kreuz und quer",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 22,
+      "y": 14
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 25,
+      "y": 15
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 72,
+      "y": 12
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 69,
+      "y": 13
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 26,
+      "y": 38
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 29,
+      "y": 37
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 70,
+      "y": 38
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 67,
+      "y": 37
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       26,
+       16
+      ],
+      "to": [
+       46,
+       26
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       68,
+       14
+      ],
+      "to": [
+       56,
+       30
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       30,
+       36
+      ],
+      "to": [
+       48,
+       40
+      ]
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       66,
+       38
+      ],
+      "to": [
+       78,
+       26
+      ]
+     }
+    ]
+   },
+   {
+    "caption": "Gelb: ganz langsam fahren",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 46,
+      "y": 24
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 49,
+      "y": 25
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 58,
+      "y": 28
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 55,
+      "y": 29
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 48,
+      "y": 40
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 51,
+      "y": 40
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 78,
+      "y": 26
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 75,
+      "y": 27
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       50,
+       26
+      ],
+      "to": [
+       56,
+       20
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       52,
+       41
+      ],
+      "to": [
+       60,
+       42
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Rot: Sohle auf den Ball und stehen bleiben",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 54,
+      "y": 18
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 56,
+      "y": 21
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 36,
+      "y": 26
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 38,
+      "y": 29
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 62,
+      "y": 40
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 64,
+      "y": 43
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 80,
+      "y": 26
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 82,
+      "y": 29
+     }
+    ],
+    "arrows": []
+   }
+  ]
+ },
+ "d-tunnel-fangen": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 60,
+    "color": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Die Fänger versuchen, die anderen abzuschlagen",
+    "actors": [
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 40,
+      "y": 30,
+      "label": "F"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 56,
+      "y": 22
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 28,
+      "y": 16
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 60,
+      "y": 46
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "green",
+      "x": 30,
+      "y": 48
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       43,
+       28
+      ],
+      "to": [
+       53,
+       23
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       59,
+       20
+      ],
+      "to": [
+       72,
+       12
+      ]
+     },
+     {
+      "kind": "run",
+      "from": [
+       31,
+       14
+      ],
+      "to": [
+       22,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "caption": "Abgeschlagen: mit gegrätschten Beinen stehen bleiben",
+    "actors": [
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 62,
+      "y": 18,
+      "label": "F"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 68,
+      "y": 12
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 22,
+      "y": 12
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 60,
+      "y": 46
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "green",
+      "x": 30,
+      "y": 48
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       64,
+       21
+      ],
+      "to": [
+       74,
+       34
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Ein freies Kind krabbelt durch die Beine, schon ist es wieder frei",
+    "actors": [
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 74,
+      "y": 40,
+      "label": "F"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 68,
+      "y": 12
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 50,
+      "y": 20
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 60,
+      "y": 46
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "green",
+      "x": 30,
+      "y": 48
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       52,
+       18
+      ],
+      "to": [
+       72,
+       8
+      ],
+      "via": [
+       60,
+       10
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "d-autofahrt-stadt": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "line",
+    "x1": 6,
+    "y1": 4,
+    "x2": 94,
+    "y2": 4,
+    "dash": false
+   },
+   {
+    "type": "line",
+    "x1": 94,
+    "y1": 4,
+    "x2": 94,
+    "y2": 60,
+    "dash": false
+   },
+   {
+    "type": "line",
+    "x1": 94,
+    "y1": 60,
+    "x2": 6,
+    "y2": 60,
+    "dash": false
+   },
+   {
+    "type": "line",
+    "x1": 6,
+    "y1": 60,
+    "x2": 6,
+    "y2": 4,
+    "dash": false
+   },
+   {
+    "type": "zone",
+    "x": 24,
+    "y": 18,
+    "w": 52,
+    "h": 28,
+    "color": "green"
+   },
+   {
+    "type": "cone",
+    "x": 6,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 94,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 6,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 94,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 24,
+    "y": 18,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 76,
+    "y": 18,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 24,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 76,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "type": "label",
+    "x": 50,
+    "y": 33,
+    "text": "Häuser"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Alle fahren mit dem Ball im Uhrzeigersinn auf der Straße",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 20,
+      "y": 11
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 23,
+      "y": 11
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 86,
+      "y": 20
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 86,
+      "y": 23
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 74,
+      "y": 53
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 71,
+      "y": 53
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 14,
+      "y": 44
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 14,
+      "y": 41
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       24,
+       11
+      ],
+      "to": [
+       62,
+       11
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       86,
+       24
+      ],
+      "to": [
+       86,
+       44
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       70,
+       53
+      ],
+      "to": [
+       34,
+       53
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       14,
+       40
+      ],
+      "to": [
+       14,
+       24
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "„Kurve!“: an der nächsten Ecke eng um das Hütchen drehen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 70,
+      "y": 11
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 73,
+      "y": 11
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 53
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 27,
+      "y": 53
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       74,
+       11
+      ],
+      "to": [
+       86,
+       22
+      ],
+      "via": [
+       90,
+       8
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       26,
+       53
+      ],
+      "to": [
+       14,
+       42
+      ],
+      "via": [
+       10,
+       56
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "„Umdrehen!“: Richtung wechseln, Achtung Gegenverkehr",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 50,
+      "y": 11
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 47,
+      "y": 11
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 86,
+      "y": 34
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 86,
+      "y": 31
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 50,
+      "y": 53
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 53,
+      "y": 53
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       46,
+       11
+      ],
+      "to": [
+       26,
+       11
+      ],
+      "n": 3
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       86,
+       30
+      ],
+      "to": [
+       86,
+       16
+      ],
+      "n": 3
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       54,
+       53
+      ],
+      "to": [
+       74,
+       53
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "d-huetchentore-sammeln": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 18,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 18,
+    "y": 20,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 42,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 42,
+    "y": 16,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 66,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 66,
+    "y": 20,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 26,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 34,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 30,
+    "y": 32,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 30,
+    "y": 40,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 56,
+    "y": 30,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 56,
+    "y": 38,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 20,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 20,
+    "y": 56,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 46,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 46,
+    "y": 58,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 74,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 74,
+    "y": 54,
+    "color": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Alle dribbeln durch möglichst viele verschiedene Tore",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 8,
+      "y": 16
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 11,
+      "y": 16
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 52,
+      "y": 12
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 49,
+      "y": 12
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 22,
+      "y": 36
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 25,
+      "y": 36
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 62,
+      "y": 50
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 65,
+      "y": 50
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       12,
+       16
+      ],
+      "to": [
+       26,
+       16
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       48,
+       12
+      ],
+      "to": [
+       34,
+       12
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       26,
+       36
+      ],
+      "to": [
+       38,
+       36
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       66,
+       50
+      ],
+      "to": [
+       82,
+       50
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Jedes Tor ist eine Münze, aber nie zweimal nacheinander dasselbe",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 28,
+      "y": 18
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 31,
+      "y": 19
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 30,
+      "y": 10
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 42,
+      "y": 34
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 86,
+      "y": 50
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       32,
+       20
+      ],
+      "to": [
+       52,
+       34
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       60,
+       34
+      ],
+      "to": [
+       80,
+       30
+      ],
+      "via": [
+       70,
+       40
+      ],
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ "d-baelle-klauer": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 14,
+    "y": 60,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 86,
+    "y": 60,
+    "color": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Die Mäuse dribbeln und schützen ihren Ball",
+    "actors": [
+     {
+      "id": "k",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 50,
+      "y": 32,
+      "label": "K"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 28,
+      "y": 16
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 31,
+      "y": 17
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 70,
+      "y": 14
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 67,
+      "y": 15
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 48
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 33,
+      "y": 47
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 70,
+      "y": 48
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 67,
+      "y": 47
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       32,
+       18
+      ],
+      "to": [
+       42,
+       26
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       66,
+       16
+      ],
+      "to": [
+       76,
+       26
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       53,
+       34
+      ],
+      "to": [
+       62,
+       44
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Die Katze spitzelt einen Ball aus dem Feld",
+    "actors": [
+     {
+      "id": "k",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 62,
+      "y": 42,
+      "label": "K"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 42,
+      "y": 26
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 45,
+      "y": 27
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 76,
+      "y": 26
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 79,
+      "y": 27
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 48
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 33,
+      "y": 47
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 70,
+      "y": 48
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 66,
+      "y": 45
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       66,
+       46
+      ],
+      "to": [
+       92,
+       56
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Ball rausgerollt? Holen und sofort wieder ins Feld dribbeln",
+    "actors": [
+     {
+      "id": "k",
+      "kind": "opponent",
+      "color": "orange",
+      "x": 50,
+      "y": 34,
+      "label": "K"
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 42,
+      "y": 26
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 45,
+      "y": 27
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 90,
+      "y": 50
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 92,
+      "y": 56
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 48
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 33,
+      "y": 47
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       91,
+       55
+      ],
+      "to": [
+       74,
+       50
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "d-eichhoernchen": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "zone",
+    "x": 4,
+    "y": 4,
+    "w": 14,
+    "h": 12,
+    "color": "red"
+   },
+   {
+    "type": "zone",
+    "x": 82,
+    "y": 4,
+    "w": 14,
+    "h": 12,
+    "color": "blue"
+   },
+   {
+    "type": "zone",
+    "x": 4,
+    "y": 48,
+    "w": 14,
+    "h": 12,
+    "color": "yellow"
+   },
+   {
+    "type": "zone",
+    "x": 82,
+    "y": 48,
+    "w": 14,
+    "h": 12,
+    "color": "green"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Auf „Los!“ läuft jedes Kind zum Nussbaum in der Mitte",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 22,
+      "y": 14
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 78,
+      "y": 14
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 22,
+      "y": 50
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 78,
+      "y": 50
+     },
+     {
+      "id": "n1",
+      "kind": "ball",
+      "x": 48,
+      "y": 30
+     },
+     {
+      "id": "n2",
+      "kind": "ball",
+      "x": 52,
+      "y": 30
+     },
+     {
+      "id": "n3",
+      "kind": "ball",
+      "x": 50,
+      "y": 34
+     },
+     {
+      "id": "n4",
+      "kind": "ball",
+      "x": 46,
+      "y": 34
+     },
+     {
+      "id": "n5",
+      "kind": "ball",
+      "x": 54,
+      "y": 34
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       25,
+       16
+      ],
+      "to": [
+       42,
+       27
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       75,
+       16
+      ],
+      "to": [
+       58,
+       27
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       25,
+       48
+      ],
+      "to": [
+       42,
+       37
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       75,
+       48
+      ],
+      "to": [
+       58,
+       37
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Eine Nuss holen und in die eigene Höhle dribbeln, dann die nächste",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 42,
+      "y": 26
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 40,
+      "y": 24
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 58,
+      "y": 26
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 60,
+      "y": 24
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 42,
+      "y": 38
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 40,
+      "y": 40
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 58,
+      "y": 38
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 60,
+      "y": 40
+     },
+     {
+      "id": "n3",
+      "kind": "ball",
+      "x": 50,
+      "y": 34
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       39,
+       23
+      ],
+      "to": [
+       18,
+       12
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       61,
+       23
+      ],
+      "to": [
+       82,
+       12
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       39,
+       41
+      ],
+      "to": [
+       18,
+       52
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       61,
+       41
+      ],
+      "to": [
+       82,
+       52
+      ],
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ "d-2gegen2-minitore": {
+  "field": "rasen",
+  "objects": [
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 2,
+    "x2": 50,
+    "y2": 62,
+    "dash": false
+   },
+   {
+    "type": "goal",
+    "x": 26,
+    "y": 4,
+    "rot": 0,
+    "w": 10
+   },
+   {
+    "type": "goal",
+    "x": 26,
+    "y": 60,
+    "rot": 0,
+    "w": 10
+   },
+   {
+    "type": "goal",
+    "x": 74,
+    "y": 4,
+    "rot": 0,
+    "w": 10
+   },
+   {
+    "type": "goal",
+    "x": 74,
+    "y": 60,
+    "rot": 0,
+    "w": 10
+   },
+   {
+    "type": "label",
+    "x": 10,
+    "y": 61,
+    "text": "Feld 1"
+   },
+   {
+    "type": "label",
+    "x": 90,
+    "y": 61,
+    "text": "Feld 2"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Ein Team startet mit Ball an der eigenen Grundlinie",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 22,
+      "y": 54
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 25,
+      "y": 52
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 36,
+      "y": 50
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 20,
+      "y": 28
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 34,
+      "y": 22
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "yellow",
+      "x": 70,
+      "y": 12
+     },
+     {
+      "id": "gb",
+      "kind": "ball",
+      "x": 73,
+      "y": 14
+     },
+     {
+      "id": "h",
+      "kind": "player",
+      "color": "yellow",
+      "x": 84,
+      "y": 16
+     },
+     {
+      "id": "i",
+      "kind": "opponent",
+      "color": "green",
+      "x": 66,
+      "y": 40
+     },
+     {
+      "id": "j",
+      "kind": "opponent",
+      "color": "green",
+      "x": 82,
+      "y": 42
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       26,
+       51
+      ],
+      "to": [
+       28,
+       36
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       74,
+       15
+      ],
+      "to": [
+       76,
+       30
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Beide Teams wollen ins gegnerische Minitor treffen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 28,
+      "y": 18
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 27,
+      "y": 15
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 38,
+      "y": 28
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 18,
+      "y": 22
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 34,
+      "y": 36
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "yellow",
+      "x": 76,
+      "y": 44
+     },
+     {
+      "id": "gb",
+      "kind": "ball",
+      "x": 75,
+      "y": 47
+     },
+     {
+      "id": "h",
+      "kind": "player",
+      "color": "yellow",
+      "x": 86,
+      "y": 36
+     },
+     {
+      "id": "i",
+      "kind": "opponent",
+      "color": "green",
+      "x": 64,
+      "y": 34
+     },
+     {
+      "id": "j",
+      "kind": "opponent",
+      "color": "green",
+      "x": 84,
+      "y": 52
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "shot",
+      "from": [
+       27,
+       14
+      ],
+      "to": [
+       26,
+       6
+      ],
+      "n": 2
+     },
+     {
+      "kind": "shot",
+      "from": [
+       75,
+       48
+      ],
+      "to": [
+       74,
+       58
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Nach 3 Minuten wechseln die Teams aufs andere Feld, neuer Gegner",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 24,
+      "y": 30
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 36,
+      "y": 38
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 16,
+      "y": 20
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 34,
+      "y": 16
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "yellow",
+      "x": 70,
+      "y": 30
+     },
+     {
+      "id": "h",
+      "kind": "player",
+      "color": "yellow",
+      "x": 82,
+      "y": 38
+     },
+     {
+      "id": "i",
+      "kind": "opponent",
+      "color": "green",
+      "x": 66,
+      "y": 48
+     },
+     {
+      "id": "j",
+      "kind": "opponent",
+      "color": "green",
+      "x": 82,
+      "y": 50
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       27,
+       32
+      ],
+      "to": [
+       62,
+       30
+      ],
+      "via": [
+       44,
+       44
+      ],
+      "n": 3
+     },
+     {
+      "kind": "run",
+      "from": [
+       67,
+       28
+      ],
+      "to": [
+       30,
+       26
+      ],
+      "via": [
+       50,
+       16
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "x-abenteuerspielplatz": {
+  "field": "halle",
+  "objects": [
+   {
+    "type": "bench",
+    "x": 24,
+    "y": 12,
+    "w": 24,
+    "rot": 0
+   },
+   {
+    "type": "bench",
+    "x": 76,
+    "y": 52,
+    "w": 24,
+    "rot": 0
+   },
+   {
+    "type": "mat",
+    "x": 74,
+    "y": 14,
+    "w": 14,
+    "h": 8
+   },
+   {
+    "type": "mat",
+    "x": 40,
+    "y": 34,
+    "w": 8,
+    "h": 12
+   },
+   {
+    "type": "box",
+    "x": 50,
+    "y": 34,
+    "w": 8,
+    "h": 6
+   },
+   {
+    "type": "mat",
+    "x": 60,
+    "y": 34,
+    "w": 8,
+    "h": 12
+   },
+   {
+    "type": "hoop",
+    "x": 18,
+    "y": 42,
+    "r": 3
+   },
+   {
+    "type": "hoop",
+    "x": 26,
+    "y": 50,
+    "r": 3
+   },
+   {
+    "type": "hoop",
+    "x": 34,
+    "y": 56,
+    "r": 3
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Alle probieren frei aus: balancieren, krabbeln, hüpfen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 10,
+      "y": 12
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 12,
+      "y": 36
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 66,
+      "y": 14
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 88,
+      "y": 52
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       13,
+       12
+      ],
+      "to": [
+       36,
+       12
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       14,
+       39
+      ],
+      "to": [
+       34,
+       54
+      ],
+      "via": [
+       18,
+       52
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       69,
+       14
+      ],
+      "to": [
+       82,
+       14
+      ],
+      "n": 1
+     },
+     {
+      "kind": "run",
+      "from": [
+       85,
+       52
+      ],
+      "to": [
+       66,
+       52
+      ]
+     }
+    ]
+   },
+   {
+    "caption": "Der Trainer ruft Aufgaben: „Wer kommt über die Bank?“",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 22
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 36,
+      "y": 12
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 34,
+      "y": 54
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 34
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 66,
+      "y": 52
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       33,
+       34
+      ],
+      "to": [
+       66,
+       34
+      ],
+      "via": [
+       50,
+       26
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Später trägt jedes Kind einen Ball in den Händen mit",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 22
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 10,
+      "y": 12
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 13,
+      "y": 14
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 12,
+      "y": 36
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 15,
+      "y": 38
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 34
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 33,
+      "y": 36
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       13,
+       11
+      ],
+      "to": [
+       36,
+       11
+      ],
+      "n": 3
+     },
+     {
+      "kind": "run",
+      "from": [
+       15,
+       35
+      ],
+      "to": [
+       32,
+       52
+      ],
+      "via": [
+       20,
+       48
+      ],
+      "n": 3
+     },
+     {
+      "kind": "run",
+      "from": [
+       33,
+       33
+      ],
+      "to": [
+       66,
+       33
+      ],
+      "via": [
+       50,
+       25
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "x-ball-massage": {
+  "field": "halle",
+  "objects": [
+   {
+    "type": "mat",
+    "x": 30,
+    "y": 18,
+    "w": 18,
+    "h": 7
+   },
+   {
+    "type": "mat",
+    "x": 70,
+    "y": 18,
+    "w": 18,
+    "h": 7
+   },
+   {
+    "type": "mat",
+    "x": 30,
+    "y": 46,
+    "w": 18,
+    "h": 7
+   },
+   {
+    "type": "mat",
+    "x": 70,
+    "y": 46,
+    "w": 18,
+    "h": 7
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Ball langsam über Rücken, Arme und Beine rollen, nie über den Kopf",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 32
+     },
+     {
+      "id": "l1",
+      "kind": "player",
+      "color": "red",
+      "x": 22,
+      "y": 18
+     },
+     {
+      "id": "k1",
+      "kind": "player",
+      "color": "red",
+      "x": 30,
+      "y": 10
+     },
+     {
+      "id": "b1",
+      "kind": "ball",
+      "x": 32,
+      "y": 16
+     },
+     {
+      "id": "l2",
+      "kind": "player",
+      "color": "blue",
+      "x": 62,
+      "y": 18
+     },
+     {
+      "id": "k2",
+      "kind": "player",
+      "color": "blue",
+      "x": 70,
+      "y": 10
+     },
+     {
+      "id": "b2",
+      "kind": "ball",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "l3",
+      "kind": "player",
+      "color": "yellow",
+      "x": 22,
+      "y": 46
+     },
+     {
+      "id": "k3",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 54
+     },
+     {
+      "id": "b3",
+      "kind": "ball",
+      "x": 32,
+      "y": 48
+     },
+     {
+      "id": "l4",
+      "kind": "player",
+      "color": "green",
+      "x": 62,
+      "y": 46
+     },
+     {
+      "id": "k4",
+      "kind": "player",
+      "color": "green",
+      "x": 70,
+      "y": 54
+     },
+     {
+      "id": "b4",
+      "kind": "ball",
+      "x": 72,
+      "y": 48
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       32,
+       18
+      ],
+      "to": [
+       40,
+       18
+      ],
+      "n": 1
+     },
+     {
+      "kind": "pass",
+      "from": [
+       72,
+       18
+      ],
+      "to": [
+       80,
+       18
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Nach ca. 1 Minute tauschen die Kinder",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 32
+     },
+     {
+      "id": "l1",
+      "kind": "player",
+      "color": "red",
+      "x": 22,
+      "y": 18
+     },
+     {
+      "id": "k1",
+      "kind": "player",
+      "color": "red",
+      "x": 30,
+      "y": 10
+     },
+     {
+      "id": "l2",
+      "kind": "player",
+      "color": "blue",
+      "x": 62,
+      "y": 18
+     },
+     {
+      "id": "k2",
+      "kind": "player",
+      "color": "blue",
+      "x": 70,
+      "y": 10
+     },
+     {
+      "id": "l3",
+      "kind": "player",
+      "color": "yellow",
+      "x": 22,
+      "y": 46
+     },
+     {
+      "id": "k3",
+      "kind": "player",
+      "color": "yellow",
+      "x": 30,
+      "y": 54
+     },
+     {
+      "id": "l4",
+      "kind": "player",
+      "color": "green",
+      "x": 62,
+      "y": 46
+     },
+     {
+      "id": "k4",
+      "kind": "player",
+      "color": "green",
+      "x": 70,
+      "y": 54
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       20,
+       15
+      ],
+      "to": [
+       26,
+       8
+      ],
+      "n": 2
+     },
+     {
+      "kind": "run",
+      "from": [
+       33,
+       11
+      ],
+      "to": [
+       38,
+       16
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Abschlusskreis: „Was war heute toll?“ und Vereinsruf",
+    "actors": [
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 32
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 50,
+      "y": 22
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 60,
+      "y": 28
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 58,
+      "y": 40
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 42,
+      "y": 40
+     },
+     {
+      "id": "g",
+      "kind": "player",
+      "color": "orange",
+      "x": 40,
+      "y": 28
+     }
+    ],
+    "arrows": []
+   }
+  ]
+ },
+ "f-zauberzone": {
+  "field": "funino",
+  "objects": [
+   {
+    "type": "zone",
+    "x": 2,
+    "y": 2,
+    "w": 12,
+    "h": 60,
+    "color": "yellow"
+   },
+   {
+    "type": "zone",
+    "x": 86,
+    "y": 2,
+    "w": 12,
+    "h": 60,
+    "color": "yellow"
+   },
+   {
+    "type": "label",
+    "x": 8,
+    "y": 61,
+    "text": "Zauber"
+   },
+   {
+    "type": "label",
+    "x": 92,
+    "y": 61,
+    "text": "Zauber"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Tore zählen nur aus der Zauberzone",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 74,
+      "y": 20
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 77,
+      "y": 21
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 52,
+      "y": 44
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 70,
+      "y": 34
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 64,
+      "y": 52
+     },
+     {
+      "id": "w1",
+      "kind": "player",
+      "color": "yellow",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "w2",
+      "kind": "player",
+      "color": "green",
+      "x": 46,
+      "y": 60
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       78,
+       21
+      ],
+      "to": [
+       88,
+       18
+      ],
+      "n": 1
+     },
+     {
+      "kind": "shot",
+      "from": [
+       89,
+       17
+      ],
+      "to": [
+       96,
+       14
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "In die Zone kommt man durch Dribbeln oder einen Pass zum Freund",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 62,
+      "y": 22
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 65,
+      "y": 24
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 88,
+      "y": 46
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 72,
+      "y": 30
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 76,
+      "y": 52
+     },
+     {
+      "id": "w1",
+      "kind": "player",
+      "color": "yellow",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "w2",
+      "kind": "player",
+      "color": "green",
+      "x": 46,
+      "y": 60
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       66,
+       25
+      ],
+      "to": [
+       86,
+       44
+      ],
+      "n": 2
+     },
+     {
+      "kind": "shot",
+      "from": [
+       90,
+       47
+      ],
+      "to": [
+       96,
+       50
+      ]
+     }
+    ]
+   },
+   {
+    "caption": "Schuss von außerhalb zählt nicht: Blau startet an der Grundlinie",
+    "actors": [
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 94,
+      "y": 32
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 91,
+      "y": 32
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 90,
+      "y": 48
+     },
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 66,
+      "y": 22
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 70,
+      "y": 44
+     },
+     {
+      "id": "w1",
+      "kind": "player",
+      "color": "yellow",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "w2",
+      "kind": "player",
+      "color": "green",
+      "x": 46,
+      "y": 60
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       90,
+       32
+      ],
+      "to": [
+       70,
+       32
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "f-eindribbeln": {
+  "field": "funino",
+  "objects": [],
+  "steps": [
+   {
+    "caption": "Ball im Seitenaus: auf die Linie legen und hineindribbeln",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 43,
+      "y": 61
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 30,
+      "y": 34
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 52,
+      "y": 40
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 64,
+      "y": 26
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       44,
+       60
+      ],
+      "to": [
+       52,
+       50
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Oder einem Freund zupassen, ein Einwurf gibt es nicht",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 43,
+      "y": 61
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 30,
+      "y": 40
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 54,
+      "y": 44
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 64,
+      "y": 26
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "pass",
+      "from": [
+       42,
+       59
+      ],
+      "to": [
+       32,
+       43
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Die Gegner gehen drei Riesenschritte zurück",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 40,
+      "y": 60
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 43,
+      "y": 61
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 30,
+      "y": 40
+     },
+     {
+      "id": "e",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 46,
+      "y": 52
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 64,
+      "y": 26
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       48,
+       50
+      ],
+      "to": [
+       56,
+       38
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "f-tor-wechsel-neustart": {
+  "field": "funino",
+  "objects": [
+   {
+    "type": "cone",
+    "x": 38,
+    "y": 62,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 62,
+    "y": 62,
+    "color": "yellow"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "3 gegen 3, Tore zählen nur aus der Schusszone",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 86,
+      "y": 20
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 89,
+      "y": 19
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 70,
+      "y": 34
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "red",
+      "x": 64,
+      "y": 50
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 80,
+      "y": 34
+     },
+     {
+      "id": "g",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 76,
+      "y": 50
+     },
+     {
+      "id": "h",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 66,
+      "y": 18
+     },
+     {
+      "id": "w",
+      "kind": "player",
+      "color": "red",
+      "x": 44,
+      "y": 57,
+      "label": "W"
+     },
+     {
+      "id": "v",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 56,
+      "y": 57,
+      "label": "W"
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "shot",
+      "from": [
+       90,
+       18
+      ],
+      "to": [
+       96,
+       14
+      ],
+      "n": 1
+     }
+    ]
+   },
+   {
+    "caption": "Rot läuft zurück, Blau startet mit Ball an der eigenen Grundlinie",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 80,
+      "y": 18
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 70,
+      "y": 34
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "red",
+      "x": 64,
+      "y": 50
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 94,
+      "y": 32
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 91,
+      "y": 32
+     },
+     {
+      "id": "g",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 84,
+      "y": 50
+     },
+     {
+      "id": "h",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 88,
+      "y": 10
+     },
+     {
+      "id": "w",
+      "kind": "player",
+      "color": "red",
+      "x": 44,
+      "y": 57,
+      "label": "W"
+     },
+     {
+      "id": "v",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 56,
+      "y": 57,
+      "label": "W"
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       77,
+       19
+      ],
+      "to": [
+       56,
+       22
+      ],
+      "n": 2
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       90,
+       32
+      ],
+      "to": [
+       76,
+       30
+      ],
+      "n": 2
+     }
+    ]
+   },
+   {
+    "caption": "Gleichzeitig wechseln: Wechselkind rein, wer am längsten drin war, raus",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 56,
+      "y": 22
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "red",
+      "x": 28,
+      "y": 44
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "red",
+      "x": 40,
+      "y": 30
+     },
+     {
+      "id": "f",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 76,
+      "y": 30
+     },
+     {
+      "id": "g",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 70,
+      "y": 48
+     },
+     {
+      "id": "h",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 82,
+      "y": 14
+     },
+     {
+      "id": "w",
+      "kind": "player",
+      "color": "red",
+      "x": 44,
+      "y": 57,
+      "label": "W"
+     },
+     {
+      "id": "v",
+      "kind": "opponent",
+      "color": "blue",
+      "x": 56,
+      "y": 57,
+      "label": "W"
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "run",
+      "from": [
+       46,
+       54
+      ],
+      "to": [
+       54,
+       42
+      ],
+      "n": 3
+     },
+     {
+      "kind": "run",
+      "from": [
+       30,
+       47
+      ],
+      "to": [
+       40,
+       58
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "h-ballzauberer": {
+  "field": "halle",
+  "objects": [
+   {
+    "type": "zone",
+    "x": 12,
+    "y": 6,
+    "w": 76,
+    "h": 52,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 12,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 88,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 12,
+    "y": 58,
+    "color": "orange"
+   },
+   {
+    "type": "cone",
+    "x": 88,
+    "y": 58,
+    "color": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Alle dribbeln frei durch das Zauberfeld, ohne zusammenzustoßen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 24,
+      "y": 16
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 27,
+      "y": 17
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 72,
+      "y": 14
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 69,
+      "y": 15
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 28,
+      "y": 46
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 31,
+      "y": 45
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 72,
+      "y": 46
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 69,
+      "y": 45
+     },
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       28,
+       18
+      ],
+      "to": [
+       44,
+       26
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       68,
+       16
+      ],
+      "to": [
+       58,
+       28
+      ],
+      "n": 1
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       32,
+       44
+      ],
+      "to": [
+       46,
+       38
+      ]
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       68,
+       44
+      ],
+      "to": [
+       78,
+       34
+      ]
+     }
+    ]
+   },
+   {
+    "caption": "„Simsalabim!“: Fuß auf den Ball, alle frieren ein",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 44,
+      "y": 22
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 46,
+      "y": 25
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 58,
+      "y": 26
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 60,
+      "y": 29
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 40,
+      "y": 40
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 42,
+      "y": 43
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 76,
+      "y": 34
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 78,
+      "y": 37
+     },
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     }
+    ],
+    "arrows": []
+   },
+   {
+    "caption": "„Hokuspokus!“: Ball mit der Sohle vor- und zurückrollen",
+    "actors": [
+     {
+      "id": "a",
+      "kind": "player",
+      "color": "red",
+      "x": 40,
+      "y": 22
+     },
+     {
+      "id": "ab",
+      "kind": "ball",
+      "x": 43,
+      "y": 23
+     },
+     {
+      "id": "d",
+      "kind": "player",
+      "color": "blue",
+      "x": 64,
+      "y": 22
+     },
+     {
+      "id": "db",
+      "kind": "ball",
+      "x": 67,
+      "y": 23
+     },
+     {
+      "id": "e",
+      "kind": "player",
+      "color": "yellow",
+      "x": 40,
+      "y": 42
+     },
+     {
+      "id": "eb",
+      "kind": "ball",
+      "x": 43,
+      "y": 43
+     },
+     {
+      "id": "f",
+      "kind": "player",
+      "color": "green",
+      "x": 64,
+      "y": 42
+     },
+     {
+      "id": "fb",
+      "kind": "ball",
+      "x": 67,
+      "y": 43
+     },
+     {
+      "id": "tr",
+      "kind": "coach",
+      "x": 50,
+      "y": 54
+     }
+    ],
+    "arrows": [
+     {
+      "kind": "dribble",
+      "from": [
+       44,
+       26
+      ],
+      "to": [
+       52,
+       26
+      ],
+      "n": 3
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       68,
+       26
+      ],
+      "to": [
+       76,
+       26
+      ],
+      "n": 3
+     },
+     {
+      "kind": "dribble",
+      "from": [
+       44,
+       46
+      ],
+      "to": [
+       52,
+       46
+      ],
+      "n": 3
+     }
+    ]
+   }
+  ]
+ }
+}

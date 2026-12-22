@@ -77,4 +77,13 @@ describe('Skizzen-Pakete', () => {
       expect(validateSketch(e!.sketch), id).toEqual([]);
     }
   });
+  const PAKET3 = ['v-zimmer-aufraeumen-draussen', 'x-ball-zoo', 'd-ampel-dribbling', 'd-tunnel-fangen', 'd-autofahrt-stadt', 'd-huetchentore-sammeln', 'd-baelle-klauer', 'd-eichhoernchen',
+    'd-2gegen2-minitore', 'x-abenteuerspielplatz', 'x-ball-massage', 'f-zauberzone', 'f-eindribbeln', 'f-tor-wechsel-neustart', 'h-ballzauberer'];
+  it('Paket 3: diese 15 IDs haben gültige sketch', () => {
+    for (const id of PAKET3) {
+      const e = EXERCISES.find((x) => x.id === id);
+      expect(e?.sketch, id).toBeTruthy();
+      expect(validateSketch(e!.sketch), id).toEqual([]);
+    }
+  });
 });
