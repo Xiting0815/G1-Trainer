@@ -31,5 +31,5 @@ export function finishTraining(planId: string): void {
     if (s.liveTimer?.planId === planId) s.liveTimer = null;
   });
   import('../../logic/keepawake').then((m) => m.disableAwake());
-  navigate('#/planen/' + planId);
+  navigate('#/planen/' + planId + '/abschluss');
 }

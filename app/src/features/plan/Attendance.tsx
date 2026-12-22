@@ -1,6 +1,7 @@
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/components';
-import { activeKids, firstName, GROUPS, planGroups } from '../../logic/plan';
+import { activeKids, firstName, GROUPS, planGroups, planKidIds } from '../../logic/plan';
+import { groupsByGoal, openGoal } from '../../logic/rating';
 import { update } from '../../state/store';
 import type { Plan, State } from '../../state/types';
 
@@ -50,6 +51,7 @@ export function Groups({ plan, s }: { plan: Plan; s: State }) {
   return (
     <section class="card" data-groups>
       <div class="row between"><h3>Gruppen</h3>{plan.groupOverride && <Button variant="ghost" onClick={() => editPlan(plan.id, (p) => { p.groupOverride = null; })}>Automatisch</Button>}</div>
+      {groups.flat().some((k) => openGoal(k)) && <Button variant="secondary" icon="target" data-groups-goal onClick={() => editPlan(plan.id, (p) => { p.groupOverride = groupsByGoal(planKidIds(p, s), s); })}>Gruppen nach Förderziel</Button>}
       <table class="rotation">
         <thead><tr><th></th><th>Runde 1</th><th>Runde 2</th><th>Runde 3</th></tr></thead>
         <tbody>

@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { RATING_AREAS, setRatings, attendanceRate } from '../../app/src/logic/rating';
+import { RATING_AREAS, setRatings, attendanceRate, suggestGoal, variantFor, observe, goalReachedHint, groupsByGoal, hintsData } from '../../app/src/logic/rating';
+import { CALLS } from '../../app/src/content/calls';
+import { byId } from '../../app/src/content';
 import { defaults } from '../../app/src/state/normalize';
 import type { Kid, Plan, State } from '../../app/src/state/types';
 
@@ -36,5 +38,57 @@ describe('Bewertung', () => {
     expect(attendanceRate(s, 'k1')).toBe(67);
     expect(attendanceRate(s, 'k2')).toBe(75);
     expect(attendanceRate(st([kid('k1')]), 'k1')).toBe(null);
+  });
+});
+
+const ex = (id: string) => byId(id)!;
+const plan = (extra: Partial<Plan> = {}) => ({ id: 'p1', day: '2026-12-22', venue: 'halle', attendees: null, variantOverride: {}, blocks: [], ...extra }) as unknown as Plan;
+
+describe('Förderziel und Varianten', () => {
+  it('CALLS hat je 4 Zurufe', () => {
+    expect(CALLS.annahme[0]).toBe('Sohle drauf!');
+    expect(CALLS.schuss).toHaveLength(4); expect(CALLS.dribbling[3]).toBe('Körper zwischen Ball und Gegner!');
+  });
+  it('suggestGoal nimmt schwächsten Technik-Bereich', () => {
+    const g = suggestGoal(kid('k1', { ratings: { schuss: 3, annahme: 2, ueberblick: 2, dribbling: 4, laufen: 1 } }), '2026-12-22');
+    expect(g).toMatchObject({ area: 'annahme', call: 'Sohle drauf!', status: 'offen', since: '2026-12-22' });
+  });
+  it('suggestGoal ohne Technik-Bewertung → null', () => {
+    expect(suggestGoal(kid('k1', { ratings: { laufen: 1 } }), '2026-12-22')).toBe(null);
+    expect(suggestGoal(kid('k1'), '2026-12-22')).toBe(null);
+  });
+  it('variantFor Bewertung 2 → leichter, 5 → schwerer, leer → normal, Override gewinnt', () => {
+    const e = ex('t-pingpong-bank');
+    expect(variantFor(kid('k1', { ratings: { annahme: 2 } }), e, plan())).toBe('leichter');
+    expect(variantFor(kid('k1', { ratings: { annahme: 5 } }), e, plan())).toBe('schwerer');
+    expect(variantFor(kid('k1'), e, plan())).toBe('normal');
+    expect(variantFor(kid('k1', { ratings: { annahme: 2 } }), e, plan({ variantOverride: { k1: { 't-pingpong-bank': 'schwerer' } } }))).toBe('schwerer');
+  });
+  it('goalReachedHint erst bei 3 ok aus 3 Plänen', () => {
+    const s = st([kid('k1', { goal: { area: 'annahme', call: 'Sohle drauf!', since: '2026-12-01', status: 'offen' } })]);
+    observe(s, 'k1', 'p1', true, '2026-12-02T10:00:00Z'); observe(s, 'k1', 'p1', true, '2026-12-02T11:00:00Z');
+    observe(s, 'k1', 'p2', true, '2026-12-09T10:00:00Z');
+    expect(goalReachedHint(s.kids[0])).toBe(false);
+    observe(s, 'k1', 'p3', false, '2026-12-16T10:00:00Z');
+    expect(goalReachedHint(s.kids[0])).toBe(false);
+    observe(s, 'k1', 'p3', true, '2026-12-16T10:05:00Z');
+    expect(goalReachedHint(s.kids[0])).toBe(true);
+    expect(s.kids[0].goalObs.filter((o) => o.planId === 'p3')).toHaveLength(1);
+  });
+  it('groupsByGoal: 9 Kinder, 3× Ziel Annahme → diese 3 in einer Gruppe, Größen 3/3/3', () => {
+    const g = (area: any) => ({ area, call: 'x', since: '2026-12-01', status: 'offen' as const });
+    const kids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map((id, i) => kid(id, { goal: i % 3 === 0 ? g('annahme') : i === 1 ? g('schuss') : null }));
+    const res = groupsByGoal(kids.map((k) => k.id), st(kids));
+    expect(res.map((x) => x.length)).toEqual([3, 3, 3]);
+    expect(res.some((x) => ['a', 'd', 'g'].every((id) => x.includes(id)))).toBe(true);
+    expect(res.flat().sort()).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']);
+  });
+  it('inaktives Kind mit Ziel erscheint nicht in KidHints-Daten', () => {
+    const goal = { area: 'annahme' as const, call: 'Sohle drauf!', since: '2026-12-01', status: 'offen' as const };
+    const s = st([kid('k1', { ratings: { annahme: 1 }, goal }), kid('k2', { active: false, ratings: { annahme: 1 }, goal })]);
+    const d = hintsData(plan(), ex('t-pingpong-bank'), s);
+    expect(d.leichter.map((k) => k.id)).toEqual(['k1']);
+    expect(d.goals.map((x) => x.kid.id)).toEqual(['k1']);
+    expect(d.goals[0].variant).toBe('leichter');
   });
 });

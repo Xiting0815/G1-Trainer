@@ -1,5 +1,8 @@
 /* Bewertung der Kinder: 8 Bereiche (4 Technik + 4 Grundlagen), Verlauf und Anwesenheit */
-import type { RatingArea, Ratings, State } from '../state/types';
+import type { Goal, Kid, Plan, RatingArea, Ratings, State, Variant } from '../state/types';
+import { TECH_KEYS, type Exercise, type TechArea } from '../content';
+import { CALLS } from '../content/calls';
+import { planKidIds } from './plan';
 import { RATING_KEYS } from '../state/normalize';
 
 export interface AreaInfo { key: RatingArea; label: string; short: string; tech: boolean; scale: Record<1 | 3 | 5, string> }
@@ -85,4 +88,74 @@ export function attendanceInfo(s: State, kidId: string) {
 export function previousValue(hist: { date: string; ratings: Ratings }[], area: RatingArea, before: string): number | null {
   for (let i = hist.length - 1; i >= 0; i--) if (hist[i].date.slice(0, 10) < before.slice(0, 10) && hist[i].ratings[area] != null) return hist[i].ratings[area] as number;
   return null;
+}
+
+/* ---------- Förderziel, Varianten, Beobachtung ---------- */
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Schwächster bewerteter Technik-Bereich (Gleichstand: Reihenfolge TECH); exclude = Bereich überspringen */
+export function suggestGoal(kid: Kid, day = today(), exclude?: TechArea): Goal | null {
+  let best: TechArea | null = null, bv = 99;
+  for (const a of TECH_KEYS) {
+    const v = kid.ratings?.[a];
+    if (v == null || a === exclude) continue;
+    if (v < bv) { bv = v; best = a; }
+  }
+  return best ? { area: best, call: CALLS[best][0], since: day, status: 'offen' } : null;
+}
+export const openGoal = (k: Kid) => (k.goal && k.goal.status === 'offen' ? k.goal : null);
+
+export const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
+export function variantFor(kid: Kid, ex: Exercise, plan: Plan): Variant {
+  const o = plan.variantOverride?.[kid.id]?.[ex.id];
+  if (o) return o;
+  const v = kid.ratings?.[ex.tech[0]];
+  return v == null ? 'normal' : v <= 2 ? 'leichter' : v >= 4 ? 'schwerer' : 'normal';
+}
+export const nextVariant = (v: Variant): Variant => VARIANTS[(VARIANTS.indexOf(v) + 1) % 3];
+
+/** Beobachtung zum Förderziel; pro Kind und Training zählt die letzte */
+export function observe(s: State, kidId: string, planId: string, ok: boolean, now: string): boolean {
+  const k = s.kids.find((x) => x.id === kidId);
+  if (!k) return false;
+  k.goalObs = k.goalObs.filter((o) => o.planId !== planId);
+  k.goalObs.push({ date: now, planId, ok });
+  return true;
+}
+export function goalObsSince(kid: Kid) {
+  const g = openGoal(kid);
+  return g ? kid.goalObs.filter((o) => o.date.slice(0, 10) >= g.since) : [];
+}
+export function goalReachedHint(kid: Kid): boolean {
+  return new Set(goalObsSince(kid).filter((o) => o.ok).map((o) => o.planId)).size >= 3;
+}
+
+/** 3 Gruppen: gleiche Ziel-Bereiche zusammen, Größen unterscheiden sich um ≤ 1 */
+export function groupsByGoal(attendees: string[], s: State): string[][] {
+  const kids = attendees.map((id) => s.kids.find((k) => k.id === id)).filter((k): k is Kid => !!k);
+  const buckets = new Map<string, string[]>();
+  kids.forEach((k) => { const a = openGoal(k)?.area ?? ''; buckets.set(a, [...(buckets.get(a) || []), k.id]); });
+  const order = [...buckets.entries()].filter(([a]) => a).sort((x, y) => y[1].length - x[1].length).flatMap(([, ids]) => ids).concat(buckets.get('') || []);
+  const n = order.length, sizes = [0, 1, 2].map((i) => Math.floor(n / 3) + (i < n % 3 ? 1 : 0));
+  const out: string[][] = [[], [], []];
+  let g = 0;
+  order.forEach((id) => { while (out[g].length >= sizes[g]) g++; out[g].push(id); });
+  return out;
+}
+
+export interface HintsData { leichter: Kid[]; schwerer: Kid[]; goals: { kid: Kid; call: string; variant: Variant }[] }
+/** Wer macht welche Variante, wer hat ein passendes Förderziel */
+export function hintsData(plan: Plan, ex: Exercise, s: State, kidIds?: string[]): HintsData {
+  const ids = kidIds ?? planKidIds(plan, s);
+  const kids = s.kids.filter((k) => k.active && ids.includes(k.id));
+  const out: HintsData = { leichter: [], schwerer: [], goals: [] };
+  kids.forEach((k) => {
+    const v = variantFor(k, ex, plan);
+    if (v === 'leichter') out.leichter.push(k);
+    if (v === 'schwerer') out.schwerer.push(k);
+    const g = openGoal(k);
+    if (g && ex.tech.includes(g.area)) out.goals.push({ kid: k, call: g.call, variant: v });
+  });
+  return out;
 }

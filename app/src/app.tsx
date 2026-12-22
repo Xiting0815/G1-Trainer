@@ -11,6 +11,7 @@ import { ExerciseDetail, Library } from './features/exercises/Library';
 import { KidList } from './features/kids/KidList';
 import { KidProfile } from './features/kids/KidProfile';
 import { KidForm } from './features/kids/KidForm';
+import { Finish } from './features/plan/Finish';
 
 function Placeholder({ title }: { title: string }) {
   return <><PageHead title={title} /><Empty icon="info" title="Kommt gleich" /></>;
@@ -24,6 +25,7 @@ function Page() {
   if (tab === 'planen' || r.tab === 'planen') {
     if (a === 'neu') return <PlanNew />;
     if (a === 'uebungen') return r.path[2] ? <ExerciseDetail id={r.path[2]} /> : <Library />;
+    if (a && r.path[2] === 'abschluss') return <Finish id={a} />;
     if (a && a !== 'uebungen') return <PlanView id={a} />;
     if (!a) return <PlanList />;
   }
