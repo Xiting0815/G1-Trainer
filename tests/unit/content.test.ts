@@ -68,4 +68,13 @@ describe('Skizzen-Pakete', () => {
       expect(validateSketch(e!.sketch), id).toEqual([]);
     }
   });
+  const PAKET2 = ['h-riese-rumpelbumm', 'v-bienenstock', 'h-flipper-bande', 'h-koenig-der-halle', 'x-linien-duell', 'x-baerenjagd', 'f-zwei-gegen-zwei',
+    'd-slalom-schuss', 'd-farben-tor', 'd-fussball-golf', 'd-wm-turnier', 'd-wettlauf-duell', 'd-dribbeltore-3gegen3', 'd-linienfussball', 'd-torschuss-kanone'];
+  it('Paket 2: diese 15 IDs haben gültige sketch', () => {
+    for (const id of PAKET2) {
+      const e = EXERCISES.find((x) => x.id === id);
+      expect(e?.sketch, id).toBeTruthy();
+      expect(validateSketch(e!.sketch), id).toEqual([]);
+    }
+  });
 });
