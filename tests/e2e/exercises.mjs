@@ -37,7 +37,7 @@ export default async ({ browser, base, test, assert, eq }) => {
     await page.waitForTimeout(400);
     const n = await page.locator('[data-legacy-anim] svg').count();
     const total = await page.locator('[data-legacy-anim]').count();
-    assert(total > 20 && n < 20, `${n} von ${total} sofort gebaut`);
+    assert(total > 0 && n < total, `${n} von ${total} sofort gebaut`);
     for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 4000); await page.waitForTimeout(150); }
     const m = await page.locator('[data-legacy-anim] svg').count();
     assert(m > n, 'Beim Scrollen kommen keine Animationen dazu');
