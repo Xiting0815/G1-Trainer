@@ -19,7 +19,7 @@ const P: Record<string, string> = {
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
   alert: 'M12 4 2.5 20h19zM12 10v4M12 17h.01',
   field: 'M3 5h18v14H3zM12 5v14M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', arrow: 'M5 19 19 5M10 5h9v9', zone: 'M4 4h16v16H4z',
+  pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', arrow: 'M5 19 19 5M10 5h9v9', zone: 'M4 4h16v16H4z', move: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
   eraser: 'M8 20h12M5.5 14.5 14 6l5 5-8.5 8.5H8z', undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',

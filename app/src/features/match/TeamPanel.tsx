@@ -30,6 +30,7 @@ export function TeamPanel({ lm, md, ti, kids, now, onGoal, onSwap, big }: {
     <section class={'team-panel' + (big ? ' big' : '')} data-team-panel={ti}>
       <div class="tp-head">
         <div class="grow"><div class="label">{md.teams[ti]?.name}</div><div class="tp-score num soft" data-score>{t.goalsUs}:{t.goalsThem}</div></div>
+        <a class="icon-btn" href={`#/spiele/taktik/neu?md=${md.id}&team=${ti}`} aria-label={'Taktiktafel ' + (md.teams[ti]?.name || '')} data-taktik><Icon name="field" /></a>
         <div class="tp-field" data-field={t.field}><span class="label">Feld</span><b class="num">{t.field}</b></div>
       </div>
       <div class="tp-row" aria-label="Auf dem Feld">{t.onField.map((id) => <Person id={id} on />)}</div>

@@ -377,3 +377,49 @@ textarea.input { min-height: 90px; resize: vertical; }
 .ch-kid.cur { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
 .ch-kid svg { width: 18px; height: 18px; color: var(--accent); }
 .badge-row { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+
+/* Taktiktafel */
+:root, :root[data-theme='dark'] { --b-accent: #e9ff70; --b-white: #ffffff; --b-red: #ff7a6b; }
+:root[data-theme='light'] { --b-accent: #3d5a00; --b-white: #15171a; --b-red: #c8322a; }
+.board-page { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: grid; grid-template-rows: auto 1fr; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px calc(env(safe-area-inset-bottom, 0px) + 8px); gap: 8px; }
+.board-page.show { grid-template-rows: 1fr; padding: 4px; }
+.board-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.board-name { width: 180px; min-height: 44px; }
+.bt-group { display: flex; gap: 4px; padding: 3px; background: var(--card); border-radius: 14px; }
+.bt { min-width: 44px; height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font: 600 15px var(--fb); cursor: pointer; }
+.bt svg { width: 20px; height: 20px; }
+.bt.on { background: var(--ink); color: var(--bg); }
+.bt:disabled { opacity: .35; cursor: default; }
+.bt.sw i { width: 20px; height: 20px; border-radius: 10px; display: block; border: 2px solid var(--line); }
+.bt.sw-accent i { background: var(--b-accent); } .bt.sw-white i { background: var(--b-white); } .bt.sw-red i { background: var(--b-red); }
+.bt.sw.on { background: var(--card2); box-shadow: inset 0 0 0 2px var(--ink); }
+.board-stage { min-height: 0; display: grid; place-items: center; }
+.board-svg { width: 100%; height: 100%; max-height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; display: block; }
+.board-exit { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 10px; z-index: 31; width: 48px; height: 48px; border-radius: 24px; border: 0; background: var(--card); color: var(--ink); display: grid; place-items: center; }
+.board-exit svg { width: 22px; height: 22px; }
+.bf-grass { fill: var(--field); }
+.bf-line { stroke: var(--field-line); stroke-width: .5; fill: none; }
+.bf-dash { stroke-dasharray: 1.6 1.6; }
+.bf-dot { fill: var(--field-line); }
+.bf-goal { fill: none; stroke: var(--ink); stroke-width: .7; }
+.tok { cursor: grab; }
+.tool-pen .tok, .tool-arrow .tok, .tool-zone .tok, .tool-erase .tok { pointer-events: none; }
+.tok-hit { fill: transparent; }
+.tok-ring { fill: var(--ink); }
+.tok-ring.off { fill: var(--soft); }
+.tok-kid { fill: var(--card2); }
+.tok-ini { font: 700 3.4px var(--fh); fill: var(--ink); }
+.tok-name { font: 600 3.2px var(--fb); fill: var(--ink); paint-order: stroke; stroke: var(--field); stroke-width: .8px; }
+.tok-opp { fill: var(--b-red); stroke: var(--bg); stroke-width: .5; }
+.tok-ball { fill: #fff; stroke: #15171a; stroke-width: .5; }
+.st { fill: none; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.st-accent { stroke: var(--b-accent); } .st-white { stroke: var(--b-white); } .st-red { stroke: var(--b-red); }
+.st-zone { stroke-width: .5; }
+.st-zone.st-accent { fill: color-mix(in srgb, var(--b-accent) 22%, transparent); } .st-zone.st-white { fill: color-mix(in srgb, var(--b-white) 18%, transparent); } .st-zone.st-red { fill: color-mix(in srgb, var(--b-red) 22%, transparent); }
+.st-head.st-accent { fill: var(--b-accent); stroke: none; } .st-head.st-white { fill: var(--b-white); stroke: none; } .st-head.st-red { fill: var(--b-red); stroke: none; }
+.st-hit { stroke: transparent; stroke-width: 5; fill: transparent; }
+.st-erasable { cursor: pointer; }
+.tp-head .icon-btn { margin-left: auto; }
+.icon-btn { width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--soft); display: inline-grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover { color: var(--ink); background: var(--card2); }

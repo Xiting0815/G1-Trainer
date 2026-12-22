@@ -15,6 +15,7 @@ import { Finish } from './features/plan/Finish';
 import { MatchList } from './features/match/MatchList';
 import { Season } from './features/season/Season';
 import { ChallengeList, ChallengeRecord } from './features/challenges/Challenges';
+import { BoardEditor, BoardList } from './features/board/Board';
 import { MatchForm } from './features/match/MatchForm';
 import { MatchView } from './features/match/MatchView';
 import { MatchLive } from './features/match/MatchLive';
@@ -46,6 +47,7 @@ function Page() {
   if (r.tab === 'spiele') {
     if (!a) return <MatchList />;
     if (a === 'neu') return <MatchForm />;
+    if (a === 'taktik') return r.path[2] ? <BoardEditor id={r.path[2]} /> : <BoardList />;
     if (r.path[2] === 'live') return <MatchLive id={a} />;
     if (r.path[2] === 'auswertung') return <MatchSummary id={a} />;
     return r.path[2] === 'bearbeiten' ? <MatchForm id={a} /> : <MatchView id={a} />;

@@ -26,6 +26,7 @@ export function MatchList() {
       <PageHead title="Spiele"><Button variant="primary" icon="plus" href="#/spiele/neu" data-new-match>Spieltag</Button></PageHead>
       {s.liveMatch && <Card href={`#/spiele/${s.liveMatch.matchdayId}/live`} data-live-card><div class="row nowrap"><span class="live-dot" /><b class="grow">Spieltag läuft – Runde {s.liveMatch.round}</b><Icon name="right" /></div></Card>}
       {!s.matchdays.length && <Empty icon="spiele" title="Noch kein Spieltag" text="Lege das nächste Spielfest an: Mannschaften, Checkliste und Nachricht an die Eltern."><Button variant="primary" icon="plus" href="#/spiele/neu">Spieltag anlegen</Button></Empty>}
+      <a class="card card-link row between" href="#/spiele/taktik" data-board-link><span><b>Taktiktafel</b><span class="soft small db">Funino-Feld mit Kinderfotos, zum Zeigen auf dem Tablet</span></span><Icon name="right" /></a>
       {up.length > 0 && <section class="stack"><h3 class="label">Kommend</h3>{up.map((m) => <Row md={m} />)}</section>}
       {old.length > 0 && <details class="card flat"><summary class="summary">Vergangen ({old.length})</summary><div class="stack" style={{ marginTop: '10px' }}>{old.map((m) => <Row md={m} />)}</div></details>}
     </div>
