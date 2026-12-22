@@ -1,0 +1,30 @@
+{
+  "tech": {
+    "d-ampel-dribbling": ["dribbling", "annahme"], "d-tunnel-fangen": ["ueberblick"], "d-autofahrt-stadt": ["dribbling", "ueberblick"],
+    "d-huetchentore-sammeln": ["dribbling", "ueberblick"], "d-baelle-klauer": ["dribbling"], "d-eichhoernchen": ["dribbling", "ueberblick"],
+    "d-torschuss-kanone": ["schuss"], "d-slalom-schuss": ["dribbling", "schuss"], "d-wettlauf-duell": ["schuss"],
+    "d-huetchen-kegeln": ["schuss"], "d-fussball-golf": ["schuss"], "d-farben-tor": ["schuss", "ueberblick"],
+    "d-2gegen2-minitore": ["schuss", "ueberblick"], "d-wm-turnier": ["schuss", "ueberblick"], "d-dribbeltore-3gegen3": ["dribbling", "ueberblick"],
+    "d-linienfussball": ["dribbling"], "x-eltern-tunnel": ["schuss", "dribbling"], "x-linien-duell": ["dribbling"],
+    "x-baerenjagd": ["dribbling", "ueberblick"], "x-ball-zoo": ["dribbling", "annahme"], "x-abenteuerspielplatz": ["dribbling"],
+    "x-rollender-riese": ["schuss"], "x-trick-des-tages": ["dribbling"], "x-ball-massage": ["annahme"],
+    "f-vier-garagen": ["ueberblick", "dribbling"], "f-offenes-tor": ["ueberblick", "dribbling"], "f-zwei-gegen-zwei": ["ueberblick", "annahme"],
+    "f-zauberzone": ["schuss", "ueberblick"], "f-eindribbeln": ["dribbling"], "f-tor-wechsel-neustart": ["ueberblick"],
+    "f-funino-3gegen3": ["ueberblick", "schuss"], "f-funino-festival": ["ueberblick"], "f-funino-joker": ["ueberblick", "annahme"],
+    "h-ballzauberer": ["dribbling", "annahme"], "h-feuer-wasser-blitz": ["ueberblick"], "h-haifischbecken": ["ueberblick"],
+    "h-farben-tankstelle": ["dribbling", "ueberblick"], "h-fuchsschwanz-jagd": ["dribbling"], "h-linien-stadt": ["dribbling", "ueberblick"],
+    "h-garage-einparken": ["dribbling", "annahme"], "h-wand-pingpong": ["annahme", "schuss"], "h-dschungel-expedition": ["dribbling"],
+    "h-ball-abenteuerpfad": ["dribbling", "schuss"], "h-flipper-bande": ["annahme"], "h-kegelbahn": ["schuss"],
+    "h-zirkus-bambini": ["dribbling"], "h-schatzkisten-tore": ["schuss", "dribbling"], "h-trollbruecke": ["dribbling"],
+    "h-tore-express": ["dribbling", "ueberblick"], "h-schatzraeuber": ["dribbling", "ueberblick"], "h-koenig-der-halle": ["dribbling"],
+    "h-ritterduell": ["dribbling", "schuss"], "h-champions-league": ["schuss", "ueberblick"], "h-bankmauer-bumm": ["schuss"],
+    "h-fliegender-teppich": ["dribbling"], "h-riese-rumpelbumm": ["schuss"],
+    "v-zimmer-aufraeumen": ["ueberblick", "schuss"], "v-zimmer-aufraeumen-draussen": ["ueberblick", "schuss"], "v-vier-ecken": ["ueberblick"],
+    "v-leuchttuerme": ["ueberblick"], "v-bienenstock": ["ueberblick", "dribbling"], "v-zonen-funino": ["ueberblick"],
+    "v-breit-mach-funino": ["ueberblick"], "v-haufen-pfiff": ["ueberblick"], "v-drei-strassen": ["ueberblick"]
+  },
+  "setupMin": {
+    "x-abenteuerspielplatz": 7, "h-dschungel-expedition": 8, "h-ball-abenteuerpfad": 8, "h-zirkus-bambini": 7,
+    "h-feuer-wasser-blitz": 3, "h-haifischbecken": 3, "h-fliegender-teppich": 3, "h-bankmauer-bumm": 3, "h-flipper-bande": 3, "h-kegelbahn": 3
+  }
+}
