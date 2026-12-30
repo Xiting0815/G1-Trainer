@@ -1,11 +1,13 @@
 import { useState } from 'preact/hooks';
-import { ACTIVE, byId, TECH, type TechArea } from '../../content';
+import { ACTIVE, byId, DRILL_AREAS, TECH, type DrillArea, type TechArea } from '../../content';
+import { drillById, DRILLS } from '../../content/drills';
+import { DrillDetail, DrillList } from '../drills/Einzel';
 import { Button, Chip, Empty, PageHead, Segmented } from '../../ui/components';
 import { state } from '../../state/store';
 import { ExerciseCard, FavButton, roleLabel } from './ExerciseCard';
 
 type Role = 'station' | 'lernen' | 'spiel';
-const ui = { tech: null as TechArea | null, venue: 'alle' as 'alle' | 'halle' | 'draussen', quick: false, role: null as Role | null, fav: false, q: '' };
+const ui = { drill: null as DrillArea | null, tech: null as TechArea | null, venue: 'alle' as 'alle' | 'halle' | 'draussen', quick: false, role: null as Role | null, fav: false, q: '' };
 
 export function Library() {
   const [f, setF] = useState({ ...ui });
@@ -22,6 +24,9 @@ export function Library() {
   return (
     <div class="stack-l">
       <PageHead label="Planen" title="Übungen"><Button variant="ghost" icon="left" href="#/planen">Zurück</Button></PageHead>
+      <Segmented label="Art" value={f.drill || 'gruppe'} onChange={(v) => set({ drill: v === 'gruppe' ? null : v })} options={[{ value: 'gruppe' as 'gruppe' | DrillArea, label: 'Gruppe' }, ...DRILL_AREAS.map((a) => ({ value: a.key as 'gruppe' | DrillArea, label: a.label }))]} />
+      {f.drill && <><div class="soft small">{DRILLS.filter((d) => d.area === f.drill).length} Einzelübungen</div><DrillList area={f.drill} /></>}
+      {!f.drill && <>
       <input class="input" type="search" placeholder="Übung suchen" value={f.q} onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
       <div class="stack">
         <div class="chips">{TECH.map((t) => <Chip active={f.tech === t.key} data-filter-tech={t.key} onClick={() => set({ tech: f.tech === t.key ? null : t.key })}>{t.short}</Chip>)}</div>
@@ -34,11 +39,13 @@ export function Library() {
       </div>
       <div class="soft small">{list.length} Übungen</div>
       {list.length ? <div class="ex-list">{list.map((ex) => <ExerciseCard exercise={ex} compact />)}</div> : <Empty icon="info" title="Keine Übung passt" text="Filter lockern." />}
+      </>}
     </div>
   );
 }
 
 export function ExerciseDetail({ id }: { id: string }) {
+  if (drillById(id)) return <DrillDetail id={id} />;
   const ex = byId(id);
   if (!ex) return <><PageHead title="Übung" /><Empty icon="alert" title="Übung nicht gefunden"><Button href="#/planen/uebungen">Zur Übersicht</Button></Empty></>;
   return (

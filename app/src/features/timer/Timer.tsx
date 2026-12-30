@@ -13,6 +13,7 @@ import { state, update, uid } from '../../state/store';
 import { navigate } from '../../router';
 import { Attendance } from '../plan/Attendance';
 import { finishTraining } from './start';
+import { EinzelTimer } from '../drills/Einzel';
 import { KidHints } from './KidHints';
 import type { Block, LiveTimer, Plan, State } from '../../state/types';
 
@@ -41,6 +42,7 @@ function BlockBody({ p, b, s }: { p: Plan; b: Block; s: State }) {
       </div>
     );
   }
+  if (b.type === 'einzel') return <EinzelTimer plan={p} s={s} />;
   if (b.type === 'station' && p.stations) {
     const groups = planGroups(p, s);
     return (

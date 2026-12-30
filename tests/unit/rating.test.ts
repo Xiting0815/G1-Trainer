@@ -117,4 +117,11 @@ describe('planGoals: Förderziele im Trainingsplan', () => {
     expect(names(planGoals(p({ stations: [], funinoLearn: 't-pingpong-bank' }), s))).toEqual({ hit: ['a'], miss: [] });
     expect(names(planGoals(p({ stations: [], funinoPlay: 't-pingpong-bank' }), s))).toEqual({ hit: ['a'], miss: [] });
   });
+  it('Einzeltraining: Kinder mit diesem Ziel gelten als versorgt, andere nicht', () => {
+    const s = st([kid('a', { goal: g('ballgefuehl') }), kid('b', { goal: g('koordination') }), kid('c', { goal: g(fits) })]);
+    const pl = p({ einzel: { area: 'ballgefuehl', stage: {}, picks: { 1: [], 2: [], 3: [] } }, stations: [] });
+    const r = planGoals(pl, s);
+    expect(r.einzel.map((k) => k.id)).toEqual(['a']);
+    expect(r.missing.map((k) => k.id)).toEqual(['b', 'c']);
+  });
 });

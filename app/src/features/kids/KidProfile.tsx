@@ -11,6 +11,7 @@ import { Button, Empty, PageHead } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { KidAvatar, resizePhoto } from './KidAvatar';
 import { RateDots, SCALE_HINT } from './RateSheet';
+import { KidDrills } from '../drills/Einzel';
 import { GoalCard } from './GoalCard';
 
 /** Netz-Diagramm der 8 Bereiche */
@@ -82,6 +83,7 @@ export function KidProfile({ id }: { id: string }) {
         {att.missedInRow >= 2 && <span class="warn-text">{att.missedInRow}× in Folge gefehlt</span>}
       </div>
       <GoalCard kid={kid} />
+      <KidDrills kid={kid} key={kid.id} />
       <KidBadges kid={kid} badges={kidBadges(state.value, kid.id)} />
       <section class="card stack">
         <div class="row"><h2 class="grow">Bewertung</h2><span class="soft small">{kid.updatedAt ? 'Stand ' + new Date(kid.updatedAt).toLocaleDateString('de-DE') : 'noch offen'}</span></div>

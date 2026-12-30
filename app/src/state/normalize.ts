@@ -1,8 +1,9 @@
 /* Normalisierung aller geladenen/importierten Daten (Port von js/store.js, erweitert für v3).
  * Schutz gegen kaputte oder präparierte Dateien: Längen begrenzt, IDs bereinigt, nur bekannte Werte. */
-import { MAT_KEYS, TECH_KEYS } from '../content';
+import { GOAL_KEYS, isDrillArea, MAT_KEYS, TECH_KEYS } from '../content';
+import { drillById } from '../content/drills';
 import { defaultSeason, normSeason } from '../logic/season';
-import type { Block, BlockType, Goal, Kid, LiveTimer, Plan, RatingArea, Ratings, Settings, State, TechArea, Variant } from './types';
+import type { Block, BlockType, Einzel, Goal, GoalArea, Stage, Kid, LiveTimer, Plan, RatingArea, Ratings, Settings, State, Variant } from './types';
 
 export const BASE_AREAS = ['ballgefuehl', 'koordination', 'laufen', 'sozial'] as const;
 export const RATING_KEYS: RatingArea[] = [...TECH_KEYS, ...BASE_AREAS];
@@ -30,8 +31,8 @@ export function normRatings(r: unknown): Ratings | null {
 
 export function normGoal(g: unknown): Goal | null {
   const o = obj(g);
-  if (!TECH_KEYS.includes(o.area)) return null;
-  const goal: Goal = { area: o.area as TechArea, call: cleanLabel(o.call, 120), since: isoOrNull(o.since) || new Date().toISOString(), status: o.status === 'erreicht' ? 'erreicht' : 'offen' };
+  if (!GOAL_KEYS.includes(o.area)) return null;
+  const goal: Goal = { area: o.area as GoalArea, call: cleanLabel(o.call, 120), since: isoOrNull(o.since) || new Date().toISOString(), status: o.status === 'erreicht' ? 'erreicht' : 'offen' };
   const r = isoOrNull(o.reachedAt);
   if (r) goal.reachedAt = r;
   return goal;
@@ -64,7 +65,7 @@ export function normKid(k: unknown): Kid | null {
   return kid;
 }
 
-const BLOCK_TYPES: BlockType[] = ['ritual', 'ex', 'station', 'pause', 'final', 'single', 'funino-learn', 'funino-play'];
+const BLOCK_TYPES: BlockType[] = ['ritual', 'ex', 'station', 'pause', 'final', 'single', 'einzel', 'funino-learn', 'funino-play'];
 export function normBlock(b: unknown): Block | null {
   const o = obj(b);
   if (!BLOCK_TYPES.includes(o.type)) return null;
@@ -77,6 +78,15 @@ export function normBlock(b: unknown): Block | null {
     round: int(o.round, 1, 3),
     exerciseId: idOrNull(o.exerciseId),
   };
+}
+
+export function normEinzel(e: unknown): Einzel | null {
+  const o = obj(e);
+  if (!isDrillArea(o.area)) return null;
+  const area = o.area, picks = {} as Einzel['picks'], stage: Einzel['stage'] = {};
+  ([1, 2, 3] as Stage[]).forEach((n) => { picks[n] = (ids(obj(o.picks)[n]) || []).filter((id) => { const d = drillById(id); return !!d && d.area === area && d.stage === n; }).slice(0, 4); });
+  Object.entries(obj(o.stage)).slice(0, 100).forEach(([k, v]) => { const id = idOrNull(k), n = int(v, 1, 3); if (id && n) stage[id] = n as Stage; });
+  return { area, stage, picks };
 }
 
 const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
@@ -117,6 +127,9 @@ export function normPlan(p: unknown): Plan | null {
   };
   if (o.withG2) plan.withG2 = true;
   if (o.legacy) plan.legacy = true;
+  const einzel = normEinzel(o.einzel);
+  if (einzel && blocks.some((b) => b.type === 'einzel')) plan.einzel = einzel;
+  else plan.blocks = blocks.filter((b) => b.type !== 'einzel');
   (['mode', 'stations', 'material'] as const).forEach((k) => plan[k] === undefined && delete plan[k]);
   return plan;
 }

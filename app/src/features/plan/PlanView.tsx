@@ -1,4 +1,4 @@
-import { byId, techLabel, matLabel, type Exercise } from '../../content';
+import { byId, goalLabel, techLabel, matLabel, type Exercise } from '../../content';
 import { CHANT_START, CHANT_END } from '../../content/rituals';
 import { Button, Card, Chip, Empty, PageHead } from '../../ui/components';
 import { Icon } from '../../ui/icons';
@@ -10,6 +10,7 @@ import { navigate } from '../../router';
 import { startTraining } from '../timer/start';
 import { Attendance, Groups } from './Attendance';
 import { PackList } from './MaterialList';
+import { EinzelPlan } from '../drills/Einzel';
 import { FOCUS_OPTIONS } from './PlanNew';
 import type { Kid, Plan, State } from '../../state/types';
 
@@ -84,6 +85,8 @@ export function PlanView({ id }: { id: string }) {
         </ol>
       </section>
 
+      <EinzelPlan plan={p} s={s} editable={editable} fit={goals?.einzel} />
+
       {p.stations ? (solo ? (
         <div class="stack">
           <ExerciseRow {...row(p.stations[0])} role="Station · alle zusammen" onSwap={editable ? () => editPlan(id, (x, st) => swapStation(x, 0, st)) : undefined} swapAttr={{ 'data-swap-station': '0' }} />
@@ -99,7 +102,7 @@ export function PlanView({ id }: { id: string }) {
         <div class="stack">{p.blocks.filter((b) => b.exerciseId).map((b) => <ExerciseRow {...row(b.exerciseId)} role={b.label} />)}</div>
       )}
 
-      {goals && goals.missing.length > 0 && <Card flat data-goal-missing><p class="small">Ohne passende Übung: {goals.missing.map((k) => `${firstName(k)} (${techLabel(openGoal(k)!.area)})`).join(', ')}</p></Card>}
+      {goals && goals.missing.length > 0 && <Card flat data-goal-missing><p class="small">Ohne passende Übung: {goals.missing.map((k) => `${firstName(k)} (${goalLabel(openGoal(k)!.area)})`).join(', ')}</p></Card>}
 
       {editable && <Attendance plan={p} s={s} />}
       {editable && !solo && p.stations && <Groups plan={p} s={s} />}

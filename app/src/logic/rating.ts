@@ -1,6 +1,6 @@
 /* Bewertung der Kinder: 8 Bereiche (4 Technik + 4 Grundlagen), Verlauf und Anwesenheit */
 import type { Goal, Kid, Plan, RatingArea, Ratings, State, Variant } from '../state/types';
-import { byId, TECH_KEYS, type Exercise, type TechArea } from '../content';
+import { byId, GOAL_KEYS, isDrillArea, type Exercise, type GoalArea } from '../content';
 import { CALLS } from '../content/calls';
 import { usedIds } from './generator';
 import { planKidIds } from './plan';
@@ -95,10 +95,10 @@ export function previousValue(hist: { date: string; ratings: Ratings }[], area: 
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** Schwächster bewerteter Technik-Bereich (Gleichstand: Reihenfolge TECH); exclude = Bereich überspringen */
-export function suggestGoal(kid: Kid, day = today(), exclude?: TechArea): Goal | null {
-  let best: TechArea | null = null, bv = 99;
-  for (const a of TECH_KEYS) {
+/** Schwächster bewerteter Ziel-Bereich (Gleichstand: Reihenfolge GOAL_AREAS, Technik zuerst); exclude = Bereich überspringen */
+export function suggestGoal(kid: Kid, day = today(), exclude?: GoalArea): Goal | null {
+  let best: GoalArea | null = null, bv = 99;
+  for (const a of GOAL_KEYS) {
     const v = kid.ratings?.[a];
     if (v == null || a === exclude) continue;
     if (v < bv) { bv = v; best = a; }
@@ -107,17 +107,15 @@ export function suggestGoal(kid: Kid, day = today(), exclude?: TechArea): Goal |
 }
 export const openGoal = (k: Kid) => (k.goal && k.goal.status === 'offen' ? k.goal : null);
 
-/** Fördert diese Übung den Bereich des Ziels? Einzige Stelle für diese Regel (Timer und Trainingsplan) */
-export const goalFits = (area: Goal['area'], ex: Exercise) => ex.tech.includes(area);
-
-/** Trainingsplan: je Übung die Kinder mit passendem Förderziel, dazu die Kinder ohne passende Übung */
-export function planGoals(plan: Plan, s: State): { byExercise: Map<string, Kid[]>; missing: Kid[] } {
+/** Trainingsplan: Kinder mit passendem Förderziel je Übung und im Einzeltraining, dazu die ohne passende Übung */
+export function planGoals(plan: Plan, s: State): { byExercise: Map<string, Kid[]>; einzel: Kid[]; missing: Kid[] } {
   const ids = new Set(planKidIds(plan, s));
   const kids = s.kids.filter((k) => ids.has(k.id) && k.active && openGoal(k));
   const byExercise = new Map<string, Kid[]>();
   usedIds(plan).forEach((id) => { const ex = byId(id); if (ex) byExercise.set(id, kids.filter((k) => goalFits(openGoal(k)!.area, ex))); });
-  const covered = new Set([...byExercise.values()].flat());
-  return { byExercise, missing: kids.filter((k) => !covered.has(k)) };
+  const einzel = kids.filter((k) => openGoal(k)!.area === plan.einzel?.area);
+  const covered = new Set([...byExercise.values(), einzel].flat());
+  return { byExercise, einzel, missing: kids.filter((k) => !covered.has(k)) };
 }
 
 export const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
@@ -156,6 +154,24 @@ export function groupsByGoal(attendees: string[], s: State): string[][] {
   let g = 0;
   order.forEach((id) => { while (out[g].length >= sizes[g]) g++; out[g].push(id); });
   return out;
+}
+
+/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl und Koordination über focus */
+export const goalFits = (area: GoalArea, ex: Exercise) => (ex.tech as string[]).includes(area) || (isDrillArea(area) && ex.focus.includes(area));
+
+/** 3× klappt bei einem Ziel mit Einzeltraining: Note um 1 erhöhen, damit rückt das Kind in die nächste Stufe. Zählung beginnt neu */
+export function canLevelUp(kid: Kid): boolean {
+  const g = openGoal(kid);
+  return !!g && isDrillArea(g.area) && goalReachedHint(kid) && (kid.ratings?.[g.area] ?? 1) < 5;
+}
+export function levelUp(s: State, kidId: string, now: string): boolean {
+  const k = s.kids.find((x) => x.id === kidId);
+  if (!k || !canLevelUp(k)) return false;
+  const g = k.goal!;
+  setRatings(s, kidId, { ...k.ratings, [g.area]: (k.ratings?.[g.area] ?? 1) + 1 }, now);
+  k.goalObs = k.goalObs.filter((o) => o.date.slice(0, 10) < g.since.slice(0, 10));
+  k.goal = { ...g, since: now.slice(0, 10) };
+  return true;
 }
 
 export interface HintsData { leichter: Kid[]; schwerer: Kid[]; goals: { kid: Kid; call: string; variant: Variant }[] }

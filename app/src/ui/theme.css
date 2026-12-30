@@ -430,3 +430,26 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* Update-Hinweis */
 .update-banner { border: 1px solid var(--accent); margin-bottom: 16px; }
 .update-banner ul { margin: 0; }
+
+/* Einzeltraining */
+.drill { margin: 0; display: grid; gap: 10px; }
+.dr-stage { position: relative; background: var(--field); border-radius: var(--r); overflow: hidden; }
+.dr-svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+.dr-foot { fill: #fff; font: 800 7.6px var(--fh); text-anchor: middle; dominant-baseline: central; }
+.dr-touch { fill: #e9ff70; stroke: #0e1512; stroke-width: 1; }
+.dr-ghost { fill: none; stroke: var(--sk-ink); stroke-width: 1; stroke-dasharray: 3 2.4; opacity: .6; }
+.dr-trail line { stroke: #e9ff70; stroke-width: 2.6; }
+.dr-trail path { fill: #e9ff70; stroke: #0e1512; stroke-width: .6; }
+.dr-line { stroke: var(--sk-ink); stroke-width: 2.4; stroke-linecap: round; }
+.dr-row { stroke: var(--sk-line); stroke-width: .8; }
+.dr-ctrl { position: absolute; right: 10px; top: 10px; display: flex; gap: 8px; }
+.dr-ctrl button { min-width: 44px; height: 44px; padding: 0 12px; display: grid; place-items: center; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
+.dr-ctrl svg { width: 20px; height: 20px; fill: currentColor; }
+.dr-slow[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.dr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.dr-steps button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-align: left; border: 1px solid var(--line); border-radius: var(--r-s); background: transparent; color: var(--soft); font-size: 16px; cursor: pointer; }
+.dr-steps button.on { color: var(--ink); background: var(--card2); border-color: var(--accent); }
+.dr-steps button b { font-family: var(--fh); width: 18px; }
+.dr-card { display: flex; align-items: center; gap: 12px; }
+.dr-card .dr-svg { width: 76px; height: 76px; flex: none; background: var(--field); border-radius: var(--r-s); }
+.ez-stage { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
