@@ -50,7 +50,7 @@ export function DrillView({ drill, autoplay = true }: { drill: Drill; autoplay?:
 
   useEffect(() => {
     const c = box.current!, s = st.current;
-    let raf = 0, live = true, seen = true, last = performance.now(), x0: number | null = null;
+    let raf = 0, live = true, seen = true, last = performance.now(), x0: number | null = null, lost = 0;
     const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; });
     io?.observe(c);
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { s.dirty = true; });
@@ -71,7 +71,11 @@ export function DrillView({ drill, autoplay = true }: { drill: Drill; autoplay?:
         if (!s.playing && !s.dirty) return;
         if (s.playing) s.ms = (s.ms + Math.min(100, dt) * (s.slow ? SLOW : SPEED)) % motionMs(m);
         if (!fit(c)) return;
-        try { api.draw(c, m, s.ms, { az: s.az, el: EL, whole: !!m.tall }); } catch { live = false; setFailed(true); return; }
+        let ok = false;
+        try { ok = api.draw(c, m, s.ms, { az: s.az, el: EL, whole: !!m.tall }); } catch { live = false; setFailed(true); return; }
+        // Grafik kurz weg (z. B. nach dem Wechsel in eine andere App): weiter versuchen, erst nach 2 s Bescheid geben
+        if (!ok) { s.dirty = true; lost ||= now; if (now - lost > 2000) setFailed(true); return; }
+        if (lost) { lost = 0; setFailed(false); }
         s.dirty = false;
         c.dataset.ms = String(Math.round(s.ms));
         const n = bodyAt(m, s.ms).key.step;

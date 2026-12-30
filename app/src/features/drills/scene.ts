@@ -178,9 +178,10 @@ function pose(w: NonNullable<typeof W>, m: Motion, b: Body, touch: Touch) {
 }
 
 export interface View { az: number; el: number; whole: boolean }
-/** Zeichnet die Übung in eine 2D-Leinwand (Größe in Pixeln steht schon fest) */
-export function draw(c: HTMLCanvasElement, m: Motion, ms: number, view: View, quality = 1) {
+/** false = Grafikspeicher gerade weg, später noch einmal versuchen. Zeichnet die Übung in eine 2D-Leinwand (Größe in Pixeln steht schon fest) */
+export function draw(c: HTMLCanvasElement, m: Motion, ms: number, view: View, quality = 1): boolean {
   W ||= build();
+  if (W.r.getContext().isContextLost()) return false;
   const { body: b, touch, travel } = bodyAt(m, ms);
   const w = W, h = Math.round(c.height * quality), ww = Math.round(c.width * quality);
   if (w.r.domElement.width !== ww || w.r.domElement.height !== h) w.r.setSize(ww, h, false);
@@ -192,4 +193,5 @@ export function draw(c: HTMLCanvasElement, m: Motion, ms: number, view: View, qu
   w.cam.position.copy(v(add(tgt, [Math.sin(A) * Math.cos(E) * dist, Math.cos(A) * Math.cos(E) * dist, Math.sin(E) * dist]))); w.cam.lookAt(v(tgt)); w.cam.updateProjectionMatrix();
   w.r.render(w.s, w.cam);
   c.getContext('2d')!.drawImage(w.r.domElement, 0, 0, c.width, c.height);
+  return true;
 }

@@ -4,8 +4,9 @@ import { IDBFactory } from 'fake-indexeddb';
 import { fakeStorage, PNG } from './helpers';
 import v1 from '../fixtures/v1-state.json';
 import { init, state, update } from '../../app/src/state/store';
-import { getPhoto, setPhoto, resetPhotoCache } from '../../app/src/state/photos';
-import { exportFull, exportKids, importFile, markExported, resetAll } from '../../app/src/state/backup';
+import { getPhoto, photosAvailable, setPhoto, resetPhotoCache } from '../../app/src/state/photos';
+import { exportFull, exportKids, importFile, markExported, requireBackup, resetAll, restoreBackup } from '../../app/src/state/backup';
+import { listBoardsRaw, replaceBoards, resetBoardStore } from '../../app/src/state/boards';
 
 beforeEach(() => { (globalThis as any).indexedDB = new IDBFactory(); resetPhotoCache(); });
 const kidsFile = (kids: any[]) => JSON.stringify({ type: 'g1-kinderliste', version: 2, kids });
@@ -48,6 +49,35 @@ describe('Sicherung und Import', () => {
     await expect(importFile(kidsFile([{ name: 'Neu Kind', year: 2020 }]))).rejects.toThrow(/Speichern/);
     await expect(resetAll()).rejects.toThrow(/Speichern/);
     expect(state.value.kids.map((k) => k.name)).toEqual(['Alt']);
+  });
+  it('Wiederherstellen bei vollem Speicher: Stand und Sicherung bleiben erhalten', async () => {
+    const f = fakeStorage(); await init();
+    const add = (n: string) => update((s) => { s.kids = [{ id: 'a', name: n, birthdate: '', year: 2020, ratings: null, note: '', active: true, eligible: true, history: [], notes: [], goal: null, goalObs: [] }]; });
+    add('Alt'); requireBackup(); add('Neu');
+    f.opts.failKey = (k) => k === 'g1trainer.v2';
+    expect(() => restoreBackup()).toThrow(/Speichern/);
+    expect(state.value.kids[0].name).toBe('Neu'); expect(f.mem['g1trainer.v2.bak']).toContain('Alt');
+    f.opts.failKey = undefined;
+    restoreBackup();
+    expect(state.value.kids[0].name).toBe('Alt'); expect(f.mem['g1trainer.v2.bak']).toContain('Neu');
+  });
+  it('Fotos und Vorlagen: Fehler beim Einspielen und Löschen werden gemeldet', async () => {
+    fakeStorage(); await init();
+    const file = JSON.stringify({ type: 'g1-backup', version: 3, kids: [], sessions: [], photos: { a1: PNG }, boards: [] });
+    expect(await importFile(file)).toMatchObject({ kind: 'full', photosFailed: 0, boardsFailed: false });
+    photosAvailable.value = false;
+    expect(await importFile(file)).toMatchObject({ photosFailed: 1 });
+    photosAvailable.value = true;
+    const orig = IDBObjectStore.prototype.clear;
+    IDBObjectStore.prototype.clear = () => { throw new Error('kaputt'); };
+    try { await expect(resetAll()).rejects.toThrow(/Fotos/); } finally { IDBObjectStore.prototype.clear = orig; }
+  });
+  it('Vorlagen werden in einem Zug ersetzt, bei einem Fehler bleiben die alten', async () => {
+    resetBoardStore();
+    expect(await replaceBoards([{ id: 'alt' }])).toBe(true);
+    expect(await replaceBoards([{ id: 'neu' }, { id: 'kaputt', f: () => 1 } as any])).toBe(false);
+    expect(await listBoardsRaw()).toEqual([{ id: 'alt' }]);
+    resetBoardStore();
   });
   it('Kinderliste-Import übernimmt die Passnummer und setzt inaktiv', async () => {
     fakeStorage(); await init();

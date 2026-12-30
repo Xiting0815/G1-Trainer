@@ -33,6 +33,7 @@ export function DataPage() {
     if (f.size > 25e6) { setMsg({ text: 'Datei ist zu groß (über 25 MB).', bad: true }); return; }
     run(async () => {
       const r = await importFile(await f.text());
+      if (r.kind === 'full' && (r.photosFailed || r.boardsFailed)) throw new Error('Sicherung eingespielt, aber nicht vollständig: ' + [r.photosFailed && `${r.photosFailed} ${r.photosFailed === 1 ? 'Foto fehlt' : 'Fotos fehlen'}`, r.boardsFailed && 'die Taktik-Vorlagen wurden nicht übernommen'].filter(Boolean).join(', ') + '. Vermutlich ist der Speicher voll.');
       if (r.kind === 'full') return 'Sicherung eingespielt. Der vorherige Stand liegt als Sicherung bereit.';
       const parts = [`${r.added} neu`, `${r.updated} aktualisiert`];
       if (r.skipped) parts.push(`${r.skipped} übersprungen (G2)`);

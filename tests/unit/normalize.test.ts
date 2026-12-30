@@ -54,7 +54,7 @@ describe('normState', () => {
 describe('Einzeltraining und Stimmung nach dem Laden', () => {
   it('füllt eine leere oder halbe Übungsauswahl auf', async () => {
     const { normEinzel } = await import('../../app/src/state/normalize');
-    const e = normEinzel({ area: 'ballgefuehl', stage: {}, picks: { 1: [], 2: ['bg-croqueta', 'gibt-es-nicht'] } })!;
+    const e = normEinzel({ area: 'ballgefuehl', stage: {}, picks: { 1: [], 2: ['bg-croqueta', 'bg-croqueta', 'gibt-es-nicht'] } })!;
     ([1, 2, 3] as const).forEach((n) => { expect(e.picks[n]).toHaveLength(2); expect(new Set(e.picks[n]).size).toBe(2); });
     expect(e.picks[2][0]).toBe('bg-croqueta');
   });

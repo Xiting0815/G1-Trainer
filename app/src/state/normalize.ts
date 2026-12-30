@@ -85,7 +85,7 @@ export function normEinzel(e: unknown): Einzel | null {
   if (!isDrillArea(o.area)) return null;
   const area = o.area, picks = {} as Einzel['picks'], stage: Einzel['stage'] = {};
   ([1, 2, 3] as Stage[]).forEach((n) => {
-    picks[n] = (ids(obj(o.picks)[n]) || []).filter((id) => { const d = drillById(id); return !!d && d.area === area && d.stage === n; }).slice(0, 4);
+    picks[n] = [...new Set(ids(obj(o.picks)[n]) || [])].filter((id) => { const d = drillById(id); return !!d && d.area === area && d.stage === n; }).slice(0, 4);
     // Unvollständige Auswahl auffüllen, damit jede Stufe zwei Übungen hat
     drillsFor(area, n).forEach((d) => { if (picks[n].length < 2 && !picks[n].includes(d.id)) picks[n].push(d.id); });
   });
