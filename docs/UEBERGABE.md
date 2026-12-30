@@ -1,4 +1,4 @@
-# Übergabe G1 Trainer (Stand 30.12.2026, Version 26 veröffentlicht, Version 27 zur Freigabe)
+# Übergabe G1 Trainer (Stand 30.12.2026, Version 27)
 
 Diese Datei fasst zusammen, was in der ersten Arbeitssitzung entschieden wurde. Wer an der App weiterarbeitet, liest sie zuerst.
 
@@ -104,7 +104,7 @@ Stand: 299 Unit-Tests und 65 Browser-Tests, alle grün.
   - Regel: `goalFits` und `planGoals` in `app/src/logic/rating.ts`.
   - Gleiche Vornamen: `kidName` (`app/src/ui/kidName.ts`) hängt den Anfangsbuchstaben des Nachnamens an. Urkunde und Teilen-Text bleiben wie bisher.
   - Codex-Review: Doppelte Kinder in Anwesenheit und Gruppen werden beim Laden bereinigt. Bewusst offen: Ein beschädigter Plan ohne Ablauf wird beim Laden ohne Hinweis verworfen.
-- **v27 (30 weitere Einzelübungen, wartet auf Freigabe):**
+- **v27 (30 weitere Einzelübungen, veröffentlicht am 30.12.2026):**
   - Je 6 Übungen für Laufen, Schuss, Annahme, Überblick und Dribbling, zwei pro Stufe. Liste von Marc am 30.12.2026 bestätigt. Laufen ist jetzt Förderziel.
   - Bewegungen in `features/drills/technik.ts`, Bausteine (Laufschritt, Dribbling, Schuss, Drehen) in `moves.ts`. `Motion` kann jetzt: `cut` (läuft einmal durch), `follow` (Kamera geht mit), `at` (Bildmitte), `props` (Hütchen, Minitor, Wand, Linie, Markierung), `spin`. `cue` an einem Bild zeigt, was der Trainer zeigt und was das Kind ruft, `hit` steuert den Ballkontakt.
   - Alle sieben Bereiche haben Einzeltraining. Die Note erhöht sich nach 3× „klappt“ jetzt auf Vorschlag auch in den Technikbereichen.
