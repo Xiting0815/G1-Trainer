@@ -18,6 +18,8 @@ export function PitchView({ play, sketch, name }: { play: Play; sketch?: Sketch;
   const st = useRef({ sec: 0, near: 0, fx: 50, fy: 32, dirty: true, step: 0, jump: true, playing, slow, wantNear: near });
   Object.assign(st.current, { playing, slow, wantNear: near }); st.current.dirty = true;
 
+  /** Ohne 3D bleibt die Skizze; „Zurück zu 3D“ versucht es noch einmal */
+  const fail = () => { setFailed(true); if (sketch) setPlan(true); };
   useEffect(() => {
     const c = box.current; if (!c || plan) return;
     const s = st.current, f = film(play); let raf = 0, live = true, seen = true, last = performance.now(), lost = 0;
@@ -39,22 +41,22 @@ export function PitchView({ play, sketch, name }: { play: Play; sketch?: Sketch;
         if (!w || !h) return;
         if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
         let ok = false;
-        try { ok = a.draw(c, play, s.sec, { near: s.near, fx: s.fx, fy: s.fy, font: 'Inter, system-ui, sans-serif' }); } catch (e) { console.warn('3D-Feld', e); live = false; setFailed(true); return; }
-        if (!ok) { s.dirty = true; lost ||= now; if (now - lost > 2000) setFailed(true); return; }
-        if (lost) { lost = 0; setFailed(false); }
+        try { ok = a.draw(c, play, s.sec, { near: s.near, fx: s.fx, fy: s.fy, font: 'Inter, system-ui, sans-serif' }); } catch (e) { console.warn('3D-Feld', e); live = false; fail(); return; }
+        if (!ok) { s.dirty = true; lost ||= now; if (now - lost > 2000) { live = false; fail(); } return; }
+        lost = 0;
         s.dirty = false; c.dataset.sec = s.sec.toFixed(2);
         if (fr.step !== s.step) { s.step = fr.step; setStep(fr.step); }
       };
       if (live) raf = requestAnimationFrame(tick);
-    }).catch(() => { if (live) setFailed(true); });
+    }).catch(() => { if (live) fail(); });
     return () => { live = false; cancelAnimationFrame(raf); io?.disconnect(); ro?.disconnect(); };
   }, [play, plan]);
 
   /** Springt an den Anfang des Schritts und spielt von dort weiter */
-  const go = (i: number) => { Object.assign(st.current, { sec: film(play).starts[i] + 0.02, step: i, dirty: true, jump: true }); setStep(i); setPlan(false); };
+  const go = (i: number) => { Object.assign(st.current, { sec: film(play).starts[i] + 0.02, step: i, dirty: true, jump: true }); setStep(i); };
   return (
     <figure class="pitch" data-pitch={play.id}>
-      {plan && sketch ? <SketchView sketch={sketch} /> : <>
+      {plan && sketch ? <>{failed && <p class="soft small">Die Animation läuft gerade nicht, hier ist die Skizze.</p>}<SketchView sketch={sketch} /></> : <>
         <div class="dr-stage">
           <canvas ref={box} class="pt-canvas" role="img" aria-label={`${name}: ${play.captions[step]}`} />
           {failed && <p class="dr-none">Die Animation läuft auf diesem Gerät nicht. Die Schritte stehen darunter.</p>}
@@ -66,7 +68,7 @@ export function PitchView({ play, sketch, name }: { play: Play; sketch?: Sketch;
           <button type="button" data-pitch-slow aria-pressed={slow ? 'true' : 'false'} onClick={() => setSlow(!slow)}>Langsam</button>
           <button type="button" data-pitch-near aria-pressed={near ? 'true' : 'false'} onClick={() => setNear(!near)}>Näher ran</button>
         </>}
-        {sketch && <button type="button" data-pitch-plan aria-pressed={plan ? 'true' : 'false'} onClick={() => setPlan(!plan)}>{plan ? 'Zurück zu 3D' : 'Von oben'}</button>}
+        {sketch && <button type="button" data-pitch-plan aria-pressed={plan ? 'true' : 'false'} onClick={() => { setFailed(false); setPlan(!plan); }}>{plan ? 'Zurück zu 3D' : 'Von oben'}</button>}
       </div>
       {!plan && <ol class="dr-steps">{play.captions.map((t, i) => <li><button type="button" class={i === step ? 'on' : ''} data-pitch-step={i + 1} onClick={() => go(i)}><b>{i + 1}</b><span>{t}</span></button></li>)}</ol>}
     </figure>

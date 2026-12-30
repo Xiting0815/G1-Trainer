@@ -20,9 +20,29 @@ export default async ({ browser, base, test, assert, eq }) => {
     for (const w of ['Annahme', 'Aufbau', 'Kinder', 'min', 'Bälle']) assert(t.includes(w), w + ' fehlt in ' + t);
     await context.close();
   });
+  await test('Übungsseite zeigt den 3D-Ablauf: läuft, hält an, springt zu Schritt 2', async () => {
+    const { context, page } = await newPage(browser);
+    await page.goto(base + '#/planen/uebungen/h-wand-pingpong');
+    const sec = () => page.$eval('.pt-canvas', (c) => Number(c.dataset.sec || 0));
+    await page.waitForFunction(() => Number(document.querySelector('.pt-canvas')?.dataset.sec) > 0.3, null, { timeout: 20000 });
+    await page.click('[data-pitch-play]'); await page.waitForTimeout(400);
+    const a = await sec(); await page.waitForTimeout(500); eq(await sec(), a, 'läuft nach Pause weiter');
+    await page.click('[data-pitch-step="2"]'); await page.waitForFunction((v) => Number(document.querySelector('.pt-canvas').dataset.sec) !== v, a);
+    assert(await page.$eval('[data-pitch-step="2"]', (b) => b.classList.contains('on')), 'Schritt 2 nicht markiert');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Seite ist zu breit');
+    await context.close();
+  });
+  await test('Ohne 3D bleibt die Skizze', async () => {
+    const { context, page } = await newPage(browser);
+    await context.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
+    await page.goto(base + '#/planen/uebungen/h-wand-pingpong');
+    await page.waitForSelector('[data-sketch]', { timeout: 20000 });
+    await context.close();
+  });
   await test('Schritt 2 antippen zeigt Beschriftung von Schritt 2', async () => {
     const { context, page } = await newPage(browser);
     await page.goto(base + '#/planen/uebungen/h-wand-pingpong');
+    await page.click('[data-pitch-plan]');
     await page.waitForSelector('[data-sketch]');
     const c1 = await page.textContent('[data-caption]');
     await page.click('[data-step="2"]');

@@ -33,10 +33,11 @@ async function test(name, fn) {
 function assert(c, m) { if (!c) throw new Error(m || 'Assertion fehlgeschlagen'); }
 function eq(a, b, m) { if (a !== b) throw new Error((m || 'Erwartet gleich') + `: ${JSON.stringify(a)} !== ${JSON.stringify(b)}`); }
 
+const PORT = Number(process.env.E2E_PORT) || 8199; // eigener Port, damit Teile gleichzeitig laufen können
 const only = process.argv.slice(2);
-const srv = await serve(join(root, 'dist'), 8199);
+const srv = await serve(join(root, 'dist'), PORT);
 const browser = await chromium.launch();
-const base = 'http://localhost:8199/';
+const base = `http://localhost:${PORT}/`;
 const ctx = { browser, base, test, assert, eq, root, serve };
 const files = (await readdir(here)).filter((f) => f.endsWith('.mjs') && !['run.mjs', 'lib.mjs'].includes(f) && (!only.length || only.some((o) => f.includes(o)))).sort();
 for (const f of files) {

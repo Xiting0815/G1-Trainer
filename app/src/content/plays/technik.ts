@@ -124,7 +124,7 @@ export const TECHNIK: Record<string, Draft> = {
     },
   },
   't-leibchen-werfer': {
-    focus: 'f a', balls: 'l 36,33.5 1.3, ab 54,28, bb 28,18, db 72,46', captions: ['Fänger wirft das Leibchen auf einen Ball', 'Getroffen: 5 Sohlenroller am Ort, dann weiter'],
+    focus: 'f a', balls: 'l 36,33.5 0.5, ab 54,28, bb 28,18, db 72,46', captions: ['Fänger wirft das Leibchen auf einen Ball', 'Getroffen: 5 Sohlenroller am Ort, dann weiter'],
     kids: {
       'f orange 34,34 l #Fänger @54,28': 'pose:throw wait:1.2 shot@30:53,28 wait:.8 pose: |2 7>40,38', 'a red 51,26 ab': 'pose:sole wait:2 say@1.6:Getroffen! | wait:.3 pose: wait:.4 pose:sole say@1.8:1,_2,_3,_4,_5! wait:.4 pose: wait:.4 pose:sole wait:.4 pose: wait:.4 pose:sole wait:.4 pose: >64,20>76,22', 'b blue 25,17 bb': '8>18,24>16,36 | 8>20,46>30,50', 'd yellow 69,46 db': '8>80,42>84,32 | 8>84,44>74,52',
     },

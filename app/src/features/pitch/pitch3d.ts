@@ -171,7 +171,7 @@ function stage(w: World, p: Play): Stage {
     }
   });
   const F = film(p), figs = p.kids.map((k, n) => { const f = new Figure(SHIRT[k.color], n, k.adult ? 1.32 : 1); g.add(f.root); junk.push(f); return f; });
-  const balls = p.balls.map((b) => add(new T.SphereGeometry(b.r || BALL_R, 28, 20), b.r ? std('#ff7a00', { roughness: 0.4 }) : new T.MeshStandardMaterial({ map: w.tex.ball, roughness: 0.45 })));
+  const balls = p.balls.map((b) => add(b.r && b.r < 1 ? new T.BoxGeometry(3, 0.5, 2.3, 1, 1, 1) : new T.SphereGeometry(b.r || BALL_R, 28, 20), b.r ? std('#ff7a00', { roughness: 0.4 }) : new T.MeshStandardMaterial({ map: w.tex.ball, roughness: 0.45 })));
   const trails = F.trails.map((t) => {
     const line = fine(t.pts), kick = t.kind === 'pass' || t.kind === 'shot', color = kick ? '#ffffff' : t.bib ? BIB : SHIRT[p.kids[t.kid].color], q = new T.Group(), hgt = 0.12 + t.kid * 0.004;
     const L = line.reduce((a, b, i) => a + (i ? Math.hypot(b[0] - line[i - 1][0], b[1] - line[i - 1][1]) : 0), 0);
@@ -199,7 +199,7 @@ export function draw(c: HTMLCanvasElement, p: Play, sec: number, view: View): bo
   if (w.set?.play !== p) { w.set?.end(); w.set = stage(w, p); }
   const S = w.set!, f = frameAt(p, sec), step = f.step, t0 = S.F.starts[step];
   f.kids.forEach((k, i) => S.figs[i].pose(k, S.high(k.x, k.y), sec));
-  f.balls.forEach((b, i) => { const own = p.kids.findIndex((_, n) => ['hold', 'throw', 'bounce'].includes(f.kids[n].pose) && Math.hypot(f.kids[n].x - b.x, f.kids[n].y - b.y) < 2.6); S.balls[i].position.copy(at(b.x, b.y, (p.balls[i].r || BALL_R) + b.z + (own < 0 ? S.high(b.x, b.y, true) : S.high(f.kids[own].x, f.kids[own].y)) + (f.kids.some((k) => k.pose === 'lie' && Math.abs((b.x - k.x) * Math.cos(k.dir) + (b.y - k.y) * Math.sin(k.dir)) < 5 && Math.abs((b.y - k.y) * Math.cos(k.dir) - (b.x - k.x) * Math.sin(k.dir)) < 2) ? 2.4 : 0) + (own < 0 ? 0 : 4))); S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / (p.balls[i].r || BALL_R)); });
+  f.balls.forEach((b, i) => { const own = p.kids.findIndex((_, n) => ['hold', 'throw', 'bounce'].includes(f.kids[n].pose) && Math.hypot(f.kids[n].x - b.x, f.kids[n].y - b.y) < 2.6); S.balls[i].position.copy(at(b.x, b.y, (p.balls[i].r || BALL_R) + b.z + (own < 0 ? S.high(b.x, b.y, true) : S.high(f.kids[own].x, f.kids[own].y)) + (f.kids.some((k) => k.pose === 'lie' && Math.abs((b.x - k.x) * Math.cos(k.dir) + (b.y - k.y) * Math.sin(k.dir)) < 5 && Math.abs((b.y - k.y) * Math.cos(k.dir) - (b.x - k.x) * Math.sin(k.dir)) < 2) ? 2.4 : 0) + (own < 0 ? 0 : 4))); if ((p.balls[i].r || 1) < 1) S.balls[i].rotation.y = b.roll * 0.15; else S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / (p.balls[i].r || BALL_R)); });
   f.down.forEach((t, i) => { const c = S.cones[i]; if (c) c.rotation.z = t < 0 || sec < t ? 0 : -Math.min(1, (sec - t) * 4) * 1.95; });
   // Wege des aktuellen Schritts: kurz vorher sichtbar, danach blasser
   S.trails.forEach(({ t, q }) => {

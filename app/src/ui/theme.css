@@ -460,3 +460,5 @@ textarea.input { min-height: 90px; resize: vertical; }
 .pt-bar button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pt-bar .pt-play { flex: 0 0 52px; }
 .pt-bar svg { width: 20px; height: 20px; fill: currentColor; }
+.pt-klappe { display: grid; gap: 10px; margin-top: 8px; }
+.pt-auf { justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }

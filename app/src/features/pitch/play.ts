@@ -22,7 +22,8 @@ export type Pose = '' | 'sole' | 'hold' | 'throw' | 'tunnel' | 'crouch' | 'sit' 
 export type Shirt = SketchColor | 'purple' | 'white' | 'coach';
 export interface Kid { id: string; name: string; color: Shirt; at: Pt; face?: Pt; bib?: boolean; tail?: boolean; ball?: string; tag?: string; adult?: boolean; cmds: Cmd[] }
 export interface Play {
-  id: string; field: Sketch['field']; objects: LegacyObject[]; captions: string[]; kids: Kid[]; balls: { id: string; at: Pt; r?: number }[];
+  id: string; field: Sketch['field']; objects: LegacyObject[]; captions: string[]; kids: Kid[]; /** r: eigener Radius (großer Ball); unter 1 ist es ein Leibchen */
+  balls: { id: string; at: Pt; r?: number }[];
   /** diesem Kind folgt „Näher ran“, je Schritt */
   focus: string[];
   /** Schild über dem Kind mit Leibchen, etwa „Hai“ */

@@ -15,6 +15,7 @@ import { navigate } from '../../router';
 import { Attendance } from '../plan/Attendance';
 import { finishTraining } from './start';
 import { EinzelTimer } from '../drills/Einzel';
+import { AblaufKlappe } from '../pitch/Ablauf';
 import { KidHints } from './KidHints';
 import type { Block, LiveTimer, Plan, State } from '../../state/types';
 
@@ -31,6 +32,8 @@ const chantLines = (t: string) => t.split('\n').map((l) => <div>{l}</div>);
 
 function BlockBody({ p, b, s }: { p: Plan; b: Block; s: State }) {
   const solo = isSolo(p);
+  const [openEx, setOpenEx] = useState(''); // höchstens eine Animation offen
+  const klappe = (ex: Exercise) => <AblaufKlappe ex={ex} open={openEx === ex.id} onToggle={() => setOpenEx(openEx === ex.id ? '' : ex.id)} />;
   if (b.type === 'ritual' || b.type === 'pause') {
     const r = RITUALS[(b.key || 'trinken') as RitualKey];
     return (
@@ -55,7 +58,8 @@ function BlockBody({ p, b, s }: { p: Plan; b: Block; s: State }) {
             <div class="t-station">
               <span class="grp" style={{ background: G.color }}>{G.key}</span>
               <div class="grow"><b>Station {st + 1}: {ex?.name || '–'}</b><div class="soft small">{groups[g].map(kidName).join(', ') || 'keine Kinder'}</div>
-                {ex && <KidHints plan={p} exercise={ex} kidIds={groups[g].map((k) => k.id)} />}</div>
+                {ex && <KidHints plan={p} exercise={ex} kidIds={groups[g].map((k) => k.id)} />}
+                {ex && klappe(ex)}</div>
             </div>
           );
         })}
@@ -70,6 +74,7 @@ function BlockBody({ p, b, s }: { p: Plan; b: Block; s: State }) {
       <a class="ex-title" href={'#/planen/uebungen/' + ex.id}><h2>{ex.name}</h2><Icon name="right" /></a>
       <div class="t-calls" data-calls>{calls.map((c) => <div>„{c.replace(/^[„"]|[“"]$/g, '')}“</div>)}</div>
       <KidHints plan={p} exercise={ex} />
+      {klappe(ex)}
       <details class="card flat"><summary class="summary">Ablauf</summary><ol class="t-steps">{ex.steps.map((x) => <li>{x}</li>)}</ol></details>
     </div>
   );

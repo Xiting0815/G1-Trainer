@@ -2,13 +2,14 @@ import { matLabel, techLabel, type Exercise } from '../../content';
 import { Chip } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { state, update } from '../../state/store';
+import { Ablauf } from '../pitch/Ablauf';
 import { SketchView } from './SketchView';
 import { LegacyAnimation } from './LegacyAnimation';
 
 export const roleLabel = (ex: Exercise) => (ex.funino ? (ex.funino.type === 'lernen' ? `Funino lernen · Schritt ${ex.funino.step}` : 'Funino spielen') : ex.phase === 'aufwaermen' ? 'Aufwärmen / Station' : 'Station');
 
 export function Visual({ ex, compact }: { ex: Exercise; compact?: boolean }) {
-  if (ex.sketch) return <SketchView sketch={ex.sketch} compact={compact} />;
+  if (ex.sketch) return compact ? <SketchView sketch={ex.sketch} compact /> : <Ablauf key={ex.id} ex={ex} />;
   if (ex.animation) return <LegacyAnimation animation={ex.animation} autoplay={!compact} />;
   return null;
 }

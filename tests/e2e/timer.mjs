@@ -30,6 +30,22 @@ export default async ({ browser, base, test, assert, eq }) => {
     assert(!page.url().includes('#/timer'), 'Timer wurde trotzdem geöffnet');
     await context.close();
   });
+  await test('Animation im Timer lässt sich aufklappen, höchstens eine ist offen', async () => {
+    const { context, page } = await newPage(browser);
+    const plan = { id: 'pa', day: '2026-12-23', venue: 'halle', mode: 'team', stations: ['h-wand-pingpong', 'h-ballzauberer', 'h-garage-einparken'], blocks: [{ type: 'station', round: 1, label: 'Stationen', minutes: 12 }] };
+    await seed(context, { version: 3, planned: [plan], liveTimer: { planId: 'pa', idx: 0, running: true, endsAt: Date.now() + 300000, remaining: 300, rem: {}, startedAt: Date.now() } });
+    await page.goto(base + '#/timer');
+    await page.waitForSelector('[data-ablauf]');
+    eq(await page.locator('.pt-canvas').count(), 0, 'Animation schon offen');
+    await page.click('[data-ablauf="h-wand-pingpong"]');
+    await page.waitForFunction(() => Number(document.querySelector('.pt-canvas')?.dataset.sec) > 0.3, null, { timeout: 20000 });
+    await page.click('[data-ablauf="h-ballzauberer"]');
+    await page.waitForSelector('[data-pitch="h-ballzauberer"]');
+    eq(await page.locator('.pt-canvas').count(), 1);
+    await page.click('[data-ablauf="h-ballzauberer"]');
+    eq(await page.locator('.pt-canvas').count(), 0);
+    await context.close();
+  });
   await test('Block-Titel mit HTML wird nur als Text gezeigt', async () => {
     const { context, page } = await newPage(browser);
     await seed(context, { version: 3, planned: [evilPlan], liveTimer: { planId: 'pe', idx: 0, running: false, endsAt: null, remaining: 420, rem: {}, startedAt: Date.now() } });
