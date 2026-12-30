@@ -1,6 +1,6 @@
 /* Bewertung der Kinder: 8 Bereiche (4 Technik + 4 Grundlagen), Verlauf und Anwesenheit */
 import type { Goal, Kid, Plan, RatingArea, Ratings, State, Variant } from '../state/types';
-import { TECH_KEYS, type Exercise, type TechArea } from '../content';
+import { GOAL_KEYS, isDrillArea, type Exercise, type GoalArea } from '../content';
 import { CALLS } from '../content/calls';
 import { planKidIds } from './plan';
 import { RATING_KEYS } from '../state/normalize';
@@ -94,10 +94,10 @@ export function previousValue(hist: { date: string; ratings: Ratings }[], area: 
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** Schwächster bewerteter Technik-Bereich (Gleichstand: Reihenfolge TECH); exclude = Bereich überspringen */
-export function suggestGoal(kid: Kid, day = today(), exclude?: TechArea): Goal | null {
-  let best: TechArea | null = null, bv = 99;
-  for (const a of TECH_KEYS) {
+/** Schwächster bewerteter Ziel-Bereich (Gleichstand: Reihenfolge GOAL_AREAS, Technik zuerst); exclude = Bereich überspringen */
+export function suggestGoal(kid: Kid, day = today(), exclude?: GoalArea): Goal | null {
+  let best: GoalArea | null = null, bv = 99;
+  for (const a of GOAL_KEYS) {
     const v = kid.ratings?.[a];
     if (v == null || a === exclude) continue;
     if (v < bv) { bv = v; best = a; }
@@ -144,6 +144,24 @@ export function groupsByGoal(attendees: string[], s: State): string[][] {
   return out;
 }
 
+/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl und Koordination über focus */
+export const goalFits = (area: GoalArea, ex: Exercise) => (ex.tech as string[]).includes(area) || (isDrillArea(area) && ex.focus.includes(area));
+
+/** 3× klappt bei einem Ziel mit Einzeltraining: Note um 1 erhöhen, damit rückt das Kind in die nächste Stufe. Zählung beginnt neu */
+export function canLevelUp(kid: Kid): boolean {
+  const g = openGoal(kid);
+  return !!g && isDrillArea(g.area) && goalReachedHint(kid) && (kid.ratings?.[g.area] ?? 1) < 5;
+}
+export function levelUp(s: State, kidId: string, now: string): boolean {
+  const k = s.kids.find((x) => x.id === kidId);
+  if (!k || !canLevelUp(k)) return false;
+  const g = k.goal!;
+  setRatings(s, kidId, { ...k.ratings, [g.area]: (k.ratings?.[g.area] ?? 1) + 1 }, now);
+  k.goalObs = k.goalObs.filter((o) => o.date.slice(0, 10) < g.since.slice(0, 10));
+  k.goal = { ...g, since: now.slice(0, 10) };
+  return true;
+}
+
 export interface HintsData { leichter: Kid[]; schwerer: Kid[]; goals: { kid: Kid; call: string; variant: Variant }[] }
 /** Wer macht welche Variante, wer hat ein passendes Förderziel */
 export function hintsData(plan: Plan, ex: Exercise, s: State, kidIds?: string[]): HintsData {
@@ -155,7 +173,7 @@ export function hintsData(plan: Plan, ex: Exercise, s: State, kidIds?: string[])
     if (v === 'leichter') out.leichter.push(k);
     if (v === 'schwerer') out.schwerer.push(k);
     const g = openGoal(k);
-    if (g && ex.tech.includes(g.area)) out.goals.push({ kid: k, call: g.call, variant: v });
+    if (g && goalFits(g.area, ex)) out.goals.push({ kid: k, call: g.call, variant: v });
   });
   return out;
 }

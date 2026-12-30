@@ -1,4 +1,4 @@
-# Einzeltraining je Kind: Ballgefühl und Koordination (Entwurf, noch nicht freigegeben)
+# Einzeltraining je Kind: Ballgefühl und Koordination (freigegeben am 30.12.2026, mit Animationen statt Standbildern)
 
 ## Warum
 Marc möchte einzelne Kinder im Training gezielt fördern. Ballgefühl gibt es bisher nur als Gruppenspiel. Vorbild ist ein Video mit zehn Übungen, die ein Kind allein mit Ball fast auf der Stelle macht (instagram.com/reel/DewzPFagpZR).
@@ -24,12 +24,12 @@ Marc möchte einzelne Kinder im Training gezielt fördern. Ballgefühl gibt es b
 |---|---|---|
 | 1 | Ball streicheln, Hund ausführen, Sohlentipper, Pinguin | Storch mit Ball, Hasenhüpfer über die Linie, Hochwerfen und fangen |
 | 2 | Ball seitlich rollen, Zurückziehen, Innen-Außen, Croqueta | Hampelmann, Einbeinhüpfer, Ball in der Acht durch die Beine |
-| 3 | V mit der Innenseite, V mit der Außenseite, L hinter dem Standbein, U vor und zurück | Ellenbogen ans Knie im Hüpfen, Werfen-Klatschen-Fangen, Storch rollt den Ball |
+| 3 | V mit der Innenseite, V mit der Außenseite, L hinter dem Standbein, U vor und zurück | Überkreuz-Hüpfer (Hand ans andere Knie), Werfen-Klatschen-Fangen, Storch rollt den Ball |
 
 Ballgefühl: zehn aus dem Video, dazu Ball streicheln und Hund ausführen. Auswahl der Koordination und alle Stufen sind eigene Einschätzung.
 
 ## Zeichnungen
-Drei Bilder je Übung, Kind schaut den Trainer an. Rechter Schuh rot mit R, linker blau mit L. Gelb: Berührpunkt und Weg des Balls. Die Figur wird aus Posen berechnet, dadurch sehen alle Übungen gleich aus und „Abspielen“ kann die Bewegung zeigen. Funktioniert offline. Links nur, wenn das Video geprüft ist.
+Animation in Schleife mit drei Schritten, jeder Schritt einzeln anhaltbar. Kind schaut den Trainer an. Rechter Schuh rot mit R, linker blau mit L. Gelb: Berührpunkt und Weg des Balls. Die Figur wird aus Posen berechnet, dadurch sehen alle Übungen gleich aus und „Abspielen“ kann die Bewegung zeigen. Funktioniert offline. Links nur, wenn das Video geprüft ist.
 
 ## Ansätze
 1. Eigener Abschnitt im Training mit Stufengruppen (empfohlen): alle üben passend, ein Trainer schafft es allein.

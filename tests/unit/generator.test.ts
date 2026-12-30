@@ -51,11 +51,11 @@ describe('Generator', () => {
     for (let i = 0; i < 40; i++) { const p = generate({ venue: 'halle', attendees: [], focus: 'auto', state: s, mode: 'solo' }); const f = byId(p.funinoLearn)!.funino!; counts[f.step] = (counts[f.step] || 0) + 1; expect(p.funinoStep).toBe(2); }
     expect(counts[2] || 0).toBeGreaterThan(20);
   });
-  it('Block-Typen wie in der alten App', () => {
+  it('Block-Typen: wie in der alten App, dazu Einzeltraining nach der Begrüßung', () => {
     const t = (venue: 'halle' | 'draussen', mode: 'solo' | 'team') => generate({ venue, attendees: [], focus: 'auto', state: st(), mode }).blocks.map((b) => b.type).join(',');
-    expect(t('halle', 'solo')).toBe('ritual,ritual,single,pause,funino-learn,funino-play,ritual');
-    expect(t('draussen', 'solo')).toBe('ritual,ritual,single,pause,funino-learn,pause,funino-play,pause,funino-play,ritual');
-    expect(t('halle', 'team')).toBe('ritual,ritual,station,station,pause,station,final,ritual');
+    expect(t('halle', 'solo')).toBe('ritual,ritual,einzel,single,pause,funino-learn,funino-play,ritual');
+    expect(t('draussen', 'solo')).toBe('ritual,ritual,einzel,single,pause,funino-learn,pause,funino-play,pause,funino-play,ritual');
+    expect(t('halle', 'team')).toBe('ritual,ritual,einzel,station,station,pause,station,final,ritual');
     expect(generate({ venue: 'draussen', attendees: [], focus: 'auto', state: st(), mode: 'solo' }).minutes).toBe(90);
   });
   it("alte Plan-focus 'koordination' wird weiter verstanden", () => {

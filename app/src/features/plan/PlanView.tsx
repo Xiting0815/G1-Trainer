@@ -9,6 +9,7 @@ import { navigate } from '../../router';
 import { startTraining } from '../timer/start';
 import { Attendance, Groups } from './Attendance';
 import { PackList } from './MaterialList';
+import { EinzelPlan } from '../drills/Einzel';
 import { FOCUS_OPTIONS } from './PlanNew';
 import type { Plan, State } from '../../state/types';
 
@@ -79,6 +80,8 @@ export function PlanView({ id }: { id: string }) {
           {lines.map(({ b, from }) => <li data-block={b.type}><span class="num soft">{from}′</span><span class="grow">{b.label}</span><span class="num">{b.minutes} min</span></li>)}
         </ol>
       </section>
+
+      <EinzelPlan plan={p} s={s} editable={editable} />
 
       {p.stations ? (solo ? (
         <div class="stack">

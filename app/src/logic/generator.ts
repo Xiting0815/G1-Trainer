@@ -3,6 +3,7 @@ import { ACTIVE, byId, TECH_KEYS, type Exercise, type MaterialKey, type Phase, t
 import { uid, RATING_KEYS } from '../state/normalize';
 import type { Block, Kid, Plan, RatingArea, State } from '../state/types';
 import { seasonFocus } from './season';
+import { addEinzel } from './einzel';
 
 type TplBlock = Omit<Block, 'exerciseId' | 'phase' | 'key' | 'round'> & Partial<Block>;
 interface Tpl { label: string; minutes: number; blocks: TplBlock[] }
@@ -168,11 +169,13 @@ export function generate(o: GenOpts): Plan {
   const funinoPlay = take(pickFunino('spiel', ctx, used));
   const blocks: Block[] = tpl.blocks.map((b) => ({ exerciseId: null, phase: null, key: null, round: null, ...b, label: b.type === 'final' ? 'Abschlussspiel: Funino 3:3' : b.label }));
   if (o.rehearsal) blocks.filter((b) => b.type === 'funino-play').slice(-1).forEach((b) => { b.label = 'Spielfest-Generalprobe: 3 gegen 3, Wechsel alle 4 Min.'; });
-  return {
+  const plan: Plan = {
     id: uid(), day, date: null, venue: o.venue, mode, minutes: tpl.minutes, attendees: o.attendees ? o.attendees.slice() : null, count: o.count ?? null,
     focus: ctx.focus, autoFocus: ctx.autoFocus, level: ctx.level, material: [...ctx.material], funinoStep: ctx.funinoStep,
     stations, funinoLearn, funinoPlay, blocks, setupDone: {}, groupOverride: null, variantOverride: {}, rating: 0, note: '',
   };
+  addEinzel(plan, o.state);
+  return plan;
 }
 
 function planCtx(plan: Plan, state: State): Ctx {

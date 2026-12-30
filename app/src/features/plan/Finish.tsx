@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { goalObsSince, goalReachedHint, openGoal, observe, RATING_AREAS, suggestGoal } from '../../logic/rating';
+import { canLevelUp, goalObsSince, goalReachedHint, levelUp, openGoal, observe, RATING_AREAS, suggestGoal } from '../../logic/rating';
 import { areaLabel } from '../../logic/rating';
 import { fmtDay, planById, todayIso } from '../../logic/plan';
 import { navigate } from '../../router';
@@ -26,6 +26,7 @@ function ObsRow({ kid, planId }: { kid: Kid; planId: string }) {
       {hint && (
         <div class="obs-hint" data-goal-hint>
           <span class="grow">{goalObsSince(kid).filter((o) => o.ok).length}× klappt. Ziel erreicht?</span>
+          {canLevelUp(kid) && <Button variant="primary" data-level-up onClick={() => update((s) => { levelUp(s, kid.id, new Date().toISOString()); })}>Note auf {(kid.ratings?.[g.area] ?? 1) + 1} erhöhen</Button>}
           <Button variant="secondary" onClick={() => update((s) => {
             const k = s.kids.find((x) => x.id === kid.id)!;
             const day = todayIso();

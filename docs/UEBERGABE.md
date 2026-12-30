@@ -93,9 +93,15 @@ Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
 - **v23:** Schulferien Hessen nach kultus.hessen.de/schulsystem/ferien/ferientermine (2026/27 bis 2028/29). Gespeicherte Saisonpläne werden einmal korrigiert (`settings.holidaysFixed = 1`).
 - **v24:** Kinderliste bei langen Namen: Der Name bricht um, Förderziel und Anwesenheit bleiben einzeilig.
 
+- **v25 (Einzeltraining, auf dem Zweig, noch nicht veröffentlicht):**
+  - 5 Minuten nach der Begrüßung für Ballgefühl oder Koordination, drei Gruppen nach Note (1–2, 3, 4–5). Zeit kommt von Station(en) und Spiel.
+  - Übungen in `app/src/content/drills.ts` als Posen je Bild, gezeichnet von `app/src/features/drills/figure.ts`. Weiterer Bereich: `DrillArea` und `DRILL_AREAS` in `content/index.ts` ergänzen, je Stufe mindestens zwei Übungen anlegen.
+  - Ballgefühl und Koordination sind Förderziele. Nach 3× „klappt“ schlägt die App die nächste Note vor.
+  - Entwurf: `docs/superpowers/specs/2026-12-30-einzeltraining-design.md`
+
 ## So wirkt die Bewertung (dem Trainer so erklärt)
 
-- **Förderziel je Kind:** Die App schlägt den schwächsten Technik-Bereich vor, „Ziel setzen“ übernimmt ihn. Das ist das Schild in der Kinderliste.
+- **Förderziel je Kind:** Die App schlägt den schwächsten Bereich aus Technik, Ballgefühl und Koordination vor, „Ziel setzen“ übernimmt ihn. Das ist das Schild in der Kinderliste.
 - **Timer:** Bei jeder Übung zeigt er, wer sie leichter macht (Note 1–2) und wer schwerer (Note 4–5), dazu die Zurufe zu passenden Förderzielen.
 - **„Zu zweit“:** Gruppen nach Förderziel.
 - **Abschluss nach dem Training:** Für jedes Kind wird beobachtet, ob es klappt oder ob es noch übt. Nach 3× „klappt“ schlägt die App das nächste Ziel vor.

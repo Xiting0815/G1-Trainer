@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { techLabel } from '../../content';
+import { goalLabel } from '../../content';
 import { attendanceRate } from '../../logic/rating';
 import { state } from '../../state/store';
 import type { Kid } from '../../state/types';
@@ -19,7 +19,7 @@ function KidRow({ kid }: { kid: Kid }) {
         <b class="kid-name">{kid.name}</b>
         <span class="soft small db">{[kid.year ? 'Jg. ' + kid.year : '', kid.eligible ? '' : 'nicht spielberechtigt', kid.ratings ? '' : 'nicht bewertet'].filter(Boolean).join(' · ') || '\u00a0'}</span>
       </span>
-      {kid.goal && kid.goal.status === 'offen' && <span class="chip on small-chip" title="Förderziel">{techLabel(kid.goal.area)}</span>}
+      {kid.goal && kid.goal.status === 'offen' && <span class="chip on small-chip" title="Förderziel">{goalLabel(kid.goal.area)}</span>}
       {rate != null && <span class="soft small tnum">{rate} %</span>}
     </a>
   );

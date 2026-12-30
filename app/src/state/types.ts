@@ -1,12 +1,12 @@
-import type { TechArea, Venue, MaterialKey } from '../content';
-export type { TechArea, Venue, MaterialKey };
+import type { DrillArea, GoalArea, TechArea, Venue, MaterialKey } from '../content';
+export type { DrillArea, GoalArea, TechArea, Venue, MaterialKey };
 
 export type BaseArea = 'ballgefuehl' | 'koordination' | 'laufen' | 'sozial';
 export type RatingArea = BaseArea | TechArea;
 export type Ratings = Partial<Record<RatingArea, number | null>>;
 export type Variant = 'leichter' | 'normal' | 'schwerer';
 
-export interface Goal { area: TechArea; call: string; since: string; status: 'offen' | 'erreicht'; reachedAt?: string }
+export interface Goal { area: GoalArea; call: string; since: string; status: 'offen' | 'erreicht'; reachedAt?: string }
 export interface GoalObs { date: string; planId: string; ok: boolean }
 
 export interface Kid {
@@ -15,16 +15,20 @@ export interface Kid {
   notes: { date: string; text: string }[]; goal: Goal | null; goalObs: GoalObs[]; createdAt?: string; updatedAt?: string | null;
 }
 
-export type BlockType = 'ritual' | 'ex' | 'station' | 'pause' | 'final' | 'single' | 'funino-learn' | 'funino-play';
+export type BlockType = 'ritual' | 'ex' | 'station' | 'pause' | 'final' | 'single' | 'einzel' | 'funino-learn' | 'funino-play';
 export interface Block {
   type: BlockType; label: string; minutes: number; phase: string | null; key: string | null; round: number | null; exerciseId: string | null;
 }
+
+export type Stage = 1 | 2 | 3;
+/** Einzeltraining: ein Bereich, drei Stufen-Gruppen; stage = von Hand verschobene Kinder, picks = Übungen je Stufe */
+export interface Einzel { area: DrillArea; stage: Record<string, Stage>; picks: Record<Stage, string[]> }
 
 export interface Plan {
   id: string; day: string; date: string | null; venue: Venue; mode?: 'solo' | 'team'; minutes: number | null; attendees: string[] | null;
   withG2?: boolean; count: number | null; focus: RatingArea | null; autoFocus: boolean; level: 1 | 2 | 3; material?: MaterialKey[]; funinoStep: number | null;
   stations?: (string | null)[]; funinoLearn: string | null; funinoPlay: string | null; blocks: Block[]; setupDone: Record<string, boolean>;
-  groupOverride: string[][] | null; variantOverride: Record<string, Record<string, Variant>>; rating: number; note: string; legacy?: boolean;
+  groupOverride: string[][] | null; variantOverride: Record<string, Record<string, Variant>>; rating: number; note: string; legacy?: boolean; einzel?: Einzel;
 }
 
 export interface LiveTimer { planId: string; idx: number; running: boolean; endsAt: number | null; remaining: number; rem: Record<string, number>; startedAt: number }
