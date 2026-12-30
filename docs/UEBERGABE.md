@@ -108,7 +108,7 @@ Stand: 751 Unit-Tests und 69 Browser-Tests, alle grün. Browser-Tests lassen sic
   - Je 6 Übungen für Laufen, Schuss, Annahme, Überblick und Dribbling, zwei pro Stufe. Liste von Marc am 30.12.2026 bestätigt. Laufen ist jetzt Förderziel.
   - Bewegungen in `features/drills/technik.ts`, Bausteine (Laufschritt, Dribbling, Schuss, Drehen) in `moves.ts`. `Motion` kann jetzt: `cut` (läuft einmal durch), `follow` (Kamera geht mit), `at` (Bildmitte), `props` (Hütchen, Minitor, Wand, Linie, Markierung), `spin`. `cue` an einem Bild zeigt, was der Trainer zeigt und was das Kind ruft, `hit` steuert den Ballkontakt.
   - Alle sieben Bereiche haben Einzeltraining. Die Note erhöht sich nach 3× „klappt“ jetzt auf Vorschlag auch in den Technikbereichen.
-- **v28 (Trainingsübungen in 3D, noch nicht veröffentlicht):**
+- **v28 (Trainingsübungen in 3D, veröffentlicht am 30.12.2026):**
   - Alle 89 aktiven Übungen haben einen 3D-Ablauf auf Übungsseite und im Timer (dort zum Aufklappen, höchstens einer offen). Die Skizze bleibt über „Von oben“, als Vorschaubild in der Liste und als Ersatz, wenn 3D nicht läuft.
   - Bewegungen stehen in `app/src/content/plays/` als Kurzschrift je Kind (Erklärung oben in `app/src/features/pitch/script.ts`). Feld, Geräte und Schritttexte kommen aus der Skizze.
   - `play.ts` rechnet den Ablauf einmal durch (Laufen, Pässe, Ausweichen), `pitch3d.ts` zeichnet mit three.js, `PitchView.tsx` ist die Bedienung, `Ablauf.tsx` lädt alles erst bei Bedarf.
