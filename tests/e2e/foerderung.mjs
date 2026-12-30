@@ -64,4 +64,20 @@ export default async ({ browser, base, test, assert, eq }) => {
     eq(k.goal.status, 'erreicht');
     await context.close();
   });
+  await test('Trainingsplan zeigt Förderziele je Übung und Kinder ohne passende Übung', async () => {
+    const { context, page } = await newPage(browser);
+    const g = (area) => ({ ...goal, area });
+    await seed(context, { version: 3, kids: [kid('k1', 'Mia Test', { goal: g('annahme') }), kid('k2', 'Ben Beispiel', { goal: g('schuss') }), kid('k3', 'Tom Muster')],
+      planned: [{ id: 'p1', day: '2027-01-12', venue: 'halle', mode: 'solo', minutes: 60, attendees: null, stations: ['t-pingpong-bank'], funinoLearn: null, funinoPlay: null, blocks: [{ type: 'single', label: 'Station', minutes: 15 }] }] });
+    await page.goto(base + '#/planen/p1');
+    await page.waitForSelector('[data-plan-view]');
+    assert((await page.textContent('[data-ex-id="t-pingpong-bank"] [data-goal-fit]')).includes('Mia'), 'Mia fehlt an der Übung');
+    const miss = await page.textContent('[data-goal-missing]');
+    assert(miss.includes('Ben') && miss.includes('Schuss'), miss);
+    assert(!(await page.textContent('[data-plan-view]')).includes('Tom ('), 'Kind ohne Ziel genannt');
+    await page.click('[data-att="k1"]');
+    await page.waitForFunction(() => !document.querySelector('[data-goal-missing]'));
+    eq(await page.locator('[data-goal-fit]').count(), 1);
+    await context.close();
+  });
 };

@@ -1,7 +1,8 @@
 /* Bewertung der Kinder: 8 Bereiche (4 Technik + 4 Grundlagen), Verlauf und Anwesenheit */
 import type { Goal, Kid, Plan, RatingArea, Ratings, State, Variant } from '../state/types';
-import { TECH_KEYS, type Exercise, type TechArea } from '../content';
+import { byId, TECH_KEYS, type Exercise, type TechArea } from '../content';
 import { CALLS } from '../content/calls';
+import { usedIds } from './generator';
 import { planKidIds } from './plan';
 import { RATING_KEYS } from '../state/normalize';
 
@@ -106,6 +107,19 @@ export function suggestGoal(kid: Kid, day = today(), exclude?: TechArea): Goal |
 }
 export const openGoal = (k: Kid) => (k.goal && k.goal.status === 'offen' ? k.goal : null);
 
+/** Fördert diese Übung den Bereich des Ziels? Einzige Stelle für diese Regel (Timer und Trainingsplan) */
+export const goalFits = (area: Goal['area'], ex: Exercise) => ex.tech.includes(area);
+
+/** Trainingsplan: je Übung die Kinder mit passendem Förderziel, dazu die Kinder ohne passende Übung */
+export function planGoals(plan: Plan, s: State): { byExercise: Map<string, Kid[]>; missing: Kid[] } {
+  const ids = new Set(planKidIds(plan, s));
+  const kids = s.kids.filter((k) => ids.has(k.id) && k.active && openGoal(k));
+  const byExercise = new Map<string, Kid[]>();
+  usedIds(plan).forEach((id) => { const ex = byId(id); if (ex) byExercise.set(id, kids.filter((k) => goalFits(openGoal(k)!.area, ex))); });
+  const covered = new Set([...byExercise.values()].flat());
+  return { byExercise, missing: kids.filter((k) => !covered.has(k)) };
+}
+
 export const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
 export function variantFor(kid: Kid, ex: Exercise, plan: Plan): Variant {
   const o = plan.variantOverride?.[kid.id]?.[ex.id];
@@ -155,7 +169,7 @@ export function hintsData(plan: Plan, ex: Exercise, s: State, kidIds?: string[])
     if (v === 'leichter') out.leichter.push(k);
     if (v === 'schwerer') out.schwerer.push(k);
     const g = openGoal(k);
-    if (g && ex.tech.includes(g.area)) out.goals.push({ kid: k, call: g.call, variant: v });
+    if (g && goalFits(g.area, ex)) out.goals.push({ kid: k, call: g.call, variant: v });
   });
   return out;
 }
