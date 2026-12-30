@@ -442,7 +442,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .dr-trail path { fill: #e9ff70; stroke: #0e1512; stroke-width: .6; }
 .dr-line { stroke: var(--sk-ink); stroke-width: 2.4; stroke-linecap: round; }
 .dr-row { stroke: var(--sk-line); stroke-width: .8; }
-.dr-ctrl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+.dr-ctrl { position: absolute; right: 10px; top: 10px; display: flex; gap: 8px; }
 .dr-ctrl button { min-width: 44px; height: 44px; padding: 0 12px; display: grid; place-items: center; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
 .dr-ctrl svg { width: 20px; height: 20px; fill: currentColor; }
 .dr-slow[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
