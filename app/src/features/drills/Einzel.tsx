@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { DRILL_AREAS, type DrillArea } from '../../content';
 import { DRILLS, drillById, drillsFor, type Drill } from '../../content/drills';
-import { addEinzel, canEinzel, EINZEL_MIN, einzelGroups, kidStage, needAreas, newEinzel, nextPicks, removeEinzel, STAGES, stageOf } from '../../logic/einzel';
+import { addEinzel, canEinzel, canSwap, EINZEL_MIN, einzelGroups, kidStage, needAreas, newEinzel, nextPicks, removeEinzel, STAGES, stageOf } from '../../logic/einzel';
 import { planKidIds } from '../../logic/plan';
 import { kidName } from '../../ui/kidName';
 import { state, update } from '../../state/store';
@@ -51,7 +51,7 @@ export function EinzelPlan({ plan, s, editable, fit = [] }: { plan: Plan; s: Sta
       ))}
       {fit.length > 0 && <p class="small" data-goal-fit>Passt zum Förderziel: <b>{fit.map(kidName).join(', ')}</b></p>}
       <p class="soft small">Stufe nach Note im Bereich {areaName(e.area)}: 1–2, 3, 4–5. {editable && 'Name antippen schiebt das Kind eine Stufe weiter.'}</p>
-      {editable && <div class="row"><Button variant="secondary" icon="swap" data-einzel-swap onClick={() => edit(plan.id, (p) => { if (p.einzel) nextPicks(p.einzel); })}>Andere Übungen</Button>
+      {editable && <div class="row">{canSwap(e.area) && <Button variant="secondary" icon="swap" data-einzel-swap onClick={() => edit(plan.id, (p) => { if (p.einzel) nextPicks(p.einzel); })}>Andere Übungen</Button>}
         {!live && <Button variant="ghost" icon="x" data-einzel-remove onClick={() => edit(plan.id, (p) => removeEinzel(p))}>Weglassen</Button>}</div>}
     </section>
   );

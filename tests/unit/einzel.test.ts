@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addEinzel, einzelGroups, newEinzel, nextPicks, picksFor, removeEinzel, stageOf, suggestArea } from '../../app/src/logic/einzel';
+import { addEinzel, canSwap, einzelGroups, newEinzel, nextPicks, picksFor, removeEinzel, stageOf, suggestArea } from '../../app/src/logic/einzel';
 import { generate } from '../../app/src/logic/generator';
 import { canLevelUp, goalFits, hintsData, levelUp, suggestGoal } from '../../app/src/logic/rating';
 import { normPlan, normKid, normState } from '../../app/src/state/normalize';
@@ -25,6 +25,14 @@ describe('Einzeltraining', () => {
     const p = generate({ venue: 'halle', attendees: [], focus: 'auto', state: st(), mode: 'solo', day: '2026-12-01' });
     expect(p.einzel!.area).toBe('ballgefuehl');
     expect(suggestArea([], st([], { sessions: [{ ...p, date: '2026-12-01T10:00:00Z' }] }))).toBe('koordination');
+  });
+  it('Ohne Noten kommen reihum alle sieben Bereiche dran', () => {
+    const s = st(), seen: string[] = [];
+    for (let i = 1; i <= 14; i++) { const area = suggestArea([], s); seen.push(area); s.sessions.push({ day: `2026-12-${String(i).padStart(2, '0')}`, einzel: { area } } as any); }
+    expect(new Set(seen.slice(0, 7)).size).toBe(7); expect(seen.slice(7)).toEqual(seen.slice(0, 7));
+  });
+  it('„Andere Übungen“ nur, wenn es weitere gibt', () => {
+    expect(canSwap('ballgefuehl')).toBe(true); expect(canSwap('schuss')).toBe(false);
   });
   it('Gesamtdauer bleibt 60/90, Weglassen und Dazunehmen heben sich auf', () => {
     for (const venue of ['halle', 'draussen'] as const) for (const mode of ['solo', 'team'] as const) {
