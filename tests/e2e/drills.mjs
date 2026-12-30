@@ -51,10 +51,11 @@ export default async ({ browser, base, test, assert, eq }) => {
     assert((await page.getAttribute('[data-drill-link]', 'href')).startsWith('https://'), 'Link fehlt');
     await context.close();
   });
-  await test('Übungsliste zeigt 12 und 9 Einzelübungen, bei reduzierter Bewegung steht die Animation', async () => {
+  await test('Übungsliste zeigt die Einzelübungen aller sieben Bereiche, bei reduzierter Bewegung steht die Animation', async () => {
     const { context, page } = await newPage(browser, { reducedMotion: 'reduce' }); await seed(context, ST);
-    await page.goto(base + '#/planen/uebungen'); await page.click('[data-value="ballgefuehl"]');
+    await page.goto(base + '#/planen/uebungen'); await page.click('[data-value="einzel"]');
     eq(await page.locator('[data-drill-card]').count(), 12);
+    for (const a of ['laufen', 'schuss', 'annahme', 'ueberblick', 'dribbling']) { await page.click(`[data-value="${a}"]`); eq(await page.locator('[data-drill-card]').count(), 6, a); }
     await page.click('[data-value="koordination"]'); eq(await page.locator('[data-drill-card]').count(), 9);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Seite breiter als das Handy');
     await page.click('[data-drill-card="ko-storch"]'); await page.waitForSelector('[data-drill="ko-storch"]');

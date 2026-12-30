@@ -1,4 +1,4 @@
-import { firstName } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { hints, nextSwap, playedSec } from '../../logic/match';
 import type { Kid, LiveMatch, Matchday } from '../../state/types';
 import { Icon } from '../../ui/icons';
@@ -21,7 +21,7 @@ export function TeamPanel({ lm, md, ti, kids, now, onGoal, onSwap, big }: {
     return (
       <div class={'lp ' + (on ? 'on' : 'off') + (sw && (sw.out === id || sw.in === id) ? ' next' : '')} data-live-kid={id} data-on={on ? '1' : '0'}>
         <KidAvatar kid={k} size={big ? 52 : 40} />
-        <span class="lp-name">{firstName(k)}</span>
+        <span class="lp-name">{kidName(k)}</span>
         <span class="lp-min num">{mins(playedSec(t, id, now))}</span>
       </div>
     );
@@ -35,7 +35,7 @@ export function TeamPanel({ lm, md, ti, kids, now, onGoal, onSwap, big }: {
       </div>
       <div class="tp-row" aria-label="Auf dem Feld">{t.onField.map((id) => <Person id={id} on />)}</div>
       {bench.length > 0 && <div class="tp-row bench" aria-label="Wechselbank">{bench.map((id) => <Person id={id} on={false} />)}</div>}
-      <p class="tp-next" data-next-swap>{sw ? <>Nächster Wechsel: <b>{kid(sw.out) ? firstName(kid(sw.out)!) : '–'}</b> raus, <b>{kid(sw.in) ? firstName(kid(sw.in)!) : '–'}</b> rein</> : 'Keine Wechselspieler'}</p>
+      <p class="tp-next" data-next-swap>{sw ? <>Nächster Wechsel: <b>{kid(sw.out) ? kidName(kid(sw.out)!) : '–'}</b> raus, <b>{kid(sw.in) ? kidName(kid(sw.in)!) : '–'}</b> rein</> : 'Keine Wechselspieler'}</p>
       {hs.length > 0 && <ul class="warn-list" data-live-hint>{hs.map((h) => <li><Icon name="alert" />{h}</li>)}</ul>}
       <div class="tp-btns">
         <button type="button" class="btn primary l" data-goal="us" disabled={!play} onClick={() => onGoal(ti, 'us')}>Tor wir</button>

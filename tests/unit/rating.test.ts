@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { RATING_AREAS, setRatings, attendanceRate, suggestGoal, variantFor, observe, goalReachedHint, groupsByGoal, hintsData } from '../../app/src/logic/rating';
+import { RATING_AREAS, setRatings, attendanceRate, suggestGoal, variantFor, observe, goalReachedHint, groupsByGoal, hintsData, planGoals } from '../../app/src/logic/rating';
 import { CALLS } from '../../app/src/content/calls';
 import { byId } from '../../app/src/content';
 import { defaults } from '../../app/src/state/normalize';
@@ -49,12 +49,13 @@ describe('Förderziel und Varianten', () => {
     expect(CALLS.annahme[0]).toBe('Sohle drauf!');
     expect(CALLS.schuss).toHaveLength(4); expect(CALLS.dribbling[3]).toBe('Körper zwischen Ball und Gegner!');
   });
-  it('suggestGoal nimmt schwächsten Technik-Bereich', () => {
-    const g = suggestGoal(kid('k1', { ratings: { schuss: 3, annahme: 2, ueberblick: 2, dribbling: 4, laufen: 1 } }), '2026-12-22');
+  it('suggestGoal nimmt den schwächsten Bereich, bei Gleichstand Technik zuerst', () => {
+    const g = suggestGoal(kid('k1', { ratings: { schuss: 3, annahme: 2, ueberblick: 2, dribbling: 4, laufen: 2 } }), '2026-12-22');
     expect(g).toMatchObject({ area: 'annahme', call: 'Sohle drauf!', status: 'offen', since: '2026-12-22' });
   });
-  it('suggestGoal ohne Technik-Bewertung → null', () => {
-    expect(suggestGoal(kid('k1', { ratings: { laufen: 1 } }), '2026-12-22')).toBe(null);
+  it('Laufen kann Förderziel sein, Miteinander nicht', () => {
+    expect(suggestGoal(kid('k1', { ratings: { laufen: 1 } }), '2026-12-22')?.area).toBe('laufen');
+    expect(suggestGoal(kid('k1', { ratings: { sozial: 1 } }), '2026-12-22')).toBe(null);
     expect(suggestGoal(kid('k1'), '2026-12-22')).toBe(null);
   });
   it('variantFor Bewertung 2 → leichter, 5 → schwerer, leer → normal, Override gewinnt', () => {
@@ -90,5 +91,38 @@ describe('Förderziel und Varianten', () => {
     expect(d.leichter.map((k) => k.id)).toEqual(['k1']);
     expect(d.goals.map((x) => x.kid.id)).toEqual(['k1']);
     expect(d.goals[0].variant).toBe('leichter');
+  });
+});
+
+describe('planGoals: Förderziele im Trainingsplan', () => {
+  const g = (area: any, status: any = 'offen') => ({ area, call: 'x', since: '2026-12-01', status });
+  const p = (extra: Partial<Plan> = {}) => ({ ...plan(), attendees: null, stations: ['t-pingpong-bank'], funinoLearn: null, funinoPlay: null, blocks: [], ...extra }) as Plan;
+  const tech = ex('t-pingpong-bank').tech;
+  const fits = tech[0], other = (['schuss', 'annahme', 'ueberblick', 'dribbling'] as const).find((a) => !tech.includes(a))!;
+  const names = (r: ReturnType<typeof planGoals>) => ({ hit: (r.byExercise.get('t-pingpong-bank') || []).map((k) => k.id), miss: r.missing.map((k) => k.id) });
+
+  it('ordnet Kinder passenden Übungen zu und nennt die ohne passende Übung', () => {
+    const s = st([kid('a', { goal: g(fits) }), kid('b', { goal: g(other) }), kid('c')]);
+    expect(names(planGoals(p(), s))).toEqual({ hit: ['a'], miss: ['b'] });
+  });
+  it('zählt keine inaktiven Kinder und keine erreichten Ziele', () => {
+    const s = st([kid('a', { goal: g(fits), active: false }), kid('b', { goal: g(other, 'erreicht') })]);
+    expect(names(planGoals(p(), s))).toEqual({ hit: [], miss: [] });
+  });
+  it('nach dem Abhaken zählen nur noch die Anwesenden', () => {
+    const s = st([kid('a', { goal: g(fits) }), kid('b', { goal: g(other) }), kid('c', { goal: g(fits) })]);
+    expect(names(planGoals(p({ attendees: ['c'] }), s))).toEqual({ hit: ['c'], miss: [] });
+  });
+  it('berücksichtigt auch Funino lernen und das Abschlussspiel', () => {
+    const s = st([kid('a', { goal: g(fits) })]);
+    expect(names(planGoals(p({ stations: [], funinoLearn: 't-pingpong-bank' }), s))).toEqual({ hit: ['a'], miss: [] });
+    expect(names(planGoals(p({ stations: [], funinoPlay: 't-pingpong-bank' }), s))).toEqual({ hit: ['a'], miss: [] });
+  });
+  it('Einzeltraining: Kinder mit diesem Ziel gelten als versorgt, andere nicht', () => {
+    const s = st([kid('a', { goal: g('ballgefuehl') }), kid('b', { goal: g('koordination') }), kid('c', { goal: g(fits) })]);
+    const pl = p({ einzel: { area: 'ballgefuehl', stage: {}, picks: { 1: [], 2: [], 3: [] } }, stations: [] });
+    const r = planGoals(pl, s);
+    expect(r.einzel.map((k) => k.id)).toEqual(['a']);
+    expect(r.missing.map((k) => k.id)).toEqual(['b', 'c']);
   });
 });

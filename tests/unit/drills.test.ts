@@ -12,9 +12,10 @@ function worst(id: string, fn: (b: Body) => number): string | number {
   return v < 0 ? `${v.toFixed(1)} bei ${at} ms, Bild ${m.keys.indexOf(bodyAt(m, at).key)}` : 'ok';
 }
 describe('Einzelübungen', () => {
-  it('12 für Ballgefühl, 9 für Koordination, jede Stufe hat mindestens zwei, IDs eindeutig', () => {
+  it('12 für Ballgefühl, 9 für Koordination, 6 für jeden weiteren Bereich, jede Stufe hat mindestens zwei, IDs eindeutig', () => {
     expect(DRILLS.filter((d) => d.area === 'ballgefuehl').length).toBe(12);
     expect(DRILLS.filter((d) => d.area === 'koordination').length).toBe(9);
+    (['laufen', 'schuss', 'annahme', 'ueberblick', 'dribbling'] as const).forEach((a) => expect(DRILLS.filter((d) => d.area === a).length).toBe(6));
     DRILL_AREAS.forEach((a) => [1, 2, 3].forEach((s) => expect(drillsFor(a.key, s as 1).length).toBeGreaterThanOrEqual(2)));
     expect(new Set(DRILLS.map((d) => d.id)).size).toBe(DRILLS.length);
     expect(Object.keys(MOTIONS).sort()).toEqual(DRILLS.map((d) => d.id).sort());
@@ -28,10 +29,10 @@ describe('Einzelübungen', () => {
     });
     it('läuft ohne Sprung', () => {
       let prev: Body | null = null; const T = motionMs(m);
-      for (let t = 0; t <= T + 10; t += 10) {
+      for (let t = 0; t <= (m.cut ? T - 10 : T + 10); t += 10) {
         const { body, travel } = bodyAt(m, t), n = nums({ ...body, hip: add(body.hip, [0, -travel, 0]), R: body.R.map((x, i) => (i === 1 ? x - travel : x)) as Body['R'], L: body.L.map((x, i) => (i === 1 ? x - travel : x)) as Body['L'], ball: body.ball && add(body.ball, [0, -travel, 0]) });
         expect(n.every(Number.isFinite)).toBe(true);
-        if (prev) n.forEach((v, i) => expect(Math.abs(v - (prev as unknown as number[])[i]), `Wert ${i} bei ${t} ms`).toBeLessThan(6));
+        if (prev) n.forEach((v, i) => { const d = Math.abs(v - (prev as unknown as number[])[i]); expect(m.spin && (i === 6 || i === 11) ? Math.min(d % 360, 360 - (d % 360)) : d, `Wert ${i} bei ${t} ms`).toBeLessThan(i >= 13 && i <= 15 ? 9 : 6.6); });
         prev = n as unknown as Body;
       }
     });

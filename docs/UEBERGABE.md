@@ -1,4 +1,4 @@
-# Übergabe G1 Trainer (Stand 30.12.2026, Version 24)
+# Übergabe G1 Trainer (Stand 30.12.2026, Version 27)
 
 Diese Datei fasst zusammen, was in der ersten Arbeitssitzung entschieden wurde. Wer an der App weiterarbeitet, liest sie zuerst.
 
@@ -65,7 +65,7 @@ Ablauf einer Veröffentlichung:
 3. Commit auf den Arbeitszweig, Push des Zweigs und `git push origin HEAD:main`.
 4. Nach etwa 2 Minuten prüfen, ob `sw.js` live die neue Cache-Version `g1-trainer-vNN` meldet.
 
-Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
+Stand: 299 Unit-Tests und 65 Browser-Tests, alle grün.
 
 ## Übungen und Skizzen
 
@@ -95,13 +95,23 @@ Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
 
 - **v25 (Einzeltraining, veröffentlicht am 30.12.2026):**
   - 5 Minuten nach der Begrüßung für Ballgefühl oder Koordination, drei Gruppen nach Note (1–2, 3, 4–5). Zeit kommt von Station(en) und Spiel.
-  - Texte der Übungen in `app/src/content/drills.ts`, Bewegungen in `app/src/features/drills/motions.ts` (Maße in cm, Hilfen `sole`, `inside`, `outside` setzen den Fuß genau an den Ball). `rig.ts` rechnet Knie, Übergänge und Abstände, `scene.ts` zeichnet die 3D-Figur mit three.js und wird erst bei Bedarf geladen. `tests/unit/drills.test.ts` prüft, dass Schuh und Bein nicht im Ball stecken und Füße auf dem Boden stehen. Weiterer Bereich: `DrillArea` und `DRILL_AREAS` in `content/index.ts` ergänzen, je Stufe mindestens zwei Übungen anlegen.
+  - Texte der Übungen in `app/src/content/drills.ts`, Bewegungen in `app/src/features/drills/motions.ts` (Maße in cm, Hilfen `sole`, `inside`, `outside` setzen den Fuß genau an den Ball). `rig.ts` rechnet Knie, Übergänge und Abstände, `scene.ts` zeichnet die 3D-Figur mit three.js und wird erst bei Bedarf geladen. `tests/unit/drills.test.ts` prüft, dass Schuh und Bein nicht im Ball stecken und Füße auf dem Boden stehen. 
   - Ballgefühl und Koordination sind Förderziele. Nach 3× „klappt“ schlägt die App die nächste Note vor.
   - Entwurf: `docs/superpowers/specs/2026-12-30-einzeltraining-design.md`
+- **v26 (Förderziele im Trainingsplan):**
+  - Je Übung und beim Einzeltraining steht „Passt zum Förderziel: …“, darunter „Ohne passende Übung: …“. Nur Anzeige, „Tauschen“ wählt wie bisher (Entscheidung des Trainers).
+  - Vor der Anwesenheit zählen alle aktiven Kinder, danach nur die anwesenden. Bei abgeschlossenen Trainings erscheint die Anzeige nicht.
+  - Regel: `goalFits` und `planGoals` in `app/src/logic/rating.ts`.
+  - Gleiche Vornamen: `kidName` (`app/src/ui/kidName.ts`) hängt den Anfangsbuchstaben des Nachnamens an. Urkunde und Teilen-Text bleiben wie bisher.
+  - Codex-Review: Doppelte Kinder in Anwesenheit und Gruppen werden beim Laden bereinigt. Bewusst offen: Ein beschädigter Plan ohne Ablauf wird beim Laden ohne Hinweis verworfen.
+- **v27 (30 weitere Einzelübungen, veröffentlicht am 30.12.2026):**
+  - Je 6 Übungen für Laufen, Schuss, Annahme, Überblick und Dribbling, zwei pro Stufe. Liste von Marc am 30.12.2026 bestätigt. Laufen ist jetzt Förderziel.
+  - Bewegungen in `features/drills/technik.ts`, Bausteine (Laufschritt, Dribbling, Schuss, Drehen) in `moves.ts`. `Motion` kann jetzt: `cut` (läuft einmal durch), `follow` (Kamera geht mit), `at` (Bildmitte), `props` (Hütchen, Minitor, Wand, Linie, Markierung), `spin`. `cue` an einem Bild zeigt, was der Trainer zeigt und was das Kind ruft, `hit` steuert den Ballkontakt.
+  - Alle sieben Bereiche haben Einzeltraining. Die Note erhöht sich nach 3× „klappt“ jetzt auf Vorschlag auch in den Technikbereichen.
 
 ## So wirkt die Bewertung (dem Trainer so erklärt)
 
-- **Förderziel je Kind:** Die App schlägt den schwächsten Bereich aus Technik, Ballgefühl und Koordination vor, „Ziel setzen“ übernimmt ihn. Das ist das Schild in der Kinderliste.
+- **Förderziel je Kind:** Die App schlägt den schwächsten Bereich aus Technik, Ballgefühl, Koordination und Laufen vor, „Ziel setzen“ übernimmt ihn. Das ist das Schild in der Kinderliste.
 - **Timer:** Bei jeder Übung zeigt er, wer sie leichter macht (Note 1–2) und wer schwerer (Note 4–5), dazu die Zurufe zu passenden Förderzielen.
 - **„Zu zweit“:** Gruppen nach Förderziel.
 - **Abschluss nach dem Training:** Für jedes Kind wird beobachtet, ob es klappt oder ob es noch übt. Nach 3× „klappt“ schlägt die App das nächste Ziel vor.
@@ -109,5 +119,4 @@ Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
 
 ## Offen
 
-- **Vorschlag an den Trainer, noch unbeantwortet:** Der Trainingsplan zeigt schon beim Planen je Station, für welche Kinder sie zum Förderziel passt.
 - Weitere Ideen nur nach Rückfrage beim Trainer.

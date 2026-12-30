@@ -1,6 +1,7 @@
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/components';
-import { activeKids, firstName, GROUPS, planGroups, planKidIds } from '../../logic/plan';
+import { activeKids, GROUPS, planGroups, planKidIds } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { groupsByGoal, openGoal } from '../../logic/rating';
 import { update } from '../../state/store';
 import type { Plan, State } from '../../state/types';
@@ -26,7 +27,7 @@ export function Attendance({ plan, s }: { plan: Plan; s: State }) {
       <div class="att">
         {kids.map((k) => (
           <button type="button" class="att-kid" data-att={k.id} aria-pressed={att.has(k.id) ? 'true' : 'false'} onClick={() => toggle(k.id)}>
-            <Avatar kid={k} size={44} /><span>{firstName(k)}</span>
+            <Avatar kid={k} size={44} /><span>{kidName(k)}</span>
           </button>
         ))}
       </div>
@@ -67,7 +68,7 @@ export function Groups({ plan, s }: { plan: Plan; s: State }) {
         {GROUPS.map((G, g) => (
           <div class="row">
             <span class="grp sm" style={{ background: G.color }}>{G.key}</span>
-            {groups[g].length ? groups[g].map((k) => <button type="button" class="chip" data-move={k.id} onClick={() => move(k.id)}>{firstName(k)}</button>) : <span class="soft small">–</span>}
+            {groups[g].length ? groups[g].map((k) => <button type="button" class="chip" data-move={k.id} onClick={() => move(k.id)}>{kidName(k)}</button>) : <span class="soft small">–</span>}
           </div>
         ))}
       </div>

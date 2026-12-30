@@ -5,7 +5,8 @@ import { Button, Empty, Sheet } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { useNow } from '../../ui/hooks';
 import { swapFunino, swapStation } from '../../logic/generator';
-import { firstName, GROUPS, isSolo, planGroups, stationOf } from '../../logic/plan';
+import { GROUPS, isSolo, planGroups, stationOf } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { addMinutes, advance, fmtClock, pause, remainingMs, resume } from '../../logic/time';
 import { beep, wakeAudio } from '../../logic/sound';
 import { awakeStatus, enableAwake, onAwakeChange } from '../../logic/keepawake';
@@ -53,7 +54,7 @@ function BlockBody({ p, b, s }: { p: Plan; b: Block; s: State }) {
           return (
             <div class="t-station">
               <span class="grp" style={{ background: G.color }}>{G.key}</span>
-              <div class="grow"><b>Station {st + 1}: {ex?.name || '–'}</b><div class="soft small">{groups[g].map(firstName).join(', ') || 'keine Kinder'}</div>
+              <div class="grow"><b>Station {st + 1}: {ex?.name || '–'}</b><div class="soft small">{groups[g].map(kidName).join(', ') || 'keine Kinder'}</div>
                 {ex && <KidHints plan={p} exercise={ex} kidIds={groups[g].map((k) => k.id)} />}</div>
             </div>
           );

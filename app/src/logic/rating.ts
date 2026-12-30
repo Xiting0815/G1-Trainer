@@ -1,7 +1,8 @@
 /* Bewertung der Kinder: 8 Bereiche (4 Technik + 4 Grundlagen), Verlauf und Anwesenheit */
 import type { Goal, Kid, Plan, RatingArea, Ratings, State, Variant } from '../state/types';
-import { GOAL_KEYS, isDrillArea, type Exercise, type GoalArea } from '../content';
+import { byId, GOAL_KEYS, isDrillArea, type Exercise, type GoalArea } from '../content';
 import { CALLS } from '../content/calls';
+import { usedIds } from './generator';
 import { planKidIds } from './plan';
 import { RATING_KEYS } from '../state/normalize';
 
@@ -106,6 +107,17 @@ export function suggestGoal(kid: Kid, day = today(), exclude?: GoalArea): Goal |
 }
 export const openGoal = (k: Kid) => (k.goal && k.goal.status === 'offen' ? k.goal : null);
 
+/** Trainingsplan: Kinder mit passendem Förderziel je Übung und im Einzeltraining, dazu die ohne passende Übung */
+export function planGoals(plan: Plan, s: State): { byExercise: Map<string, Kid[]>; einzel: Kid[]; missing: Kid[] } {
+  const ids = new Set(planKidIds(plan, s));
+  const kids = s.kids.filter((k) => ids.has(k.id) && k.active && openGoal(k));
+  const byExercise = new Map<string, Kid[]>();
+  usedIds(plan).forEach((id) => { const ex = byId(id); if (ex) byExercise.set(id, kids.filter((k) => goalFits(openGoal(k)!.area, ex))); });
+  const einzel = kids.filter((k) => openGoal(k)!.area === plan.einzel?.area);
+  const covered = new Set([...byExercise.values(), einzel].flat());
+  return { byExercise, einzel, missing: kids.filter((k) => !covered.has(k)) };
+}
+
 export const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
 export function variantFor(kid: Kid, ex: Exercise, plan: Plan): Variant {
   const o = plan.variantOverride?.[kid.id]?.[ex.id];
@@ -144,7 +156,7 @@ export function groupsByGoal(attendees: string[], s: State): string[][] {
   return out;
 }
 
-/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl und Koordination über focus */
+/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl, Koordination und Laufen über focus */
 export const goalFits = (area: GoalArea, ex: Exercise) => (ex.tech as string[]).includes(area) || (isDrillArea(area) && ex.focus.includes(area));
 
 /** 3× klappt bei einem Ziel mit Einzeltraining: Note um 1 erhöhen, damit rückt das Kind in die nächste Stufe. Zählung beginnt neu */

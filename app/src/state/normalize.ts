@@ -17,7 +17,7 @@ export const isoOrNull = (v: unknown) => (typeof v === 'string' && !isNaN(Date.p
 export const int = (v: unknown, min: number, max: number) => { const n = parseInt(String(v), 10); return isNaN(n) ? null : Math.min(max, Math.max(min, n)); };
 export const num = (v: unknown, d: number) => (typeof v === 'number' && isFinite(v) ? v : d);
 export const cleanLabel = (v: unknown, max = 80) => str(v, max).replace(/[<>"'`&]/g, '');
-export const ids = (a: unknown) => (Array.isArray(a) ? a.map(idOrNull).filter((x): x is string => !!x) : null);
+export const ids = (a: unknown) => (Array.isArray(a) ? [...new Set(a.map(idOrNull).filter((x): x is string => !!x))] : null);
 export const obj = (v: unknown): Record<string, any> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as any) : {});
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -94,6 +94,13 @@ export function normEinzel(e: unknown): Einzel | null {
 }
 
 const VARIANTS: Variant[] = ['leichter', 'normal', 'schwerer'];
+/** Gruppen A/B/C: jedes Kind höchstens einmal */
+function normGroups(g: unknown): string[][] | null {
+  if (!Array.isArray(g) || g.length !== 3) return null;
+  const seen = new Set<string>();
+  return g.map((x) => (ids(x) || []).filter((id) => !seen.has(id) && !!seen.add(id)));
+}
+
 export function normPlan(p: unknown): Plan | null {
   const o = obj(p);
   const blocks = Array.isArray(o.blocks) ? o.blocks.map(normBlock).filter((b): b is Block => !!b) : [];
@@ -124,7 +131,7 @@ export function normPlan(p: unknown): Plan | null {
     funinoPlay: idOrNull(o.funinoPlay),
     blocks,
     setupDone: Object.fromEntries(Object.entries(obj(o.setupDone)).filter(([k]) => /^[a-z0-9]{1,4}$/.test(k)).map(([k, v]) => [k, !!v])),
-    groupOverride: Array.isArray(o.groupOverride) && o.groupOverride.length === 3 ? o.groupOverride.map((g: any) => ids(g) || []) : null,
+    groupOverride: normGroups(o.groupOverride),
     variantOverride: vo,
     rating: int(o.rating, 0, 5) || 0,
     note: str(o.note, 2000),
