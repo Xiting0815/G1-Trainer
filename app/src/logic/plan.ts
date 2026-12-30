@@ -8,6 +8,13 @@ export const todayIso = (now = new Date()) => isoDay(now);
 export const activeKids = (s: State) => s.kids.filter((k) => k.active);
 export const isSolo = (p: Plan) => p.mode === 'solo' || (!p.mode && (p.stations?.length ?? 0) === 1);
 export const firstName = (k: Kid) => k.name.split(' ')[0];
+/** Vorname; bei gleichem Vornamen mit Anfangsbuchstabe des Nachnamens, notfalls voller Name */
+export function kidLabel(k: Kid, all: Kid[]): string {
+  const initial = (x: Kid) => (x.name.trim().split(/\s+/).slice(1).pop() || '')[0] || '';
+  const same = all.filter((x) => x.id !== k.id && firstName(x) === firstName(k));
+  if (!same.length || !initial(k)) return firstName(k);
+  return same.some((x) => initial(x) === initial(k)) ? k.name : `${firstName(k)} ${initial(k)}.`;
+}
 
 /** Anwesende (wenn erfasst) sonst alle aktiven Kinder – nur vorhandene */
 export function planKidIds(p: Plan, s: State): string[] {

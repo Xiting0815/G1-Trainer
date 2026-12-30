@@ -1,3 +1,5 @@
+import { kidLabel } from '../../app/src/logic/plan';
+import { normPlan } from '../../app/src/state/normalize';
 import { describe, it, expect } from 'vitest';
 import { planGroups, packList, planCount, nextFreeDay, setupItems, defaultVenueFor, qtyNum, stationOf } from '../../app/src/logic/plan';
 import { generate } from '../../app/src/logic/generator';
@@ -57,5 +59,18 @@ describe('Plan-Helfer', () => {
   it('defaultVenueFor: Nov–März Halle', () => {
     expect(defaultVenueFor('2027-01-13')).toBe('halle');
     expect(defaultVenueFor('2027-05-05')).toBe('draussen');
+  });
+});
+
+describe('Namen und doppelte Einträge (Codex-Review v26)', () => {
+  const k = (id: string, name: string) => ({ id, name }) as any;
+  it('kidLabel: nur bei gleichem Vornamen kommt der Nachname dazu', () => {
+    const all = [k('1', 'Ben Alt'), k('2', 'Ben Baum'), k('3', 'Mia Test'), k('4', 'Tom Maier'), k('5', 'Tom Muster'), k('6', 'Leo'), k('7', 'Leo Zorn')];
+    expect(all.map((x) => kidLabel(x, all))).toEqual(['Ben A.', 'Ben B.', 'Mia', 'Tom Maier', 'Tom Muster', 'Leo', 'Leo Z.']);
+  });
+  it('normPlan: doppelte Kinder in Anwesenheit und Gruppen zählen einmal', () => {
+    const p = normPlan({ id: 'p1', day: '2027-01-12', attendees: ['a', 'a', 'b'], groupOverride: [['a', 'a'], ['b', 'a'], []], blocks: [{ type: 'single', label: 'x', minutes: 5 }] })!;
+    expect(p.attendees).toEqual(['a', 'b']);
+    expect(p.groupOverride).toEqual([['a'], ['b'], []]);
   });
 });

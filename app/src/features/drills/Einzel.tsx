@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks';
 import { DRILL_AREAS, type DrillArea } from '../../content';
 import { DRILLS, drillById, drillsFor, type Drill } from '../../content/drills';
 import { addEinzel, canEinzel, EINZEL_MIN, einzelGroups, kidStage, needAreas, newEinzel, nextPicks, removeEinzel, STAGES, stageOf } from '../../logic/einzel';
-import { firstName, planKidIds } from '../../logic/plan';
+import { planKidIds } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { state, update } from '../../state/store';
 import type { Kid, Plan, Stage, State } from '../../state/types';
 import { Button, Chip, Empty, PageHead, Segmented } from '../../ui/components';
@@ -19,7 +20,7 @@ export function AreaPick<A extends string>({ value, onChange, first }: { value: 
 const nextStage = (plan: Plan, kid: Kid) => edit(plan.id, (p) => { if (p.einzel) p.einzel.stage[kid.id] = ((kidStage(p.einzel, kid) % 3) + 1) as Stage; });
 
 function KidButtons({ plan, kids }: { plan: Plan; kids: Kid[] }) {
-  return <>{kids.map((k) => <button type="button" class="kh-name" data-einzel-kid={k.id} onClick={() => nextStage(plan, k)} aria-label={`${k.name}: in die nächste Stufe schieben`}>{firstName(k)}</button>)}</>;
+  return <>{kids.map((k) => <button type="button" class="kh-name" data-einzel-kid={k.id} onClick={() => nextStage(plan, k)} aria-label={`${k.name}: in die nächste Stufe schieben`}>{kidName(k)}</button>)}</>;
 }
 
 /** Kleine Karte einer Übung mit Standbild */
@@ -33,7 +34,7 @@ export function DrillCard({ drill }: { drill: Drill }) {
 }
 
 /** Einzeltraining in der Planansicht */
-export function EinzelPlan({ plan, s, editable }: { plan: Plan; s: State; editable: boolean }) {
+export function EinzelPlan({ plan, s, editable, fit = [] }: { plan: Plan; s: State; editable: boolean; fit?: Kid[] }) {
   const live = s.liveTimer?.planId === plan.id, e = plan.einzel;
   if (!e) return editable && !live && canEinzel(plan) ? <Button variant="secondary" icon="plus" data-einzel-add onClick={() => edit(plan.id, (p, st) => { addEinzel(p, st); })}>Einzeltraining dazunehmen ({EINZEL_MIN} min)</Button> : null;
   const g = einzelGroups(plan, s);
@@ -44,10 +45,11 @@ export function EinzelPlan({ plan, s, editable }: { plan: Plan; s: State; editab
       {STAGES.map((n) => (
         <div class="ez-stage" data-einzel-stage={n}>
           <b>Stufe {n}</b>
-          <div class="chips">{g[n].length ? (editable ? <KidButtons plan={plan} kids={g[n]} /> : g[n].map((k) => <Chip>{firstName(k)}</Chip>)) : <span class="soft small">keine Kinder</span>}</div>
+          <div class="chips">{g[n].length ? (editable ? <KidButtons plan={plan} kids={g[n]} /> : g[n].map((k) => <Chip>{kidName(k)}</Chip>)) : <span class="soft small">keine Kinder</span>}</div>
           <div class="soft small">{e.picks[n].map((id, i) => <>{i > 0 && ' · '}<a href={'#/planen/uebungen/' + id}>{drillById(id)?.name}</a></>)}</div>
         </div>
       ))}
+      {fit.length > 0 && <p class="small" data-goal-fit>Passt zum Förderziel: <b>{fit.map(kidName).join(', ')}</b></p>}
       <p class="soft small">Stufe nach Note im Bereich {areaName(e.area)}: 1–2, 3, 4–5. {editable && 'Name antippen schiebt das Kind eine Stufe weiter.'}</p>
       {editable && <div class="row"><Button variant="secondary" icon="swap" data-einzel-swap onClick={() => edit(plan.id, (p) => { if (p.einzel) nextPicks(p.einzel); })}>Andere Übungen</Button>
         {!live && <Button variant="ghost" icon="x" data-einzel-remove onClick={() => edit(plan.id, (p) => removeEinzel(p))}>Weglassen</Button>}</div>}

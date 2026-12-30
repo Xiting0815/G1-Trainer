@@ -1,6 +1,6 @@
 import type { Exercise } from '../../content';
 import { hintsData, nextVariant, variantFor } from '../../logic/rating';
-import { firstName } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { state, update } from '../../state/store';
 import type { Kid, Plan } from '../../state/types';
 
@@ -21,7 +21,7 @@ export function KidHints({ plan, exercise: ex, kidIds }: { plan: Plan; exercise:
   const group = (key: 'leichter' | 'schwerer', kids: Kid[], text: string) => kids.length > 0 && (
     <div class="kh-group" data-variant-group={key}>
       <div class="kh-head"><span class={'kh-tag ' + key}>{key === 'leichter' ? 'Leichter' : 'Schwerer'}</span>
-        {kids.map((k) => <button type="button" class="kh-name" onClick={() => cycle(plan, ex, k)} aria-label={`${k.name}: Variante wechseln`}>{firstName(k)}</button>)}</div>
+        {kids.map((k) => <button type="button" class="kh-name" onClick={() => cycle(plan, ex, k)} aria-label={`${k.name}: Variante wechseln`}>{kidName(k)}</button>)}</div>
       <p class="soft small">{text}</p>
     </div>
   );
@@ -33,7 +33,7 @@ export function KidHints({ plan, exercise: ex, kidIds }: { plan: Plan; exercise:
         <div class="kh-goals">
           {d.goals.map((g) => (
             <div class="kh-goal" data-goal-kid={g.kid.id}>
-              <b>{firstName(g.kid)}</b><span class="grow kh-call">„{g.call}“</span>
+              <b>{kidName(g.kid)}</b><span class="grow kh-call">„{g.call}“</span>
               <button type="button" class={'kh-var ' + g.variant} data-kid-variant={g.kid.id} onClick={() => cycle(plan, ex, g.kid)} aria-label={`Variante für ${g.kid.name}: ${g.variant}, tippen zum Wechseln`}>{g.variant}</button>
             </div>
           ))}

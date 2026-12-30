@@ -1,9 +1,11 @@
-import { byId, techLabel, matLabel, type Exercise } from '../../content';
+import { byId, goalLabel, techLabel, matLabel, type Exercise } from '../../content';
 import { CHANT_START, CHANT_END } from '../../content/rituals';
 import { Button, Card, Chip, Empty, PageHead } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { setupMinutes, swapStation, swapFunino } from '../../logic/generator';
 import { fmtDay, isSolo, planCount, planMinutes, relDay, setupItems } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
+import { openGoal, planGoals } from '../../logic/rating';
 import { state, update } from '../../state/store';
 import { navigate } from '../../router';
 import { startTraining } from '../timer/start';
@@ -11,11 +13,11 @@ import { Attendance, Groups } from './Attendance';
 import { PackList } from './MaterialList';
 import { EinzelPlan } from '../drills/Einzel';
 import { FOCUS_OPTIONS } from './PlanNew';
-import type { Plan, State } from '../../state/types';
+import type { Kid, Plan, State } from '../../state/types';
 
 const editPlan = (id: string, fn: (p: Plan, s: State) => void) => update((s) => { const p = s.planned.find((x) => x.id === id); if (p) fn(p, s); });
 
-function ExerciseRow({ ex, role, onSwap, swapAttr }: { ex: Exercise | undefined; role: string; onSwap?: () => void; swapAttr?: Record<string, string> }) {
+function ExerciseRow({ ex, role, fit, onSwap, swapAttr }: { ex: Exercise | undefined; role: string; fit?: Kid[]; onSwap?: () => void; swapAttr?: Record<string, string> }) {
   if (!ex) return <Card flat><div class="label">{role}</div><p class="soft">Keine passende Übung mit dem vorhandenen Material.</p>{onSwap && <Button variant="secondary" icon="swap" onClick={onSwap} {...swapAttr}>Neu suchen</Button>}</Card>;
   return (
     <Card data-ex-id={ex.id}>
@@ -27,6 +29,7 @@ function ExerciseRow({ ex, role, onSwap, swapAttr }: { ex: Exercise | undefined;
         {ex.material.map((m) => <Chip>{matLabel(m)}</Chip>)}
       </div>
       <p class="soft small">{(ex as any).short || ex.setup}</p>
+      {fit && fit.length > 0 && <p class="small" style={{ marginTop: '8px' }} data-goal-fit>Passt zum Förderziel: <b>{fit.map(kidName).join(', ')}</b></p>}
       {onSwap && <div class="row" style={{ marginTop: '10px' }}><Button variant="secondary" icon="swap" onClick={onSwap} {...swapAttr}>Tauschen</Button></div>}
     </Card>
   );
@@ -49,6 +52,8 @@ export function PlanView({ id }: { id: string }) {
   const editable = !!plan;
   const items = setupItems(p);
   const sd = p.setupDone || {};
+  const goals = editable ? planGoals(p, s) : null; // nur beim Planen: im Archiv wären es die heutigen Ziele
+  const row = (exId: string | null) => ({ ex: byId(exId), fit: exId ? goals?.byExercise.get(exId) : undefined });
   let t = 0;
   const lines = p.blocks.map((b) => { const from = t; t += b.minutes; return { b, from }; });
   const del = () => { if (confirm('Training löschen?')) { update((st) => { st.planned = st.planned.filter((x) => x.id !== id); if (st.liveTimer?.planId === id) st.liveTimer = null; }); navigate('#/planen'); } };
@@ -81,22 +86,24 @@ export function PlanView({ id }: { id: string }) {
         </ol>
       </section>
 
-      <EinzelPlan plan={p} s={s} editable={editable} />
+      <EinzelPlan plan={p} s={s} editable={editable} fit={goals?.einzel} />
 
       {p.stations ? (solo ? (
         <div class="stack">
-          <ExerciseRow ex={byId(p.stations[0])} role="Station · alle zusammen" onSwap={editable ? () => editPlan(id, (x, st) => swapStation(x, 0, st)) : undefined} swapAttr={{ 'data-swap-station': '0' }} />
-          <ExerciseRow ex={byId(p.funinoLearn)} role={`Funino lernen · Schritt ${p.funinoStep || 1} von 4`} onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'learn', st)) : undefined} swapAttr={{ 'data-swap-funino': 'learn' }} />
-          <ExerciseRow ex={byId(p.funinoPlay)} role="Funino spielen" onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'play', st)) : undefined} swapAttr={{ 'data-swap-funino': 'play' }} />
+          <ExerciseRow {...row(p.stations[0])} role="Station · alle zusammen" onSwap={editable ? () => editPlan(id, (x, st) => swapStation(x, 0, st)) : undefined} swapAttr={{ 'data-swap-station': '0' }} />
+          <ExerciseRow {...row(p.funinoLearn)} role={`Funino lernen · Schritt ${p.funinoStep || 1} von 4`} onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'learn', st)) : undefined} swapAttr={{ 'data-swap-funino': 'learn' }} />
+          <ExerciseRow {...row(p.funinoPlay)} role="Funino spielen" onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'play', st)) : undefined} swapAttr={{ 'data-swap-funino': 'play' }} />
         </div>
       ) : (
         <div class="stack">
-          {p.stations.map((sid, i) => <ExerciseRow ex={byId(sid)} role={i === 2 ? 'Station 3 · Funino lernen' : `Station ${i + 1}`} onSwap={editable ? () => editPlan(id, (x, st) => swapStation(x, i, st)) : undefined} swapAttr={{ 'data-swap-station': String(i) }} />)}
-          <ExerciseRow ex={byId(p.funinoPlay)} role="Abschlussspiel auf dem Feld von Station 3" onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'play', st)) : undefined} swapAttr={{ 'data-swap-funino': 'play' }} />
+          {p.stations.map((sid, i) => <ExerciseRow {...row(sid)} role={i === 2 ? 'Station 3 · Funino lernen' : `Station ${i + 1}`} onSwap={editable ? () => editPlan(id, (x, st) => swapStation(x, i, st)) : undefined} swapAttr={{ 'data-swap-station': String(i) }} />)}
+          <ExerciseRow {...row(p.funinoPlay)} role="Abschlussspiel auf dem Feld von Station 3" onSwap={editable ? () => editPlan(id, (x, st) => swapFunino(x, 'play', st)) : undefined} swapAttr={{ 'data-swap-funino': 'play' }} />
         </div>
       )) : (
-        <div class="stack">{p.blocks.filter((b) => b.exerciseId).map((b) => <ExerciseRow ex={byId(b.exerciseId)} role={b.label} />)}</div>
+        <div class="stack">{p.blocks.filter((b) => b.exerciseId).map((b) => <ExerciseRow {...row(b.exerciseId)} role={b.label} />)}</div>
       )}
+
+      {goals && goals.missing.length > 0 && <Card flat data-goal-missing><p class="small">Ohne passende Übung: {goals.missing.map((k) => `${kidName(k)} (${goalLabel(openGoal(k)!.area)})`).join(', ')}</p></Card>}
 
       {editable && <Attendance plan={p} s={s} />}
       {editable && !solo && p.stations && <Groups plan={p} s={s} />}
