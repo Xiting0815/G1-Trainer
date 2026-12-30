@@ -3,7 +3,8 @@ import { CHANT_START, CHANT_END } from '../../content/rituals';
 import { Button, Card, Chip, Empty, PageHead } from '../../ui/components';
 import { Icon } from '../../ui/icons';
 import { setupMinutes, swapStation, swapFunino } from '../../logic/generator';
-import { firstName, fmtDay, isSolo, planCount, planMinutes, relDay, setupItems } from '../../logic/plan';
+import { fmtDay, isSolo, planCount, planMinutes, relDay, setupItems } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { openGoal, planGoals } from '../../logic/rating';
 import { state, update } from '../../state/store';
 import { navigate } from '../../router';
@@ -28,7 +29,7 @@ function ExerciseRow({ ex, role, fit, onSwap, swapAttr }: { ex: Exercise | undef
         {ex.material.map((m) => <Chip>{matLabel(m)}</Chip>)}
       </div>
       <p class="soft small">{(ex as any).short || ex.setup}</p>
-      {fit && fit.length > 0 && <p class="small" style={{ marginTop: '8px' }} data-goal-fit>Passt zum Förderziel: <b>{fit.map(firstName).join(', ')}</b></p>}
+      {fit && fit.length > 0 && <p class="small" style={{ marginTop: '8px' }} data-goal-fit>Passt zum Förderziel: <b>{fit.map(kidName).join(', ')}</b></p>}
       {onSwap && <div class="row" style={{ marginTop: '10px' }}><Button variant="secondary" icon="swap" onClick={onSwap} {...swapAttr}>Tauschen</Button></div>}
     </Card>
   );
@@ -102,7 +103,7 @@ export function PlanView({ id }: { id: string }) {
         <div class="stack">{p.blocks.filter((b) => b.exerciseId).map((b) => <ExerciseRow {...row(b.exerciseId)} role={b.label} />)}</div>
       )}
 
-      {goals && goals.missing.length > 0 && <Card flat data-goal-missing><p class="small">Ohne passende Übung: {goals.missing.map((k) => `${firstName(k)} (${goalLabel(openGoal(k)!.area)})`).join(', ')}</p></Card>}
+      {goals && goals.missing.length > 0 && <Card flat data-goal-missing><p class="small">Ohne passende Übung: {goals.missing.map((k) => `${kidName(k)} (${goalLabel(openGoal(k)!.area)})`).join(', ')}</p></Card>}
 
       {editable && <Attendance plan={p} s={s} />}
       {editable && !solo && p.stations && <Groups plan={p} s={s} />}

@@ -65,7 +65,7 @@ Ablauf einer Veröffentlichung:
 3. Commit auf den Arbeitszweig, Push des Zweigs und `git push origin HEAD:main`.
 4. Nach etwa 2 Minuten prüfen, ob `sw.js` live die neue Cache-Version `g1-trainer-vNN` meldet.
 
-Stand: 297 Unit-Tests und 64 Browser-Tests, alle grün.
+Stand: 299 Unit-Tests und 65 Browser-Tests, alle grün.
 
 ## Übungen und Skizzen
 
@@ -103,6 +103,8 @@ Stand: 297 Unit-Tests und 64 Browser-Tests, alle grün.
   - Je Übung und beim Einzeltraining steht „Passt zum Förderziel: …“, darunter „Ohne passende Übung: …“. Nur Anzeige, „Tauschen“ wählt wie bisher (Entscheidung des Trainers).
   - Vor der Anwesenheit zählen alle aktiven Kinder, danach nur die anwesenden. Bei abgeschlossenen Trainings erscheint die Anzeige nicht.
   - Regel: `goalFits` und `planGoals` in `app/src/logic/rating.ts`.
+  - Gleiche Vornamen: `kidName` (`app/src/ui/kidName.ts`) hängt den Anfangsbuchstaben des Nachnamens an. Urkunde und Teilen-Text bleiben wie bisher.
+  - Codex-Review: Doppelte Kinder in Anwesenheit und Gruppen werden beim Laden bereinigt. Bewusst offen: Ein beschädigter Plan ohne Ablauf wird beim Laden ohne Hinweis verworfen.
 
 ## So wirkt die Bewertung (dem Trainer so erklärt)
 

@@ -5,7 +5,8 @@
     "items": [
       "Der Trainingsplan zeigt je Übung und beim Einzeltraining, für welche Kinder sie zum Förderziel passt",
       "Darunter stehen die Kinder ohne passende Übung, mit ihrem Förderziel",
-      "Vor der Anwesenheit zählen alle aktiven Kinder, danach nur die anwesenden"
+      "Vor der Anwesenheit zählen alle aktiven Kinder, danach nur die anwesenden",
+      "Kinder mit gleichem Vornamen sind in Training, Timer, Spieltag und Taktiktafel am Anfangsbuchstaben des Nachnamens zu unterscheiden"
     ]
   },
   {

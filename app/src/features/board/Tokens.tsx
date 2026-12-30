@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Token } from '../../logic/board';
-import { firstName } from '../../logic/plan';
+import { kidName } from '../../ui/kidName';
 import { cachedPhoto, getPhoto, photoVersion } from '../../state/photos';
 import type { Kid } from '../../state/types';
 
@@ -24,7 +24,7 @@ export function TokenView({ t, kid, names, onDown }: { t: Token; kid?: Kid; name
       <circle r={R + 0.7} class={'tok-ring' + (kid && !kid.active ? ' off' : '')} />
       {url ? (<><clipPath id={cid}><circle r={R} /></clipPath><image href={url} x={-R} y={-R} width={R * 2} height={R * 2} clip-path={`url(#${cid})`} preserveAspectRatio="xMidYMid slice" /></>)
         : (<><circle r={R} class="tok-kid" /><text class="tok-ini" text-anchor="middle" dy="1.3">{ini}</text></>)}
-      {names && kid && <text class="tok-name" text-anchor="middle" y={R + 4.4}>{firstName(kid)}</text>}
+      {names && kid && <text class="tok-name" text-anchor="middle" y={R + 4.4}>{kidName(kid)}</text>}
     </g>
   );
 }

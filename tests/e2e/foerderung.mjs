@@ -80,4 +80,16 @@ export default async ({ browser, base, test, assert, eq }) => {
     eq(await page.locator('[data-goal-fit]').count(), 1);
     await context.close();
   });
+  await test('Gleiche Vornamen sind im Trainingsplan unterscheidbar', async () => {
+    const { context, page } = await newPage(browser);
+    await seed(context, { version: 3, kids: [kid('k1', 'Ben Alt', { goal }), kid('k2', 'Ben Baum', { goal: { ...goal, area: 'schuss' } }), kid('k3', 'Mia Test')],
+      planned: [{ id: 'p1', day: '2027-01-12', venue: 'halle', mode: 'solo', minutes: 60, attendees: null, stations: ['t-pingpong-bank'], funinoLearn: null, funinoPlay: null, blocks: [{ type: 'single', label: 'Station', minutes: 15 }] }] });
+    await page.goto(base + '#/planen/p1');
+    await page.waitForSelector('[data-goal-fit]');
+    assert((await page.textContent('[data-goal-fit]')).includes('Ben A.'), 'Übung');
+    assert((await page.textContent('[data-goal-missing]')).includes('Ben B.'), 'ohne Übung');
+    assert((await page.textContent('[data-att="k2"]')).includes('Ben B.'), 'Anwesenheit');
+    assert(!(await page.textContent('[data-att="k3"]')).includes('Mia T'), 'Mia braucht keinen Zusatz');
+    await context.close();
+  });
 };
