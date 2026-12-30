@@ -4,8 +4,8 @@ import type { Pt } from '../../content/sketch';
 import { film, FPS, type Film, type Frame, type KidFrame, type Play, type Shirt, type Trail } from './play';
 
 /** Höhe eines Kindes in Feld-Einheiten. Größer als in echt, damit man auf dem Handy etwas erkennt */
-const TALL = 11.4, BALL_R = 1.25, MAT_H = 1.1;
-export const SHIRT: Record<Shirt, string> = { red: '#e23b30', blue: '#2467e8', yellow: '#f5c518', green: '#1fa24c', orange: '#ff7a00', purple: '#8a4be0', white: '#f4f4f0' };
+const TALL = 11.4, BALL_R = 1.25, MAT_H = 1.1, BENCH = 2.6;
+export const SHIRT: Record<Shirt, string> = { red: '#e23b30', blue: '#2467e8', yellow: '#f5c518', green: '#1fa24c', orange: '#ff7a00', purple: '#8a4be0', white: '#f4f4f0', coach: '#20242a' };
 const BIB = '#ff7a00';
 const hex = (c: unknown, d: string) => (typeof c === 'string' && c in SHIRT ? SHIRT[c as Shirt] : d);
 const num = (v: unknown, d: number) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -24,9 +24,9 @@ const SKIN = ['#e0ab86', '#c98d63', '#8d5b3c', '#edc3a2'].map((c) => std(c)), HA
 
 class Figure {
   root = new T.Group(); private lift = new T.Group(); private trunk = new T.Group(); private bib: T.Mesh; private legs: T.Group[] = []; private knees: T.Group[] = []; private arms: T.Group[] = []; private elbows: T.Group[] = []; private head = new T.Group();
-  constructor(shirt: string, n: number) {
+  constructor(shirt: string, n: number, big = 1) {
     const sk = SKIN[n % SKIN.length], sh = std(shirt), put = (p: T.Object3D, g: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; };
-    this.root.add(this.lift); this.root.scale.setScalar(TALL * (0.95 + ((n * 7) % 5) * 0.025)); this.lift.add(this.trunk);
+    this.root.add(this.lift); this.root.scale.setScalar(TALL * big * (0.95 + ((n * 7) % 5) * 0.025)); this.lift.add(this.trunk);
     put(this.lift, G.hips, M.short, 0, 0.46).scale.set(1.05, 0.72, 0.85);
     // Kind schaut nach +z; links ist +x
     [-1, 1].forEach((s) => {
@@ -53,7 +53,7 @@ class Figure {
       this.arms[i].rotation.set(sw * 0.8 * run, 0, s * (0.16 + 0.05 * run)); this.elbows[i].rotation.x = -0.25 - run * 1.05;
     });
     // Schuss: rechtes Bein holt aus, trifft bei 40 %, schwingt durch
-    if (k.kick > 0) {
+    if (k.kick > 0 && k.pose !== 'kneel') {
       const t = k.kick, e = (x: number) => x * x * (3 - 2 * x), g = t < 0.25 ? e(t / 0.25) * 0.85 : t < 0.55 ? 0.85 - e((t - 0.25) / 0.3) * 1.95 : -1.1 * (1 - e((t - 0.55) / 0.45));
       this.legs[0].rotation.x = g; this.knees[0].rotation.x = t < 0.25 ? e(t / 0.25) * 1.3 : Math.max(0.05, 1.3 * (1 - (t - 0.25) / 0.15)); this.legs[1].rotation.x = 0.05; this.knees[1].rotation.x = 0.15;
       this.arms[1].rotation.set(g * 0.8, 0, 0.9); this.arms[0].rotation.set(-g * 0.6, 0, -0.5); this.trunk.rotation.x = 0.08 - g * 0.12;
@@ -63,6 +63,25 @@ class Figure {
     if (k.reach > 0) { const r = Math.min(1, k.reach * 3, (1 - k.reach) * 6 + 0.3); this.arms[0].rotation.set(-1.5 * r, 0, 0); this.elbows[0].rotation.x = -0.1; }
     if (k.say && !k.cheer) { this.arms[1].rotation.set(0, 0, 0.16 + 2.5); this.elbows[1].rotation.x = -0.15; }
     this.lift.position.y = Math.abs(c) * 0.035 * run - run * 0.02 + (k.cheer > 0 ? Math.abs(Math.sin(k.cheer * Math.PI * 3)) * 0.16 : 0) + (run < 0.05 ? Math.sin(tired * 2.2 + k.gait) * 0.003 : 0);
+    this.lift.rotation.set(0, 0, 0); this.lift.position.z = 0;
+    const legs = (a: number, b: number, z = 0) => [0, 1].forEach((i) => { this.legs[i].rotation.set(a, 0, (i ? 1 : -1) * z); this.knees[i].rotation.x = b; });
+    const arms = (a: number, b: number, z = 0.16) => [0, 1].forEach((i) => { this.arms[i].rotation.set(a, 0, (i ? 1 : -1) * z); this.elbows[i].rotation.x = b; });
+    const still = k.v < 1.5, wave = Math.sin(k.gait);
+    if (k.kick === 0 || k.pose === 'kneel') switch (k.pose) {
+      case 'sole': if (still) { this.legs[0].rotation.x = -0.75; this.knees[0].rotation.x = 0.75; } break;
+      case 'hold': arms(-0.75, -0.95, -0.12); break;
+      case 'tunnel': legs(0, 0, 0.5); arms(0, -0.2, 0.7); this.lift.position.y = -0.055; break;
+      case 'crouch': legs(-1.9, 2.4); arms(-1, -1.2); this.trunk.rotation.x = 0.5; this.lift.position.y = -0.24; break;
+      case 'sit': legs(-1.5, 0.15, 0.12); arms(0.4, 0, 0.3); this.lift.position.y = -0.36; break;
+      case 'kneel': legs(-0.1, 1.7); arms(-0.9, -0.3); this.trunk.rotation.x = 0.35; this.lift.position.y = -0.2; break;
+      case 'crawl': this.trunk.rotation.x = 1.35; this.head.rotation.x = -0.9; legs(-0.1, 1.6); arms(-1.4, -0.1); this.legs[0].rotation.x += wave * 0.35 * run * 3; this.legs[1].rotation.x -= wave * 0.35 * run * 3; this.arms[0].rotation.x -= wave * run; this.arms[1].rotation.x += wave * run; this.lift.position.y = -0.21; break;
+      case 'lie': this.lift.rotation.x = 1.5; this.lift.position.y = 0.09; this.lift.position.z = -0.4; legs(0, 0, 0.06); arms(-2.6, 0, 0.3); break;
+      case 'roll': this.lift.rotation.set(1.5, 0, 0); this.lift.rotation.y = k.gait * 0.9; this.lift.position.y = 0.12; this.lift.position.z = -0.4; legs(0, 0, 0.03); arms(-3, 0, 0.1); break;
+      case 'arms': arms(0, -0.1, 2.6); break;
+      case 'fly': arms(0, 0, 1.45); break;
+      case 'point': this.arms[0].rotation.set(-1.5, 0, 0); this.elbows[0].rotation.x = 0; break;
+      case 'bounce': case 'hop': if (!still) { const j = Math.abs(Math.sin(k.gait * 0.8)); legs(-0.5 * (1 - j), 0.9 * (1 - j)); this.lift.position.y = j * 0.16 - (1 - j) * 0.04; arms(-0.6 - j * (k.pose === 'hop' ? 1 : 0), -0.6); } break;
+    }
     this.bib.visible = k.bib;
   }
   dispose() { ((this.trunk.children.find((o) => (o as T.Mesh).geometry === G.body) as T.Mesh).material as T.Material).dispose(); }
@@ -105,7 +124,7 @@ function head(p: Pt[], size: number, h: number): T.BufferGeometry {
   g.setAttribute('position', new T.Float32BufferAttribute([...q(size, 0), ...q(-size * 0.7, size), ...q(-size * 0.7, -size)], 3)); return g;
 }
 
-interface Stage { play: Play; F: Film; g: T.Group; figs: Figure[]; balls: T.Mesh[]; trails: { t: Trail; q: T.Group }[]; high(x: number, y: number): number; end(): void }
+interface Stage { play: Play; F: Film; g: T.Group; figs: Figure[]; balls: T.Mesh[]; trails: { t: Trail; q: T.Group }[]; cones: (T.Mesh | null)[]; high(x: number, y: number, ball?: boolean): number; end(): void }
 function build() {
   const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NoToneMapping;
@@ -124,15 +143,21 @@ function stage(w: World, p: Play): Stage {
   const floor = add(new T.PlaneGeometry(hall ? 220 : 280, 160), new T.MeshStandardMaterial({ map: tex, roughness: hall ? 0.6 : 1 }), undefined, false); floor.rotation.x = -Math.PI / 2;
   const flat = (pts: Pt[], width: number, color: string, dash = 0) => add(ribbon(fine(pts), width, 0.06, dash), new T.MeshBasicMaterial({ color, side: T.DoubleSide }), undefined, false);
   flat([[2, 2], [98, 2], [98, 62], [2, 62], [2, 2]], 0.28, '#ffffff');
+  const cones: (T.Mesh | null)[] = [];
   p.objects.forEach((o) => {
-    const x = num(o.x, 50), y = num(o.y, 32), rot = (-num(o.rot, 0) * Math.PI) / 180;
+    const x = num(o.x, 50), y = num(o.y, 32), deg = num(o.rot, 0), rot = (-(o.type === 'goal' && deg % 180 === 0 ? (y < 32 ? 180 : 0) : deg) * Math.PI) / 180;
     if (o.type === 'pole') { add(new T.CylinderGeometry(0.42, 0.42, 11, 12), std(hex(o.color, '#ffd21f'), { roughness: 0.5 }), at(x, y, 5.5)); add(new T.CylinderGeometry(1.2, 1.5, 0.7, 20), std('#30343a'), at(x, y, 0.35)); }
-    else if (o.type === 'cone') add(new T.ConeGeometry(1.3, 2.6, 20), std(hex(o.color, '#ff7a00')), at(x, y, 1.3));
+    else if (o.type === 'cone') { const c = add(new T.ConeGeometry(1.3, 2.8, 20).translate(0, 1.4, 0), std(hex(o.color, '#ff7a00')), at(x, y)); cones.push(c); return; }
+    else if (o.type === 'hoop') add(new T.TorusGeometry(num(o.r, 3), 0.28, 10, 40), std(hex(o.color, '#ffd21f'), { roughness: 0.5 }), at(x, y, 0.28)).rotation.x = Math.PI / 2;
+    else if (o.type === 'bench') { const bw = num(o.w, 20), q = new T.Group(), wood = std('#a56a33'), leg = std('#7d4c20'); q.position.copy(at(x, y)); q.rotation.y = rot; g.add(q); junk.push(wood, leg); (p.tipped ? [[0, BENCH / 2, 0, bw, BENCH, 0.7, 0]] : [[0, BENCH - 0.3, 0, bw, 0.6, 2.8, 0], [-bw / 2 + 2, BENCH / 2 - 0.3, 0, 0.8, BENCH - 0.6, 2.2, 1], [bw / 2 - 2, BENCH / 2 - 0.3, 0, 0.8, BENCH - 0.6, 2.2, 1]]).forEach(([a, b, c, d, e, f, l]) => { const geo = new T.BoxGeometry(d, e, f), m = new T.Mesh(geo, l ? leg : wood); m.position.set(a, b, c); m.castShadow = m.receiveShadow = true; q.add(m); junk.push(geo); }); }
+    else if (o.type === 'box') add(new T.BoxGeometry(num(o.w, 8), 3.4, num(o.h, 6)), std('#d9ae72'), at(x, y, 1.7)).rotation.y = rot;
+    else if (o.type === 'zone') { const zw = num(o.w, 10), zh = num(o.h, 10), col = hex(o.color, '#2467e8'); add(new T.PlaneGeometry(zw, zh), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.3, depthWrite: false }), at(x + zw / 2, y + zh / 2, 0.05), false).rotation.x = -Math.PI / 2; flat([[x, y], [x + zw, y], [x + zw, y + zh], [x, y + zh], [x, y]], 0.22, col); }
+    if (o.type === 'pole') cones.push(null);
     else if (o.type === 'mat') { const mw = num(o.w, 16), mh = num(o.h, 10); add(new T.BoxGeometry(mw, MAT_H, mh), std('#2f6fd6'), at(x, y, MAT_H / 2)).rotation.y = rot; add(new T.BoxGeometry(mw - 1, 0.04, mh - 1), std('#4a86e8'), at(x, y, MAT_H + 0.02), false).rotation.y = rot; }
     else if (o.type === 'line') flat([[num(o.x1, 0), num(o.y1, 0)], [num(o.x2, 0), num(o.y2, 0)]], 0.25, '#ffffff', o.dash ? 1.6 : 0);
     else if (o.type === 'label') {
       const t = canvasTex(512, 96, (c) => { c.font = '800 64px Archivo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,255,255,.92)'; c.fillText(String(o.text), 256, 50); }); junk.push(t);
-      const m = add(new T.PlaneGeometry(26, 4.9), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), at(x, y, 0.08), false); m.rotation.set(-Math.PI / 2, 0, -rot === 0 ? 0 : Math.PI / 2);
+      const m = add(new T.PlaneGeometry(26, 4.9), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), at(x, y > 57 ? 66 : y < 7 ? -2 : y, 0.08), false); m.rotation.set(-Math.PI / 2, 0, -rot === 0 ? 0 : Math.PI / 2);
     } else if (o.type === 'goal') {
       const q = new T.Group(), gw = num(o.w, 10), gh = 5.4, gd = 3.6; q.position.copy(at(x, y)); q.rotation.y = rot; g.add(q);
       const bar = (a: number[], b: number[]) => { const u = new T.Vector3(...a), v = new T.Vector3(...b), geo = new T.CylinderGeometry(0.3, 0.3, u.distanceTo(v) + 0.5, 10), m = new T.Mesh(geo, M.white); m.position.copy(u).lerp(v, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.sub(u).normalize()); m.castShadow = true; q.add(m); junk.push(geo); };
@@ -143,23 +168,23 @@ function stage(w: World, p: Play): Stage {
       const u = gw / 4, vv = 1.6; mesh([-h, gh, f, h, gh, f, h, 0, b, -h, gh, f, h, 0, b, -h, 0, b], [0, vv, u, vv, u, 0, 0, vv, u, 0, 0, 0]); [-h, h].forEach((e) => mesh([e, gh, f, e, 0, f, e, 0, b], [0, 1.4, 0, 0, 0.9, 0]));
     }
   });
-  const F = film(p), figs = p.kids.map((k, n) => { const f = new Figure(SHIRT[k.color], n); g.add(f.root); junk.push(f); return f; });
-  const balls = p.balls.map(() => add(new T.SphereGeometry(BALL_R, 24, 18), new T.MeshStandardMaterial({ map: w.tex.ball, roughness: 0.45 })));
+  const F = film(p), figs = p.kids.map((k, n) => { const f = new Figure(SHIRT[k.color], n, k.adult ? 1.32 : 1); g.add(f.root); junk.push(f); return f; });
+  const balls = p.balls.map((b) => add(new T.SphereGeometry(b.r || BALL_R, 28, 20), b.r ? std('#ff7a00', { roughness: 0.4 }) : new T.MeshStandardMaterial({ map: w.tex.ball, roughness: 0.45 })));
   const trails = F.trails.map((t) => {
     const line = fine(t.pts), kick = t.kind === 'pass' || t.kind === 'shot', color = kick ? '#ffffff' : t.bib ? BIB : SHIRT[p.kids[t.kid].color], q = new T.Group(), hgt = 0.12 + t.kid * 0.004;
     const L = line.reduce((a, b, i) => a + (i ? Math.hypot(b[0] - line[i - 1][0], b[1] - line[i - 1][1]) : 0), 0);
     if (L > 5) [[0.5, '#15171a', 0.45, 0], [0, color, 1, 0.01]].forEach(([grow, c, op, dz]) => { const m = new T.MeshBasicMaterial({ color: c as string, transparent: true, opacity: op as number, side: T.DoubleSide, depthWrite: false }); m.userData.o = op; [ribbon(line, (kick ? 0.6 : 0.42) + (grow as number) * 0.5, hgt + (dz as number), t.kind === 'run' ? 1.3 : 0), head(line, 2 + (grow as number), hgt + (dz as number))].forEach((geo) => { const o = new T.Mesh(geo, m); o.renderOrder = 1 + (dz as number); q.add(o); junk.push(geo); }); junk.push(m); });
     q.visible = false; g.add(q); return { t, q };
   });
-  const mats = p.objects.filter((o) => o.type === 'mat').map((o) => ({ x: num(o.x, 0), y: num(o.y, 0), w: num(o.w, 16) / 2, h: num(o.h, 10) / 2 }));
+  const mats = p.objects.filter((o) => o.type === 'mat' || o.type === 'box' || (o.type === 'bench' && !p.tipped)).map((o) => { const t = num(o.rot, 0) % 180 !== 0, a = num(o.w, o.type === 'mat' ? 16 : 8) / 2, b = o.type === 'bench' ? 1.4 : num(o.h, o.type === 'mat' ? 10 : 6) / 2; return { x: num(o.x, 0), y: num(o.y, 0), w: t ? b : a, h: t ? a : b, top: o.type === 'mat' ? MAT_H : o.type === 'box' ? 3.4 : BENCH }; });
   w.s.add(g); w.s.background = new T.Color(hall ? '#cdb48f' : '#6aa85f');
-  return { play: p, F, g, figs, balls, trails, high: (x: number, y: number) => mats.reduce((a, m) => Math.max(a, MAT_H * Math.max(0, Math.min(1, 1 + Math.min(m.w - Math.abs(x - m.x), m.h - Math.abs(y - m.y))))), 0), end: () => { w.s.remove(g); junk.forEach((j) => j.dispose()); } };
+  return { play: p, F, g, figs, balls, trails, cones, high: (x: number, y: number, ball = false) => mats.reduce((a, m) => Math.max(a, (ball && m.top > MAT_H ? 0 : m.top) * Math.max(0, Math.min(1, 1 + Math.min(m.w - Math.abs(x - m.x), m.h - Math.abs(y - m.y))))), 0), end: () => { w.s.remove(g); junk.forEach((j) => j.dispose()); } };
 }
 
 const mix = (a: number, b: number, s: number) => a + (b - a) * s, ang = (a: number, b: number, s: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * s;
 export function frameAt(p: Play, sec: number): Frame {
   const { frames } = film(p), q = Math.max(0, Math.min(frames.length - 1.001, sec * FPS)), i = Math.floor(q), s = q - i, a = frames[i], b = frames[i + 1];
-  return { step: a.step, kids: a.kids.map((k, n) => { const l = b.kids[n]; return { ...k, x: mix(k.x, l.x, s), y: mix(k.y, l.y, s), dir: ang(k.dir, l.dir, s), v: mix(k.v, l.v, s), gait: mix(k.gait, l.gait, s) }; }), balls: a.balls.map((k, n) => { const l = b.balls[n]; return { ...k, x: mix(k.x, l.x, s), y: mix(k.y, l.y, s), z: mix(k.z, l.z, s), roll: mix(k.roll, l.roll, s) }; }) };
+  return { step: a.step, kids: a.kids.map((k, n) => { const l = b.kids[n]; return { ...k, x: mix(k.x, l.x, s), y: mix(k.y, l.y, s), dir: ang(k.dir, l.dir, s), v: mix(k.v, l.v, s), gait: mix(k.gait, l.gait, s) }; }), down: a.down, balls: a.balls.map((k, n) => { const l = b.balls[n]; return { ...k, x: mix(k.x, l.x, s), y: mix(k.y, l.y, s), z: mix(k.z, l.z, s), roll: mix(k.roll, l.roll, s) }; }) };
 }
 
 /** near: 0 = ganzes Feld, 1 = nah am wichtigsten Kind; fx/fy = geglätteter Mittelpunkt dafür */
@@ -172,7 +197,8 @@ export function draw(c: HTMLCanvasElement, p: Play, sec: number, view: View): bo
   if (w.set?.play !== p) { w.set?.end(); w.set = stage(w, p); }
   const S = w.set!, f = frameAt(p, sec), step = f.step, t0 = S.F.starts[step];
   f.kids.forEach((k, i) => S.figs[i].pose(k, S.high(k.x, k.y), sec));
-  f.balls.forEach((b, i) => { S.balls[i].position.copy(at(b.x, b.y, BALL_R + b.z)); S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / BALL_R); });
+  f.balls.forEach((b, i) => { const own = p.kids.findIndex((_, n) => ['hold', 'bounce'].includes(f.kids[n].pose) && Math.hypot(f.kids[n].x - b.x, f.kids[n].y - b.y) < 2.6); S.balls[i].position.copy(at(b.x, b.y, (p.balls[i].r || BALL_R) + b.z + (own < 0 ? S.high(b.x, b.y, true) : S.high(f.kids[own].x, f.kids[own].y)) + (f.kids.some((k) => k.pose === 'lie' && Math.abs((b.x - k.x) * Math.cos(k.dir) + (b.y - k.y) * Math.sin(k.dir)) < 5 && Math.abs((b.y - k.y) * Math.cos(k.dir) - (b.x - k.x) * Math.sin(k.dir)) < 2) ? 2.4 : 0) + (own < 0 ? 0 : 4))); S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / (p.balls[i].r || BALL_R)); });
+  f.down.forEach((t, i) => { const c = S.cones[i]; if (c) c.rotation.z = t < 0 || sec < t ? 0 : -Math.min(1, (sec - t) * 4) * 1.95; });
   // Wege des aktuellen Schritts: kurz vorher sichtbar, danach blasser
   S.trails.forEach(({ t, q }) => {
     const on = t.step === step && sec > t0 && sec > t.from - 1.6 && sec < t.to + 1.2; q.visible = on; if (!on) return;
@@ -187,11 +213,11 @@ export function draw(c: HTMLCanvasElement, p: Play, sec: number, view: View): bo
   // Sprechblasen direkt auf die Leinwand, damit sie immer lesbar bleiben
   const px = Math.max(13, c.clientWidth / 27) * (c.width / (c.clientWidth || c.width));
   x.font = `700 ${px}px ${view.font}`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  f.kids.forEach((k) => {
-    const label = k.say || (k.bib && p.bibLabel) || ''; if (!label) return;
+  f.kids.forEach((k, n) => {
+    const label = k.say || (k.bib && p.bibLabel) || p.kids[n].tag || ''; if (!label) return;
     const bib = !k.say;
-    const q = at(k.x, k.y, S.high(k.x, k.y) + TALL * 1.22).project(w.cam), bw = x.measureText(label).width + px * (bib ? 0.8 : 1.2), bh = px * (bib ? 1.4 : 1.9), X = ((q.x + 1) / 2) * c.width, Y = Math.max(bh + px, ((1 - q.y) / 2) * c.height), L = Math.max(4, Math.min(c.width - bw - 4, X - bw / 2));
-    x.fillStyle = bib ? BIB : '#ffffff'; x.beginPath(); x.roundRect(L, Y - bh - px * 0.5, bw, bh, bh / 2); x.fill(); x.beginPath(); x.moveTo(X - px * 0.5, Y - px * 0.6); x.lineTo(X + px * 0.5, Y - px * 0.6); x.lineTo(X, Y); x.fill();
+    const q = at(k.x, k.y, S.high(k.x, k.y) + TALL * (p.kids[n].adult ? 1.5 : ['sit', 'crouch', 'kneel', 'crawl'].includes(k.pose) ? 0.95 : 1.22)).project(w.cam), bw = x.measureText(label).width + px * (bib ? 0.8 : 1.2), bh = px * (bib ? 1.4 : 1.9), X = ((q.x + 1) / 2) * c.width, Y = Math.max(bh + px, ((1 - q.y) / 2) * c.height), L = Math.max(4, Math.min(c.width - bw - 4, X - bw / 2));
+    x.fillStyle = !bib ? '#ffffff' : p.kids[n].tag ? (p.kids[n].adult ? '#ffffff' : SHIRT[p.kids[n].color]) : BIB; x.beginPath(); x.roundRect(L, Y - bh - px * 0.5, bw, bh, bh / 2); x.fill(); x.beginPath(); x.moveTo(X - px * 0.5, Y - px * 0.6); x.lineTo(X + px * 0.5, Y - px * 0.6); x.lineTo(X, Y); x.fill();
     x.fillStyle = '#15171a'; x.fillText(label, L + bw / 2, Y - bh / 2 - px * 0.45);
   });
   return true;
