@@ -49,12 +49,13 @@ describe('Förderziel und Varianten', () => {
     expect(CALLS.annahme[0]).toBe('Sohle drauf!');
     expect(CALLS.schuss).toHaveLength(4); expect(CALLS.dribbling[3]).toBe('Körper zwischen Ball und Gegner!');
   });
-  it('suggestGoal nimmt schwächsten Technik-Bereich', () => {
-    const g = suggestGoal(kid('k1', { ratings: { schuss: 3, annahme: 2, ueberblick: 2, dribbling: 4, laufen: 1 } }), '2026-12-22');
+  it('suggestGoal nimmt den schwächsten Bereich, bei Gleichstand Technik zuerst', () => {
+    const g = suggestGoal(kid('k1', { ratings: { schuss: 3, annahme: 2, ueberblick: 2, dribbling: 4, laufen: 2 } }), '2026-12-22');
     expect(g).toMatchObject({ area: 'annahme', call: 'Sohle drauf!', status: 'offen', since: '2026-12-22' });
   });
-  it('suggestGoal ohne Technik-Bewertung → null', () => {
-    expect(suggestGoal(kid('k1', { ratings: { laufen: 1 } }), '2026-12-22')).toBe(null);
+  it('Laufen kann Förderziel sein, Miteinander nicht', () => {
+    expect(suggestGoal(kid('k1', { ratings: { laufen: 1 } }), '2026-12-22')?.area).toBe('laufen');
+    expect(suggestGoal(kid('k1', { ratings: { sozial: 1 } }), '2026-12-22')).toBe(null);
     expect(suggestGoal(kid('k1'), '2026-12-22')).toBe(null);
   });
   it('variantFor Bewertung 2 → leichter, 5 → schwerer, leer → normal, Override gewinnt', () => {

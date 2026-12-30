@@ -144,7 +144,7 @@ export function groupsByGoal(attendees: string[], s: State): string[][] {
   return out;
 }
 
-/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl und Koordination über focus */
+/** Passt die Übung zum Förderziel? Technik über tech, Ballgefühl, Koordination und Laufen über focus */
 export const goalFits = (area: GoalArea, ex: Exercise) => (ex.tech as string[]).includes(area) || (isDrillArea(area) && ex.focus.includes(area));
 
 /** 3× klappt bei einem Ziel mit Einzeltraining: Note um 1 erhöhen, damit rückt das Kind in die nächste Stufe. Zählung beginnt neu */

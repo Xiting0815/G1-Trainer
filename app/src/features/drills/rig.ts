@@ -5,10 +5,25 @@ import type { Foot, Touch, V3 } from '../../content/drills';
 
 export interface Key { ms: number; step: 0 | 1 | 2; hip: V3; turn: number; lean: number; R: Foot; L: Foot; ball: V3 | null; touch: Touch;
   /** Hände, nur bei Übungen mit Armen; sonst schwingen sie von selbst mit */
-  hR?: V3; hL?: V3 }
-export type Body = Omit<Key, 'ms' | 'step' | 'touch'>;
+  hR?: V3; hL?: V3;
+  /** Blick: up 0 = zum Ball, 1 = nach vorne zum Trainer; head = Kopf zur Seite drehen (Grad) */
+  up?: number; head?: number;
+  /** Was der Trainer zeigt und was das Kind ruft */
+  cue?: Cue;
+  /** Ballkontakt: weg = Ball schießt sofort los, stopp = Ball wird hier abgefangen */
+  hit?: 'weg' | 'stopp' }
+export interface Cue { show?: string; color?: string; say?: string }
+export type Body = Omit<Key, 'ms' | 'step' | 'touch' | 'cue' | 'hit'>;
 /** az = Blickwinkel, tall = Bildhöhe in cm bei ganzer Figur, advance = Weg nach vorne je Durchlauf, line = Linie am Boden */
-export interface Motion { keys: Key[]; az: number; tall?: number; advance?: number; line?: 'quer' | 'laengs' }
+export interface Motion { keys: Key[]; az: number; tall?: number; advance?: number; line?: 'quer' | 'laengs';
+  /** cut = läuft einmal durch und beginnt dann von vorne; spin = Körperdrehung je Durchlauf in Grad */
+  cut?: boolean; spin?: number;
+  /** Bildmitte [x, y]; follow = Kamera geht mit dem Kind mit */
+  at?: [number, number]; follow?: boolean; props?: Prop[];
+  /** Schritt für das kleine Standbild in Listen, sonst der zweite */
+  thumb?: 0 | 1 | 2 }
+/** Gegenstände am Boden. every = wiederholt sich nach vorne in diesem Abstand */
+export interface Prop { kind: 'cone' | 'goal' | 'wall' | 'spot' | 'line'; x: number; y: number; color?: string; every?: number; turn?: number }
 
 export const BALL = 9.5, ANKLE = 6, THIGH = 27, SHIN = 26, HIP_W = 6.2, ARM = 17.5, FOREARM = 16;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -61,23 +76,29 @@ export function legPoints(b: Body, side: Side): { hip: V3; knee: V3; ankle: V3 }
 }
 
 /* Weiche Bewegung durch alle Bilder: monotone kubische Kurve, stehende Füße bleiben fest */
-const flat = (k: Body): number[] => [...k.hip, k.turn, k.lean, ...k.R, ...k.L, ...(k.ball || [0, 0, 0]), ...(k.hR && k.hL ? [...k.hR, ...k.hL] : [])];
-const FORWARD = [1, 6, 11, 16, 19, 22];
-const cache = new WeakMap<Key[], { t: number[]; v: number[][]; m: number[][]; total: number }>();
-function curve({ keys, advance = 0 }: Motion) {
+const flat = (k: Body): number[] => [...k.hip, k.turn, k.lean, ...k.R, ...k.L, ...(k.ball || [0, 0, 0]), ...(k.hR && k.hL ? [...k.hR, ...k.hL] : []), k.up || 0, k.head || 0];
+const FORWARD = [1, 6, 11, 16];
+const cache = new WeakMap<Key[], { t: number[]; v: number[][]; m: number[][]; e: number[][]; total: number }>();
+/** Was am Ende des Durchlaufs dazukommt, damit der nächste nahtlos anschließt */
+const wrap = (m: Motion, j: number) => (FORWARD.includes(j) ? m.advance || 0 : j === 3 || j === 13 ? m.spin || 0 : j === 8 ? -(m.spin || 0) : 0);
+function curve(mo: Motion) {
+  const { keys, cut } = mo;
   let c = cache.get(keys);
   if (c) return c;
   const n = keys.length, v = keys.map(flat), t: number[] = [];
   let total = 0;
   keys.forEach((k) => { t.push(total); total += k.ms; });
-  const d = v.map((a, i) => a.map((x, j) => (v[(i + 1) % n][j] + (i === n - 1 && FORWARD.includes(j) ? advance : 0) - x) / keys[i].ms));
+  const d = v.map((a, i) => a.map((x, j) => (i === n - 1 ? (cut ? 0 : v[0][j] + wrap(mo, j) - x) : v[i + 1][j] - x) / keys[i].ms));
   const m = v.map((a, i) => a.map((_, j) => {
     const p = d[(i + n - 1) % n][j], q = d[i][j];
     if (p * q <= 0) return 0;
     const h0 = keys[(i + n - 1) % n].ms, h1 = keys[i].ms, w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
     return (w1 + w2) / (w1 / p + w2 / q);
   }));
-  cache.set(keys, (c = { t, v, m, total }));
+  // Ballkontakt hat zwei Seiten: der Schuss beginnt sofort mit Tempo, die Annahme endet mit Tempo
+  const e = m.map((a, i) => (keys[i].hit ? a.map((x, j) => (j < 15 || j > 17 ? x : keys[i].hit === 'stopp' ? d[(i + n - 1) % n][j] * 0.8 : 0)) : a));
+  keys.forEach((k, i) => { if (k.hit) [15, 16, 17].forEach((j) => { m[i][j] = k.hit === 'weg' ? d[i][j] * 1.6 : 0; }); });
+  cache.set(keys, (c = { t, v, m, e, total }));
   return c;
 }
 export const motionMs = (m: Motion) => curve(m).total;
@@ -87,9 +108,9 @@ export function bodyAt(m: Motion, ms: number): { body: Body; key: Key; touch: To
   let i = n - 1;
   while (c.t[i] > T) i--;
   const h = keys[i].ms, s = (T - c.t[i]) / h, j = (i + 1) % n, s2 = s * s, s3 = s2 * s;
-  const a = c.v[i].map((x, k) => (2 * s3 - 3 * s2 + 1) * x + (s3 - 2 * s2 + s) * h * c.m[i][k] + (3 * s2 - 2 * s3) * (c.v[j][k] + (j === 0 && FORWARD.includes(k) ? advance : 0)) + (s3 - s2) * h * c.m[j][k]);
+  const a = c.v[i].map((x, k) => (2 * s3 - 3 * s2 + 1) * x + (s3 - 2 * s2 + s) * h * c.m[i][k] + (3 * s2 - 2 * s3) * (j === 0 ? (m.cut ? x : c.v[0][k] + wrap(m, k)) : c.v[j][k]) + (s3 - s2) * h * c.e[j][k]);
   const touch = keys[i].touch && (keys[j].touch === keys[i].touch || s < 0.3) ? keys[i].touch : null;
-  return { key: keys[i], touch, travel: (advance * T) / c.total, body: { hip: a.slice(0, 3) as V3, turn: a[3], lean: a[4], R: a.slice(5, 10) as Foot, L: a.slice(10, 15) as Foot, ball: keys[i].ball ? (a.slice(15, 18) as V3) : null, ...(a.length > 18 ? { hR: a.slice(18, 21) as V3, hL: a.slice(21, 24) as V3 } : {}) } };
+  return { key: keys[i], touch, travel: m.follow ? a[1] - c.v[0][1] : (advance * T) / c.total, body: { hip: a.slice(0, 3) as V3, turn: a[3], lean: a[4], R: a.slice(5, 10) as Foot, L: a.slice(10, 15) as Foot, ball: keys[i].ball ? (a.slice(15, 18) as V3) : null, up: a[a.length - 2], head: a[a.length - 1], ...(a.length > 20 ? { hR: a.slice(18, 21) as V3, hL: a.slice(21, 24) as V3 } : {}) } };
 }
 
 /* Schuhform: Länge ab Knöchel, halbe Breite, Höhe über der Sohle */

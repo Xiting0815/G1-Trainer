@@ -20,6 +20,8 @@ describe('Einzeltraining', () => {
     const s = st([kid('a', { ballgefuehl: 1, koordination: 4 }, { goal: goal('koordination') }), kid('b', { ballgefuehl: 4, koordination: 2 }), kid('c', { ballgefuehl: 2, koordination: 3 })]);
     expect(suggestArea(['a', 'b', 'c'], s)).toBe('koordination');
     expect(suggestArea(['c'], s)).toBe('ballgefuehl');
+    expect(suggestArea(['d'], st([kid('d', { ballgefuehl: 3, laufen: 2, schuss: 4 })]))).toBe('laufen');
+    expect(suggestArea(['e'], st([kid('e', { ballgefuehl: 3, annahme: 1, dribbling: 1 }, { goal: goal('dribbling') })]))).toBe('dribbling');
     const p = generate({ venue: 'halle', attendees: [], focus: 'auto', state: st(), mode: 'solo', day: '2026-12-01' });
     expect(p.einzel!.area).toBe('ballgefuehl');
     expect(suggestArea([], st([], { sessions: [{ ...p, date: '2026-12-01T10:00:00Z' }] }))).toBe('koordination');
@@ -52,12 +54,13 @@ describe('Einzeltraining', () => {
   });
 });
 
-describe('Ballgefühl und Koordination als Förderziel', () => {
+describe('Ballgefühl, Koordination und Laufen als Förderziel', () => {
   it('werden gespeichert, vorgeschlagen und passen zu Übungen', () => {
     expect(normKid(kid('a', null, { goal: goal('ballgefuehl') }))!.goal?.area).toBe('ballgefuehl');
     const k = normKid(kid('a', { schuss: 3, ballgefuehl: 2, koordination: 4 }))!;
     expect(suggestGoal(k)?.area).toBe('ballgefuehl');
     expect(goalFits('ballgefuehl', byId('d-ampel-dribbling')!)).toBe(true);
+    expect(goalFits('laufen', byId('d-funino')!)).toBe(byId('d-funino')!.focus.includes('laufen'));
     expect(goalFits('koordination', byId('d-funino')!)).toBe(false);
     const s = st([kid('a', null, { goal: goal('koordination') })]);
     expect(hintsData({ attendees: null, variantOverride: {} } as any, byId('d-ampel-dribbling')!, s).goals.length).toBe(1);
@@ -65,7 +68,7 @@ describe('Ballgefühl und Koordination als Förderziel', () => {
   it('3× klappt: Note steigt um 1, Zählung beginnt neu', () => {
     const obs = [1, 2, 3].map((i) => ({ date: `2026-12-0${i + 1}T10:00:00Z`, planId: 'p' + i, ok: true }));
     const s = st([kid('a', { ballgefuehl: 2, schuss: 3 }, { goal: goal('ballgefuehl'), goalObs: obs }), kid('b', { annahme: 2 }, { goal: goal('annahme'), goalObs: obs }), kid('c', { ballgefuehl: 5 }, { goal: goal('ballgefuehl'), goalObs: obs })]);
-    expect(s.kids.map(canLevelUp)).toEqual([true, false, false]);
+    expect(s.kids.map(canLevelUp)).toEqual([true, true, false]);
     expect(levelUp(s, 'a', '2026-12-05T10:00:00Z')).toBe(true);
     expect(s.kids[0].ratings).toMatchObject({ ballgefuehl: 3, schuss: 3 });
     expect(canLevelUp(s.kids[0])).toBe(false);

@@ -35,13 +35,13 @@ export const TECH: { key: TechArea; label: string; short: string }[] = [
   { key: 'dribbling', label: 'Lauf mit dem Ball', short: 'Dribbling' },
 ];
 export const TECH_KEYS = TECH.map((t) => t.key);
-/** Bereiche, die ein Förderziel sein können */
-export type GoalArea = TechArea | 'ballgefuehl' | 'koordination';
-/** Bereiche mit Einzeltraining. Weitere Bereiche: hier ergänzen und Übungen in drills.ts anlegen */
-export type DrillArea = Extract<GoalArea, 'ballgefuehl' | 'koordination'>;
-export const DRILL_AREAS: { key: DrillArea; label: string }[] = [{ key: 'ballgefuehl', label: 'Ballgefühl' }, { key: 'koordination', label: 'Koordination' }];
+/** Bereiche, die ein Förderziel sein können. Für jeden gibt es Einzelübungen in drills.ts */
+export type GoalArea = TechArea | 'ballgefuehl' | 'koordination' | 'laufen';
+export type DrillArea = GoalArea;
+export const GOAL_AREAS: { key: GoalArea; short: string }[] = [...TECH.map((t) => ({ key: t.key as GoalArea, short: t.short })), { key: 'ballgefuehl', short: 'Ballgefühl' }, { key: 'koordination', short: 'Koordination' }, { key: 'laufen', short: 'Laufen' }];
+/** Reihenfolge im Einzeltraining: Grundlagen zuerst */
+export const DRILL_AREAS: { key: DrillArea; label: string }[] = [{ key: 'ballgefuehl', label: 'Ballgefühl' }, { key: 'koordination', label: 'Koordination' }, { key: 'laufen', label: 'Laufen' }, ...TECH.map((t) => ({ key: t.key as DrillArea, label: t.short }))];
 export const isDrillArea = (a: unknown): a is DrillArea => DRILL_AREAS.some((d) => d.key === a);
-export const GOAL_AREAS: { key: GoalArea; short: string }[] = [...TECH.map((t) => ({ key: t.key as GoalArea, short: t.short })), { key: 'ballgefuehl', short: 'Ballgefühl' }, { key: 'koordination', short: 'Koordination' }];
 export const GOAL_KEYS = GOAL_AREAS.map((g) => g.key);
 export const goalLabel = (k: string) => GOAL_AREAS.find((g) => g.key === k)?.short || k;
 export const techLabel = (k: string) => TECH.find((t) => t.key === k)?.short || k;

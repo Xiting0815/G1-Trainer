@@ -12,20 +12,21 @@ export const STAGES: Stage[] = [1, 2, 3];
 export const stageOf = (kid: Kid, area: DrillArea): Stage => { const v = kid.ratings?.[area] ?? 0; return v >= 4 ? 3 : v === 3 ? 2 : 1; };
 export const kidStage = (e: Einzel, kid: Kid): Stage => e.stage[kid.id] || stageOf(kid, e.area);
 
-/** Bereich, in dem das Kind eher Förderung braucht: Förderziel zuerst, sonst die schwächere Note */
-export function needArea(kid: Kid): DrillArea | null {
+/** Bereiche, in denen das Kind am ehesten Förderung braucht: das Förderziel, sonst alle mit der schwächsten Note */
+export function needAreas(kid: Kid): DrillArea[] {
   const g = openGoal(kid);
   const hit = DRILL_AREAS.find((a) => a.key === g?.area);
-  if (hit) return hit.key;
-  const r = DRILL_AREAS.map((a) => ({ k: a.key, v: kid.ratings?.[a.key] })).filter((x): x is { k: DrillArea; v: number } => !!x.v).sort((a, b) => a.v - b.v);
-  return r.length && (r.length === 1 || r[0].v < r[1].v) ? r[0].k : null;
+  if (hit) return [hit.key];
+  const r = DRILL_AREAS.map((a) => ({ k: a.key, v: kid.ratings?.[a.key] })).filter((x): x is { k: DrillArea; v: number } => !!x.v);
+  const low = Math.min(...r.map((x) => x.v));
+  return r.filter((x) => x.v === low).map((x) => x.k);
 }
 const lastArea = (s: State) => s.sessions.filter((p) => p.einzel).sort((a, b) => b.day.localeCompare(a.day))[0]?.einzel!.area;
 
 /** Bereich, den die meisten Kinder brauchen; bei Gleichstand der, der länger nicht dran war */
 export function suggestArea(kidIds: string[], s: State): DrillArea {
   const n = new Map(DRILL_AREAS.map((a) => [a.key, 0]));
-  s.kids.forEach((k) => { if (!kidIds.includes(k.id)) return; const a = needArea(k); if (a) n.set(a, n.get(a)! + 1); });
+  s.kids.forEach((k) => { if (!kidIds.includes(k.id)) return; needAreas(k).forEach((a) => n.set(a, n.get(a)! + 1)); });
   const last = lastArea(s);
   return DRILL_AREAS.map((a) => a.key).sort((a, b) => n.get(b)! - n.get(a)! || Number(a === last) - Number(b === last))[0];
 }

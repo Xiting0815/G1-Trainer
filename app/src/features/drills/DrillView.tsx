@@ -28,7 +28,7 @@ export function DrillThumb({ drill }: { drill: Drill }) {
     const o = new IntersectionObserver((e) => {
       if (!e.some((x) => x.isIntersecting)) return;
       o.disconnect();
-      scene().then((s) => { if (live && fit(c)) s.draw(c, m, stepMs(m, 1), { az: m.az, el: EL, whole: !!m.tall }); }).catch(() => {});
+      scene().then((s) => { if (live && fit(c)) s.draw(c, m, stepMs(m, m.thumb ?? 1), { az: m.az, el: EL, whole: !!m.tall }); }).catch(() => {});
     }, { rootMargin: '200px' });
     o.observe(c);
     return () => { live = false; o.disconnect(); };

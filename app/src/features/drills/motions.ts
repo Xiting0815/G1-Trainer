@@ -1,28 +1,12 @@
 /* Bewegungsabläufe der 3D-Animationen. Die Ballgefühl-Übungen sind dem Video Bild für Bild nachgestellt.
  * Jedes Bild gilt ab seinem Beginn, ms = Dauer bis zum nächsten. Prüfregeln stehen in tests/unit/drills.test.ts. */
 import type { Foot, Touch, V3 } from '../../content/drills';
-import { add, BALL, inside, legPoints, outside, sole, trunk, unit, type Key, type Motion } from './rig';
-
-const b = (x: number, y: number): V3 => [x, y, BALL];
-/** Fuß steht flach am Boden */
-const st = (x: number, y: number, yaw = 10): Foot => [x, y, 6, yaw, 0];
-type K = { hip: V3; R: Foot; L: Foot; ball?: V3 | null; turn?: number; lean?: number; hR?: V3; hL?: V3 };
-const k = (ms: number, step: 0 | 1 | 2, p: K, touch: Touch = null): Key => ({ turn: 0, lean: 6, ball: null, ...p, ms, step, touch });
-const mx = <T extends number[]>(v: T): T => [-v[0], ...v.slice(1)] as T;
-const swap = (t: Touch): Touch => (t ? ((t.endsWith('R') ? t.replace('R', 'L') : t.replace('L', 'R')) as Touch) : null);
-const mirror = (a: Key): Key => ({ ...a, hip: mx(a.hip), turn: -a.turn, R: mx(a.L), L: mx(a.R), ball: a.ball && mx(a.ball), touch: swap(a.touch), ...(a.hR && a.hL ? { hR: mx(a.hL), hL: mx(a.hR) } : {}) });
-const both = (a: Key[]) => [...a, ...a.map(mirror)];
-/** Gleiche Bewegung mit der anderen Seite, dort gehören die Bilder zu anderen Schritten */
-const other = (a: Key[], steps: (0 | 1 | 2)[]) => [...a, ...a.map((x, i) => ({ ...mirror(x), step: steps[i] }))];
-const S = 'sohle-R' as const, I = 'seite-R' as const;
-
-/* Arme: Hände relativ zur Hüfte */
-const arms = (hip: V3, x: number, y: number, z: number) => ({ hR: add(hip, [-x, y, z]), hL: add(hip, [x, y, z]) });
-/** Beide Hände seitlich am Ball */
-const hold = (ball: V3, dy = -2) => ({ ball, hR: add(ball, [-10.5, dy, -3]), hL: add(ball, [10.5, dy, -3]) });
-const down = (hip: V3) => arms(hip, 18, 7, 7);
+import { add, BALL, inside, legPoints, outside, sole, trunk, unit, type Motion } from './rig';
+import { arms, b, both, hold, down, I, k, mirror, other, S, st } from './moves';
+import { TECHNIK } from './technik';
 
 export const MOTIONS: Record<string, Motion> = {
+  ...TECHNIK,
   'bg-streicheln': { az: 42, keys: (() => {
     const p = { hip: [4, -2, 54] as V3, L: st(11, -7) };
     const r = (ms: number, step: 0 | 1 | 2, y: number, reach: number) => k(ms, step, { ...p, R: sole('R', b(0, y), reach), ball: b(0, y) }, S);

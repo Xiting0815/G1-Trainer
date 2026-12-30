@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import { ACTIVE, byId, DRILL_AREAS, TECH, type DrillArea, type TechArea } from '../../content';
+import { ACTIVE, byId, TECH, type DrillArea, type TechArea } from '../../content';
 import { drillById, DRILLS } from '../../content/drills';
-import { DrillDetail, DrillList } from '../drills/Einzel';
+import { AreaPick, DrillDetail, DrillList } from '../drills/Einzel';
 import { Button, Chip, Empty, PageHead, Segmented } from '../../ui/components';
 import { state } from '../../state/store';
 import { ExerciseCard, FavButton, roleLabel } from './ExerciseCard';
@@ -24,8 +24,8 @@ export function Library() {
   return (
     <div class="stack-l">
       <PageHead label="Planen" title="Übungen"><Button variant="ghost" icon="left" href="#/planen">Zurück</Button></PageHead>
-      <Segmented label="Art" value={f.drill || 'gruppe'} onChange={(v) => set({ drill: v === 'gruppe' ? null : v })} options={[{ value: 'gruppe' as 'gruppe' | DrillArea, label: 'Gruppe' }, ...DRILL_AREAS.map((a) => ({ value: a.key as 'gruppe' | DrillArea, label: a.label }))]} />
-      {f.drill && <><div class="soft small">{DRILLS.filter((d) => d.area === f.drill).length} Einzelübungen</div><DrillList area={f.drill} /></>}
+      <Segmented label="Art" value={f.drill ? 'einzel' : 'gruppe'} onChange={(v) => set({ drill: v === 'gruppe' ? null : f.drill || 'ballgefuehl' })} options={[{ value: 'gruppe', label: 'Gruppe' }, { value: 'einzel', label: 'Einzeln' }]} />
+      {f.drill && <><AreaPick value={f.drill} onChange={(a) => set({ drill: a })} /><div class="soft small">{DRILLS.filter((d) => d.area === f.drill).length} Einzelübungen</div><DrillList area={f.drill} /></>}
       {!f.drill && <>
       <input class="input" type="search" placeholder="Übung suchen" value={f.q} onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
       <div class="stack">
