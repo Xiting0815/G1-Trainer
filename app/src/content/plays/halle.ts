@@ -3,7 +3,7 @@ export const HALLE: Record<string, Draft> = {
   'h-ballzauberer': {
     focus: 'a a a', balls: 'ab 26,17, db 70,15, eb 30,45, fb 70,45',
     kids: {
-      'tr coach 50,54 ^ @50,20': 'wait:2.8 |2 say@2.2:Simsalabim! wait:2.4 |3 say@2.4:Hokuspokus!',
+      'tr coach 50,65 ^ @50,20': 'wait:2.8 |2 say@2.2:Simsalabim! wait:2.4 |3 say@2.4:Hokuspokus!',
       'a red 23,16 ab': '>34,22>44,20 | pose:sole | pose: 3>47,20 face:30,20 3>43,20 face:60,20 3>47,20', 'd blue 73,14 db': '>62,18>60,30 | pose:sole | pose: 3>60,33 face:60,10 3>60,29 face:60,50 3>60,33',
       'e yellow 27,46 eb': '>38,44>44,38 | pose:sole | pose: 3>47,38 face:30,38 3>43,38 face:60,38 3>47,38', 'f green 73,46 fb': '>80,38>76,28 | pose:sole | pose: 3>73,28 face:90,28 3>77,28 face:60,28 3>73,28',
     },
@@ -26,12 +26,12 @@ export const HALLE: Record<string, Draft> = {
     },
   },
   'h-fuchsschwanz-jagd': {
-    focus: 'a a a', balls: 'ab 28,19, db 70,17, eb 31,45, fb 72,45, s 200,200', bibLabel: 'Jäger',
+    focus: 'a a a', balls: 'ab 28,19, db 70,17, eb 31,45, fb 72,45', bibLabel: 'Jäger',
     captions: ['Die Füchse dribbeln, das Leibchen steckt hinten locker in der Hose', 'Zwei Jäger versuchen, Schwänze zu ziehen', 'Schwanz verloren? Aufheben, wieder einstecken und weiterdribbeln'],
     kids: {
       'j1 white 50,20 +': '7>48,28 |2 tag:a say@1.6:Hab_ihn! |3 7>30,20', 'j2 white 50,46 +': '7>56,42 | wait:.3 7>66,48 | 7>70,34',
-      'a red 25,18 ab': '9>34,24>38,32 | 8>30,40>24,36 ?gefangen:a wait:.4 | pose:crouch wait:1.6 pose: say@1.6:Wieder_dran! 9>32,46>46,50', 'd blue 73,16 db': '9>64,20>62,28 | 8>72,18 | 8>58,14>48,18',
-      'e yellow 28,46 eb': '9>38,46>42,40 | 8>46,52>36,52 | 8>22,52', 'f green 75,46 fb': '8>80,36>76,30 | 8>82,40 | 8>78,50>62,50',
+      'a red 25,18 ab ~': '9>34,24>38,32 | 8>30,40>24,36 ?gefangen:a wait:.4 | pose:crouch wait:1.6 pose: tail:1 say@1.6:Wieder_dran! 9>32,46>46,50', 'd blue 73,16 db ~': '9>64,20>62,28 | 8>72,18 | 8>58,14>48,18',
+      'e yellow 28,46 eb ~': '9>38,46>42,40 | 8>46,52>36,52 | 8>22,52', 'f green 75,46 fb ~': '8>80,36>76,30 | 8>82,40 | 8>78,50>62,50',
     },
   },
   'h-linien-stadt': {
@@ -158,7 +158,7 @@ export const HALLE: Record<string, Draft> = {
     tipped: true, focus: 'a a e', balls: 'b 36,23',
     captions: ['2 gegen 2: jedes Team will die Bank der anderen treffen', 'Treffer = Punkt, der Ball prallt zurück und es geht einfach weiter', 'Ball im Aus: das andere Team dribbelt ihn wieder ein'],
     kids: {
-      'a red 33,22 b': '>46,18>58,22 |2 >70,28 shot:93.8,31>80,42 say@1.4:Bumm! wait:1.2 |3 8>56,28', 'd red 30,44': '8>48,44>58,46 | 8>66,46 | 8>44,42', 'e blue 64,30': '7>68,34 | 7>78,38 get:b face:70,60 pass:69,66 wait:.8 | 8>66,30', 'f blue 60,14': '7>68,16 | 7>78,20 | 8>70,40',
+      'a red 33,22 b': '>46,18>58,22 |2 >70,28 shot:93.8,31>80,42 say@1.4:Bumm! wait:1.2 |3 8>56,28', 'd red 30,44': '8>48,44>58,46 | 8>66,46 | take:b >60,50>46,42', 'e blue 64,30': '7>68,34 | 7>78,38 get:b face:70,60 pass:69,66 wait:.8 | 8>66,30', 'f blue 60,14': '7>68,16 | 7>78,20 | 8>70,40',
     },
   },
   'h-fliegender-teppich': {
@@ -171,7 +171,7 @@ export const HALLE: Record<string, Draft> = {
   'h-riese-rumpelbumm': {
     focus: 'a a a', balls: 'ab 12,12, db 12,26, eb 12,40, fb 12,54', captions: ['Alle Zwerge dribbeln gleichzeitig Richtung Schloss', 'Hinter der Hütchenlinie schießen, der Riese wehrt mit den Füßen ab', 'Ball holen, zurück zur Startlinie dribbeln und gleich wieder los'],
     kids: {
-      'r coach 89,32 ^ #Riese @50,32': '5>89,36 |2 5>89,33 wait:1.6 say@1.6:Uaaah! |3 say@2:Chrrr…',
+      'r coach 89,32 ^ #Riese @50,32': '5>89,36 |2 5>89,33 wait:1.6 say@1.6:Uaaah! |3 5>89,31',
       'a red 9,12 ab': '>40,14>71,12 | wait:.7 shot:98.6,14 wait:.6 cheer | take:ab >86,5>50,4>24,6>12,12', 'd blue 9,26 db': '>40,25>70,26 | wait:1.1 shot:86.5,32>66,34 wait:.8 | take:db >48,38>12,28',
       'e yellow 9,40 eb': '>40,39>71,39 | wait:1.9 shot:98.6,48 wait:.8 | wait:.8 take:eb >84,60>56,56>14,42', 'f green 9,54 fb': '>40,52>71,52 | wait:.9 shot:98.6,51.5 wait:.6 cheer | take:fb >86,60>50,61>12,54',
     },

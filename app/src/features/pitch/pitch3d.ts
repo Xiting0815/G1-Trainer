@@ -15,7 +15,7 @@ const at = (x: number, y: number, h = 0) => new T.Vector3(x - 50, h, y - 32);
 /* Gemeinsame Formen, Maße für ein Kind der Höhe 1 */
 const G = {
   thigh: new T.CapsuleGeometry(0.052, 0.15, 4, 12), shin: new T.CapsuleGeometry(0.04, 0.15, 4, 12), foot: new T.CapsuleGeometry(0.04, 0.09, 4, 10),
-  short: new T.CylinderGeometry(0.066, 0.08, 0.15, 14), hips: new T.SphereGeometry(0.112, 18, 12), body: new T.CapsuleGeometry(0.115, 0.17, 6, 18), bib: new T.CylinderGeometry(0.128, 0.136, 0.22, 20, 1, true),
+  short: new T.CylinderGeometry(0.066, 0.08, 0.15, 14), hips: new T.SphereGeometry(0.112, 18, 12), body: new T.CapsuleGeometry(0.115, 0.17, 6, 18), tail: new T.BoxGeometry(0.13, 0.36, 0.03).translate(0, -0.15, 0), bib: new T.CylinderGeometry(0.128, 0.136, 0.22, 20, 1, true),
   sleeve: new T.CapsuleGeometry(0.045, 0.07, 4, 10), arm: new T.CapsuleGeometry(0.031, 0.1, 4, 10), hand: new T.SphereGeometry(0.036, 10, 8),
   head: new T.SphereGeometry(0.118, 24, 18), hair: new T.SphereGeometry(0.126, 24, 16, 0, Math.PI * 2, 0, 1.6), eye: new T.SphereGeometry(0.014, 8, 6), neck: new T.CylinderGeometry(0.04, 0.045, 0.06, 10),
 };
@@ -23,7 +23,7 @@ const M = { short: std('#27303d'), sock: std('#f4f4f0'), shoe: std('#20242a', { 
 const SKIN = ['#e0ab86', '#c98d63', '#8d5b3c', '#edc3a2'].map((c) => std(c)), HAIR = ['#5b3a22', '#241a14', '#1a1512', '#c99a4e', '#7a4a26'].map((c) => std(c));
 
 class Figure {
-  root = new T.Group(); private lift = new T.Group(); private trunk = new T.Group(); private bib: T.Mesh; private legs: T.Group[] = []; private knees: T.Group[] = []; private arms: T.Group[] = []; private elbows: T.Group[] = []; private head = new T.Group();
+  root = new T.Group(); private lift = new T.Group(); private trunk = new T.Group(); private bib: T.Mesh; private tail: T.Mesh; private legs: T.Group[] = []; private knees: T.Group[] = []; private arms: T.Group[] = []; private elbows: T.Group[] = []; private head = new T.Group();
   constructor(shirt: string, n: number, big = 1) {
     const sk = SKIN[n % SKIN.length], sh = std(shirt), put = (p: T.Object3D, g: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; };
     this.root.add(this.lift); this.root.scale.setScalar(TALL * big * (0.95 + ((n * 7) % 5) * 0.025)); this.lift.add(this.trunk);
@@ -39,6 +39,7 @@ class Figure {
     });
     this.trunk.position.y = 0.46;
     put(this.trunk, G.body, sh, 0, 0.18).scale.z = 0.8; this.bib = put(this.trunk, G.bib, M.bib, 0, 0.17); this.bib.scale.z = 0.82;
+    this.tail = put(this.lift, G.tail, M.bib, 0, 0.4, -0.13); this.tail.rotation.x = 0.25;
     put(this.trunk, G.neck, sk, 0, 0.36); this.head.position.y = 0.47; this.trunk.add(this.head);
     put(this.head, G.head, sk); const h = put(this.head, G.hair, HAIR[n % HAIR.length], 0, 0.008, -0.008); h.rotation.x = -0.45;
     [-1, 1].forEach((s) => put(this.head, G.eye, M.eye, s * 0.042, 0.01, 0.11));
@@ -53,7 +54,8 @@ class Figure {
       this.arms[i].rotation.set(sw * 0.8 * run, 0, s * (0.16 + 0.05 * run)); this.elbows[i].rotation.x = -0.25 - run * 1.05;
     });
     // Schuss: rechtes Bein holt aus, trifft bei 40 %, schwingt durch
-    if (k.kick > 0 && k.pose !== 'kneel') {
+    if (k.kick > 0 && k.pose === 'throw') { const r = k.kick < 0.4 ? -2.6 * Math.min(1, k.kick * 5) : -1.2; [0, 1].forEach((i) => { this.arms[i].rotation.set(r, 0, 0); this.elbows[i].rotation.x = k.kick < 0.4 ? -0.6 : 0; }); }
+    else if (k.kick > 0 && k.pose !== 'kneel') {
       const t = k.kick, e = (x: number) => x * x * (3 - 2 * x), g = t < 0.25 ? e(t / 0.25) * 0.85 : t < 0.55 ? 0.85 - e((t - 0.25) / 0.3) * 1.95 : -1.1 * (1 - e((t - 0.55) / 0.45));
       this.legs[0].rotation.x = g; this.knees[0].rotation.x = t < 0.25 ? e(t / 0.25) * 1.3 : Math.max(0.05, 1.3 * (1 - (t - 0.25) / 0.15)); this.legs[1].rotation.x = 0.05; this.knees[1].rotation.x = 0.15;
       this.arms[1].rotation.set(g * 0.8, 0, 0.9); this.arms[0].rotation.set(-g * 0.6, 0, -0.5); this.trunk.rotation.x = 0.08 - g * 0.12;
@@ -69,7 +71,7 @@ class Figure {
     const still = k.v < 1.5, wave = Math.sin(k.gait);
     if (k.kick === 0 || k.pose === 'kneel') switch (k.pose) {
       case 'sole': if (still) { this.legs[0].rotation.x = -0.75; this.knees[0].rotation.x = 0.75; } break;
-      case 'hold': arms(-0.75, -0.95, -0.12); break;
+      case 'hold': case 'throw': arms(-0.75, -0.95, -0.12); break;
       case 'tunnel': legs(0, 0, 0.5); arms(0, -0.2, 0.7); this.lift.position.y = -0.055; break;
       case 'crouch': legs(-1.9, 2.4); arms(-1, -1.2); this.trunk.rotation.x = 0.5; this.lift.position.y = -0.24; break;
       case 'sit': legs(-1.5, 0.15, 0.12); arms(0.4, 0, 0.3); this.lift.position.y = -0.36; break;
@@ -82,7 +84,7 @@ class Figure {
       case 'point': this.arms[0].rotation.set(-1.5, 0, 0); this.elbows[0].rotation.x = 0; break;
       case 'bounce': case 'hop': if (!still) { const j = Math.abs(Math.sin(k.gait * 0.8)); legs(-0.5 * (1 - j), 0.9 * (1 - j)); this.lift.position.y = j * 0.16 - (1 - j) * 0.04; arms(-0.6 - j * (k.pose === 'hop' ? 1 : 0), -0.6); } break;
     }
-    this.bib.visible = k.bib;
+    this.bib.visible = k.bib; this.tail.visible = k.tail; this.tail.rotation.x = 0.25 + run * (0.55 + 0.15 * a);
   }
   dispose() { ((this.trunk.children.find((o) => (o as T.Mesh).geometry === G.body) as T.Mesh).material as T.Material).dispose(); }
 }
@@ -197,7 +199,7 @@ export function draw(c: HTMLCanvasElement, p: Play, sec: number, view: View): bo
   if (w.set?.play !== p) { w.set?.end(); w.set = stage(w, p); }
   const S = w.set!, f = frameAt(p, sec), step = f.step, t0 = S.F.starts[step];
   f.kids.forEach((k, i) => S.figs[i].pose(k, S.high(k.x, k.y), sec));
-  f.balls.forEach((b, i) => { const own = p.kids.findIndex((_, n) => ['hold', 'bounce'].includes(f.kids[n].pose) && Math.hypot(f.kids[n].x - b.x, f.kids[n].y - b.y) < 2.6); S.balls[i].position.copy(at(b.x, b.y, (p.balls[i].r || BALL_R) + b.z + (own < 0 ? S.high(b.x, b.y, true) : S.high(f.kids[own].x, f.kids[own].y)) + (f.kids.some((k) => k.pose === 'lie' && Math.abs((b.x - k.x) * Math.cos(k.dir) + (b.y - k.y) * Math.sin(k.dir)) < 5 && Math.abs((b.y - k.y) * Math.cos(k.dir) - (b.x - k.x) * Math.sin(k.dir)) < 2) ? 2.4 : 0) + (own < 0 ? 0 : 4))); S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / (p.balls[i].r || BALL_R)); });
+  f.balls.forEach((b, i) => { const own = p.kids.findIndex((_, n) => ['hold', 'throw', 'bounce'].includes(f.kids[n].pose) && Math.hypot(f.kids[n].x - b.x, f.kids[n].y - b.y) < 2.6); S.balls[i].position.copy(at(b.x, b.y, (p.balls[i].r || BALL_R) + b.z + (own < 0 ? S.high(b.x, b.y, true) : S.high(f.kids[own].x, f.kids[own].y)) + (f.kids.some((k) => k.pose === 'lie' && Math.abs((b.x - k.x) * Math.cos(k.dir) + (b.y - k.y) * Math.sin(k.dir)) < 5 && Math.abs((b.y - k.y) * Math.cos(k.dir) - (b.x - k.x) * Math.sin(k.dir)) < 2) ? 2.4 : 0) + (own < 0 ? 0 : 4))); S.balls[i].quaternion.setFromAxisAngle(new T.Vector3(Math.sin(b.dir), 0, -Math.cos(b.dir)), b.roll / (p.balls[i].r || BALL_R)); });
   f.down.forEach((t, i) => { const c = S.cones[i]; if (c) c.rotation.z = t < 0 || sec < t ? 0 : -Math.min(1, (sec - t) * 4) * 1.95; });
   // Wege des aktuellen Schritts: kurz vorher sichtbar, danach blasser
   S.trails.forEach(({ t, q }) => {

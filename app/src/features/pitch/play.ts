@@ -13,14 +13,14 @@ export type Cmd =
   | ['steal', string]                 // Ball erobern und selbst behalten
   | ['drop'] | ['pose', Pose] | ['toss' | 'punt', number] // Haltung bis zur nächsten; Ball in den Händen hochwerfen und fangen
   | ['say', string, number?] | ['cheer'] | ['wait', number]
-  | ['bib', boolean] | ['face', Pt]
+  | ['bib' | 'tail', boolean] | ['face', Pt]
   | ['step', number]                  // ab hier gilt dieser Schritt
   | ['signal', string] | ['until', string]
   | ['sync'];                         // warten, bis alle hier angekommen sind
 /** sole = Sohle auf dem Ball, hold = Ball in den Händen, hop = beidbeinig hüpfen, fly = Arme ausgebreitet */
-export type Pose = '' | 'sole' | 'hold' | 'tunnel' | 'crouch' | 'sit' | 'kneel' | 'crawl' | 'lie' | 'arms' | 'fly' | 'point' | 'hop' | 'bounce' | 'roll';
+export type Pose = '' | 'sole' | 'hold' | 'throw' | 'tunnel' | 'crouch' | 'sit' | 'kneel' | 'crawl' | 'lie' | 'arms' | 'fly' | 'point' | 'hop' | 'bounce' | 'roll';
 export type Shirt = SketchColor | 'purple' | 'white' | 'coach';
-export interface Kid { id: string; name: string; color: Shirt; at: Pt; face?: Pt; bib?: boolean; ball?: string; tag?: string; adult?: boolean; cmds: Cmd[] }
+export interface Kid { id: string; name: string; color: Shirt; at: Pt; face?: Pt; bib?: boolean; tail?: boolean; ball?: string; tag?: string; adult?: boolean; cmds: Cmd[] }
 export interface Play {
   id: string; field: Sketch['field']; objects: LegacyObject[]; captions: string[]; kids: Kid[]; balls: { id: string; at: Pt; r?: number }[];
   /** diesem Kind folgt „Näher ran“, je Schritt */
@@ -32,7 +32,7 @@ export interface Play {
   /** Bänke liegen auf der Seite, als Bande */
   tipped?: boolean;
 }
-export interface KidFrame { x: number; y: number; dir: number; v: number; gait: number; kick: number; cheer: number; reach: number; bib: boolean; say: string; pose: Pose }
+export interface KidFrame { x: number; y: number; dir: number; v: number; gait: number; kick: number; cheer: number; reach: number; bib: boolean; tail: boolean; say: string; pose: Pose }
 export interface BallFrame { x: number; y: number; z: number; roll: number; dir: number }
 export interface Frame { step: number; kids: KidFrame[]; balls: BallFrame[]; down: number[] }
 export interface Trail { kid: number; kind: 'run' | 'dribble' | 'pass' | 'shot'; step: number; pts: Pt[]; from: number; to: number; bib: boolean }
@@ -69,7 +69,7 @@ export function simulate(p: Play, limit = 90): Film {
   const kids: Live[] = p.kids.map((k, n) => {
     const ball = k.ball ? ballNo(k.ball) : -1, f = k.face || (ball >= 0 ? p.balls[ball].at : [50, 32]);
     if (ball >= 0) balls[ball].owner = n;
-    return { x: k.at[0], y: k.at[1], dir: Math.atan2(f[1] - k.at[1], f[0] - k.at[0]), v: 0, gait: n * 1.7, kick: 0, cheer: 0, reach: 0, bib: !!k.bib, say: '', cmds: k.cmds, i: 0, t: 0, path: null, k: 0, left: 0, ball, trail: null, sayLeft: 0, pose: '' as Pose, px: k.at[0], py: k.at[1], ox: 0, oy: 0, busy: false };
+    return { x: k.at[0], y: k.at[1], dir: Math.atan2(f[1] - k.at[1], f[0] - k.at[0]), v: 0, gait: n * 1.7, kick: 0, cheer: 0, reach: 0, bib: !!k.bib, tail: !!k.tail, say: '', cmds: k.cmds, i: 0, t: 0, path: null, k: 0, left: 0, ball, trail: null, sayLeft: 0, pose: '' as Pose, px: k.at[0], py: k.at[1], ox: 0, oy: 0, busy: false };
   });
   const frames: Frame[] = [], trails: Trail[] = [], starts = [0], heard = new Set<string>();
   let step = 0, time = 0;
@@ -94,7 +94,7 @@ export function simulate(p: Play, limit = 90): Film {
   const look = (k: Live, x: number, y: number) => { if (Math.hypot(x - k.x, y - k.y) > 1) k.dir = turnTo(k.dir, Math.atan2(y - k.y, x - k.x), 7 * DT); };
   const setPath = (k: Live, pts: Pt[]) => { k.px = k.x; k.py = k.y; k.ox = k.oy = 0; k.path = smooth([[k.x, k.y], ...pts]); k.k = 0; k.left = k.path.reduce((s, q, i) => s + (i ? dist(q, k.path![i - 1]) : 0), 0); };
 
-  const shoot = () => frames.push({ step, down: [...down], kids: kids.map((k) => ({ x: k.x, y: k.y, dir: k.dir, v: k.v, gait: k.gait, kick: k.kick, cheer: k.cheer, reach: k.reach, bib: k.bib, say: k.say, pose: k.pose })), balls: balls.map((b) => ({ x: b.x, y: b.y, z: b.z, roll: b.roll, dir: b.dir })) });
+  const shoot = () => frames.push({ step, down: [...down], kids: kids.map((k) => ({ x: k.x, y: k.y, dir: k.dir, v: k.v, gait: k.gait, kick: k.kick, cheer: k.cheer, reach: k.reach, bib: k.bib, tail: k.tail, say: k.say, pose: k.pose })), balls: balls.map((b) => ({ x: b.x, y: b.y, z: b.z, roll: b.roll, dir: b.dir })) });
   /** Zu einem Ball oder Kind laufen, bis es in Reichweite ist */
   const hunt = (k: Live, n: number, x: number, y: number, near: number, fresh: boolean) => {
     if (fresh) { k.trail = begin(n, [[k.x, k.y]], 'run'); k.ox = k.oy = 0; }
@@ -147,7 +147,7 @@ export function simulate(p: Play, limit = 90): Film {
           }
           case 'chase': {
             const o = kids[kidNo(c[1])]; moving = true;
-            if (hunt(k, n, o.x, o.y, 6, fresh)) { k.reach = 1; heard.add('gefangen:' + c[1]); done = true; }
+            if (hunt(k, n, o.x, o.y, 6, fresh)) { k.reach = 1; o.tail = false; heard.add('gefangen:' + c[1]); done = true; }
             break;
           }
           case 'poke': case 'steal': {
@@ -164,7 +164,7 @@ export function simulate(p: Play, limit = 90): Film {
           case 'say': k.say = c[1]; k.sayLeft = c[2] ?? 1.8; done = true; break;
           case 'cheer': k.cheer = Math.min(1, k.t / 1.3); if (k.t >= 1.3) { k.cheer = 0; done = true; } break;
           case 'wait': done = k.t >= c[1]; break;
-          case 'bib': k.bib = c[1]; done = true; break;
+          case 'bib': case 'tail': k[c[0]] = c[1]; done = true; break;
           case 'face': look(k, c[1][0], c[1][1]); done = k.t >= 0.4; break;
           case 'step': if (step !== c[1]) { step = c[1]; starts[step] = time; } done = true; break;
           case 'signal': heard.add(c[1]); done = true; break;
@@ -193,7 +193,7 @@ export function simulate(p: Play, limit = 90): Film {
       if (b.owner >= 0) {
         // Ball am Fuß: kleine Kontakte, er rollt vor und wird eingeholt
         const k = kids[b.owner];
-        if (k.pose === 'hold' || k.pose === 'bounce') { if (k.pose === 'bounce') b.z = -3.6 * Math.abs(Math.sin(k.gait * 0.8 + 1.57)); b.x = k.x + Math.cos(k.dir) * 2; b.y = k.y + Math.sin(k.dir) * 2; return; }
+        if (k.pose === 'hold' || k.pose === 'throw' || k.pose === 'bounce') { if (k.pose === 'bounce') b.z = -3.6 * Math.abs(Math.sin(k.gait * 0.8 + 1.57)); b.x = k.x + Math.cos(k.dir) * 2; b.y = k.y + Math.sin(k.dir) * 2; return; }
         const f = Math.min(1, k.v / DRIBBLE), ahead = (k.pose === 'sole' ? 1.9 : 2.3) + f * (0.7 + 0.8 * Math.abs(Math.sin(k.gait)));
         const tx = k.x + Math.cos(k.dir) * ahead, ty = k.y + Math.sin(k.dir) * ahead, q = 1 - Math.exp(-14 * DT);
         b.x += (tx - b.x) * q; b.y += (ty - b.y) * q;

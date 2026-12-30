@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { EXERCISES } from '../../app/src/content';
 import { DRAFTS, playFor } from '../../app/src/content/plays';
 import { film, FPS } from '../../app/src/features/pitch/play';
 import { commands } from '../../app/src/features/pitch/script';
@@ -45,3 +46,4 @@ describe('Kurzschrift und Haifischbecken', () => {
     expect(last.kids.filter((k) => k.bib).length).toBe(1);
   });
 });
+it('jede Übung mit Skizze hat einen 3D-Ablauf', () => { expect(EXERCISES.filter((e) => e.sketch && !playFor(e.id)).map((e) => e.id)).toEqual([]); });

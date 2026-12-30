@@ -7,6 +7,7 @@
  *         punt:14 aus der Hand hochschießen und fangen, toss:12 hochwerfen und fangen (vorher pose:hold)
  * Sonst:  tag:i abschlagen   wait:.8   say:Hier!   say@3:Los,_alle!   (_ = Leerzeichen)   cheer   face:50,32   pose:sole   pose:   (wieder normal)   bib:1   bib:0
  * Takt:   | warten, bis alle hier sind     |2 ebenso, danach beginnt Schritt 2     step:2 Schritt 2 ab hier
+ *         ~ beim Kind: Leibchen steckt als Schwanz in der Hose, tag zieht es heraus, tail:1 steckt es wieder ein     pose:throw Ball werfen statt schießen
  *         !x Zeichen geben     ?x auf das Zeichen warten (auch ?weg:b, ?gefangen:i) */
 import type { Pt } from '../../content/sketch';
 import type { Cmd, Kid, Pose, Shirt } from './play';
@@ -34,6 +35,7 @@ export function commands(text: string): Cmd[] {
       case 'face': return [['face', pt(arg)]];
       case 'pose': return [['pose', arg as Pose]];
       case 'bib': return [['bib', arg === '1']];
+      case 'tail': return [['tail', arg === '1']];
       case 'step': return [['step', Number(arg) - 1]];
     }
     throw new Error('Befehl unbekannt: ' + w);
@@ -41,6 +43,6 @@ export function commands(text: string): Cmd[] {
 }
 export function kid(key: string, text: string, balls: string[]): Kid {
   const [id, color, at, ...rest] = key.split(' '), k: Kid = { id, name: id, color: color as Shirt, at: pt(at), cmds: commands(text) };
-  rest.forEach((r) => { if (r === '^') k.adult = true; else if (r === '+') k.bib = true; else if (r[0] === '#') k.tag = r.slice(1).replace(/_/g, ' '); else if (r[0] === '@') k.face = pt(r.slice(1)); else if (balls.includes(r)) k.ball = r; else throw new Error(`Angabe unbekannt: ${r} bei ${id}`); });
+  rest.forEach((r) => { if (r === '^') k.adult = true; else if (r === '+') k.bib = true; else if (r === '~') k.tail = true; else if (r[0] === '#') k.tag = r.slice(1).replace(/_/g, ' '); else if (r[0] === '@') k.face = pt(r.slice(1)); else if (balls.includes(r)) k.ball = r; else throw new Error(`Angabe unbekannt: ${r} bei ${id}`); });
   return k;
 }
