@@ -451,3 +451,12 @@ textarea.input { min-height: 90px; resize: vertical; }
 .dr-card { display: flex; align-items: center; gap: 12px; }
 .dr-thumb { width: 84px; height: 84px; flex: none; background: var(--field); border-radius: var(--r-s); }
 .ez-stage { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+
+/* 3D-Ablauf einer Trainingsübung */
+.pitch { margin: 0; display: grid; gap: 10px; }
+.pt-canvas { display: block; width: 100%; aspect-ratio: 10 / 7.6; max-height: 62vh; }
+.pt-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-bar button { min-height: 44px; flex: 1 1 auto; padding: 0 10px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.pt-bar button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pt-bar .pt-play { flex: 0 0 52px; }
+.pt-bar svg { width: 20px; height: 20px; fill: currentColor; }
