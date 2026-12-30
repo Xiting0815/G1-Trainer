@@ -1,4 +1,4 @@
-# Übergabe G1 Trainer (Stand 30.12.2026, Version 24)
+# Übergabe G1 Trainer (Stand 30.12.2026, Version 26)
 
 Diese Datei fasst zusammen, was in der ersten Arbeitssitzung entschieden wurde. Wer an der App weiterarbeitet, liest sie zuerst.
 
@@ -65,7 +65,7 @@ Ablauf einer Veröffentlichung:
 3. Commit auf den Arbeitszweig, Push des Zweigs und `git push origin HEAD:main`.
 4. Nach etwa 2 Minuten prüfen, ob `sw.js` live die neue Cache-Version `g1-trainer-vNN` meldet.
 
-Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
+Stand: 297 Unit-Tests und 64 Browser-Tests, alle grün.
 
 ## Übungen und Skizzen
 
@@ -93,11 +93,16 @@ Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
 - **v23:** Schulferien Hessen nach kultus.hessen.de/schulsystem/ferien/ferientermine (2026/27 bis 2028/29). Gespeicherte Saisonpläne werden einmal korrigiert (`settings.holidaysFixed = 1`).
 - **v24:** Kinderliste bei langen Namen: Der Name bricht um, Förderziel und Anwesenheit bleiben einzeilig.
 
-- **v25 (Einzeltraining, auf dem Zweig, noch nicht veröffentlicht):**
+- **v25 (Einzeltraining, veröffentlicht am 30.12.2026):**
   - 5 Minuten nach der Begrüßung für Ballgefühl oder Koordination, drei Gruppen nach Note (1–2, 3, 4–5). Zeit kommt von Station(en) und Spiel.
-  - Übungen in `app/src/content/drills.ts` als Posen je Bild, gezeichnet von `app/src/features/drills/figure.ts`. Weiterer Bereich: `DrillArea` und `DRILL_AREAS` in `content/index.ts` ergänzen, je Stufe mindestens zwei Übungen anlegen.
+  - Texte der Übungen in `app/src/content/drills.ts`, Bewegungen in `app/src/features/drills/motions.ts` (Maße in cm, Hilfen `sole`, `inside`, `outside` setzen den Fuß genau an den Ball). `rig.ts` rechnet Knie, Übergänge und Abstände, `scene.ts` zeichnet die 3D-Figur mit three.js und wird erst bei Bedarf geladen. `tests/unit/drills.test.ts` prüft, dass Schuh und Bein nicht im Ball stecken und Füße auf dem Boden stehen. Weiterer Bereich: `DrillArea` und `DRILL_AREAS` in `content/index.ts` ergänzen, je Stufe mindestens zwei Übungen anlegen.
   - Ballgefühl und Koordination sind Förderziele. Nach 3× „klappt“ schlägt die App die nächste Note vor.
   - Entwurf: `docs/superpowers/specs/2026-12-30-einzeltraining-design.md`
+
+- **v26 (Förderziele im Trainingsplan):**
+  - Je Übung und beim Einzeltraining steht „Passt zum Förderziel: …“, darunter „Ohne passende Übung: …“. Nur Anzeige, „Tauschen“ wählt wie bisher (Entscheidung des Trainers).
+  - Vor der Anwesenheit zählen alle aktiven Kinder, danach nur die anwesenden. Bei abgeschlossenen Trainings erscheint die Anzeige nicht.
+  - Regel: `goalFits` und `planGoals` in `app/src/logic/rating.ts`.
 
 ## So wirkt die Bewertung (dem Trainer so erklärt)
 
@@ -109,5 +114,4 @@ Stand: 152 Unit-Tests und 59 Browser-Tests, alle grün.
 
 ## Offen
 
-- **Vorschlag an den Trainer, noch unbeantwortet:** Der Trainingsplan zeigt schon beim Planen je Station, für welche Kinder sie zum Förderziel passt.
 - Weitere Ideen nur nach Rückfrage beim Trainer.

@@ -53,14 +53,15 @@ export async function allPhotos(): Promise<Record<string, string>> {
   try { return Object.fromEntries((await entries(s)).filter(([k, v]) => typeof k === 'string' && valid(v)) as [string, string][]); } catch { return {}; }
 }
 /** Übernimmt Fotos aus einem Objekt {id: dataUrl}; überschreibt vorhandene nur wenn overwrite */
-export async function importPhotos(obj: unknown, overwrite = true): Promise<number> {
-  if (!obj || typeof obj !== 'object') return 0;
-  let n = 0;
+export async function importPhotos(obj: unknown, overwrite = true): Promise<{ saved: number; failed: number }> {
+  const n = { saved: 0, failed: 0 };
+  if (!obj || typeof obj !== 'object') return n;
   for (const [id, url] of Object.entries(obj as Record<string, unknown>)) {
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || !valid(url)) continue;
     if (!overwrite && (await getPhoto(id))) continue;
-    if (await setPhoto(id, url)) n++;
+    if (await setPhoto(id, url)) n.saved++; else n.failed++;
   }
   return n;
 }
-export async function clearPhotos() { const s = st(); cache.clear(); if (s) { try { await clear(s); } catch { /* */ } } photoVersion.value++; }
+/** Löscht alle Fotos; false, wenn das nicht geklappt hat */
+export async function clearPhotos(): Promise<boolean> { const s = st(); let ok = true; cache.clear(); if (s) { try { await clear(s); } catch { ok = false; } } photoVersion.value++; return ok; }

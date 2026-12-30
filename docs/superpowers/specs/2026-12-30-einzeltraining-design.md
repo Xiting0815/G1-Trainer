@@ -29,7 +29,7 @@ Marc möchte einzelne Kinder im Training gezielt fördern. Ballgefühl gibt es b
 Ballgefühl: zehn aus dem Video, dazu Ball streicheln und Hund ausführen. Auswahl der Koordination und alle Stufen sind eigene Einschätzung.
 
 ## Zeichnungen
-Animation in Schleife mit drei Schritten, jeder Schritt einzeln anhaltbar. Kind schaut den Trainer an. Rechter Schuh rot mit R, linker blau mit L. Gelb: Berührpunkt und Weg des Balls. Die Figur wird aus Posen berechnet, dadurch sehen alle Übungen gleich aus und „Abspielen“ kann die Bewegung zeigen. Funktioniert offline. Links nur, wenn das Video geprüft ist.
+Animation in Schleife als drehbare 3D-Figur mit drei Schritten, jeder Schritt einzeln anhaltbar (von Marc am 30.12.2026 anhand von drei Mustern gewählt, die flache Zeichnung war nicht erkennbar genug). Kind schaut den Trainer an. Rechter Schuh rot, linker blau. Gelb: Berührpunkt und Weg des Balls.
 
 ## Ansätze
 1. Eigener Abschnitt im Training mit Stufengruppen (empfohlen): alle üben passend, ein Trainer schafft es allein.

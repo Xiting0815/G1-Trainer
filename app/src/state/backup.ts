@@ -3,7 +3,7 @@ import { state, save, update, replaceState, BAK, KEY, uid } from './store';
 import { normState, normKid, defaults } from './normalize';
 import { migrateFromV1 } from './migrate';
 import { allPhotos, importPhotos, clearPhotos } from './photos';
-import { clearBoards, listBoardsRaw, saveBoardRaw } from './boards';
+import { clearBoards, listBoardsRaw, replaceBoards } from './boards';
 import { normBoard } from '../logic/board';
 import type { State } from './types';
 
@@ -21,7 +21,8 @@ export function restoreBackup(): void {
   const raw = localStorage.getItem(BAK);
   if (!raw) throw new Error('Keine Sicherung vorhanden.');
   const cur = JSON.stringify(state.value);
-  replaceState(normState(JSON.parse(raw)));
+  storeOrUndo(normState(JSON.parse(raw)));
+  // Erst nach dem Speichern: der bisherige Stand wird zur neuen Sicherung
   try { localStorage.setItem(BAK, cur); } catch { /* */ }
 }
 
@@ -81,7 +82,15 @@ function mergeKids(s: State, data: any) {
   return { added, updated, skipped, noElig };
 }
 
-export type ImportResult = { kind: 'full' | 'kids'; added?: number; updated?: number; skipped?: number; noElig?: string[] };
+/** Neuen Stand speichern; klappt das nicht, bleibt der bisherige erhalten */
+function storeOrUndo(s: State): void {
+  const old = state.value;
+  if (replaceState(s)) return;
+  replaceState(old);
+  throw new Error('Speichern hat nicht geklappt, der Speicher ist vermutlich voll. Der bisherige Stand bleibt erhalten.');
+}
+
+export type ImportResult = { kind: 'full' | 'kids'; added?: number; updated?: number; skipped?: number; noElig?: string[]; photosFailed?: number; boardsFailed?: boolean };
 
 export async function importFile(text: string): Promise<ImportResult> {
   let data: any;
@@ -90,25 +99,22 @@ export async function importFile(text: string): Promise<ImportResult> {
     requireBackup();
     const s: State = structuredClone(state.value);
     const r = mergeKids(s, data);
-    replaceState(s);
+    storeOrUndo(s);
     return { kind: 'kids', ...r };
   }
   if (!data || !Array.isArray(data.kids) || (!Array.isArray(data.sessions) && data.type !== 'g1-backup')) throw new Error('Datei ist kein G1-Trainer-Export.');
   requireBackup();
   const s = data.version === 3 ? normState(data) : migrateFromV1(data);
-  replaceState(s);
-  await importPhotos(data.photos);
-  if (Array.isArray(data.boards)) {
-    await clearBoards();
-    for (const raw of data.boards.slice(0, 200)) { const b = normBoard(raw); if (b) await saveBoardRaw(b.id, b); }
-  }
-  return { kind: 'full' };
+  storeOrUndo(s);
+  const photos = await importPhotos(data.photos);
+  const boards = Array.isArray(data.boards) ? (data.boards as unknown[]).slice(0, 200).map(normBoard).filter((b): b is NonNullable<typeof b> => !!b) : null;
+  return { kind: 'full', photosFailed: photos.failed, boardsFailed: !!boards && !(await replaceBoards(boards)) };
 }
 
 export async function resetAll(): Promise<void> {
   requireBackup();
-  replaceState(defaults());
-  await clearPhotos();
-  await clearBoards();
+  storeOrUndo(defaults());
+  const photos = await clearPhotos(), boards = await clearBoards();
+  if (!photos || !boards) throw new Error(`${!photos && !boards ? 'Fotos und Taktik-Vorlagen' : photos ? 'Taktik-Vorlagen' : 'Fotos'} ließen sich nicht löschen, der Rest ist gelöscht. Bitte die App neu starten und noch einmal löschen.`);
 }
 export { KEY, save };

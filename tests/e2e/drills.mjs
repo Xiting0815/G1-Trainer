@@ -27,11 +27,12 @@ export default async ({ browser, base, test, assert, eq }) => {
     await page.click('[data-start]'); await page.click('[data-next]'); await page.click('[data-next]');
     await page.waitForSelector('[data-einzel-timer]');
     eq(await page.locator('[data-drill]').count(), 2);
-    const svg = () => page.locator('[data-drill] svg.dr-svg').first().innerHTML();
+    await page.waitForSelector('[data-drill] canvas[data-ms]');
+    const svg = () => page.locator('[data-drill] canvas').first().evaluate((c) => c.toDataURL());
     const a = await svg(); await page.waitForTimeout(400); assert(a !== await svg(), 'Animation steht');
     await page.locator('[data-drill-step="2"]').first().click();
     eq(await page.locator('[data-drill]').first().getAttribute('data-playing'), '0');
-    const b = await svg(); await page.waitForTimeout(300); eq(b, await svg(), 'läuft weiter');
+    await page.waitForTimeout(400); const b = await svg(); await page.waitForTimeout(300); eq(b, await svg(), 'läuft weiter');
     await page.click('[data-einzel-timer] [data-value="3"]');
     assert((await page.textContent('[data-einzel-kids]')).includes('Tom'), 'Tom fehlt');
     await context.close();
@@ -42,6 +43,11 @@ export default async ({ browser, base, test, assert, eq }) => {
     eq(await page.getAttribute('[data-kid-drills]', 'data-stage'), '2');
     await page.click('[data-level-up]'); await page.waitForSelector('[data-kid-drills][data-stage="3"]');
     await page.click('[data-drill-card="bg-v-innen"]'); await page.waitForSelector('[data-drill="bg-v-innen"]');
+    await page.waitForSelector('[data-drill] canvas[data-ms]');
+    const pic = () => page.locator('[data-drill] canvas').evaluate((c) => c.toDataURL());
+    await page.click('[data-drill-step="1"]'); await page.waitForTimeout(300); const front = await pic();
+    await page.click('[data-drill-view="180"]'); await page.waitForTimeout(900); assert(front !== await pic(), 'Ansicht dreht nicht');
+    eq(await page.locator('[data-drill-failed]').count(), 0);
     assert((await page.getAttribute('[data-drill-link]', 'href')).startsWith('https://'), 'Link fehlt');
     await context.close();
   });

@@ -1,7 +1,7 @@
 /* Normalisierung aller geladenen/importierten Daten (Port von js/store.js, erweitert für v3).
  * Schutz gegen kaputte oder präparierte Dateien: Längen begrenzt, IDs bereinigt, nur bekannte Werte. */
 import { GOAL_KEYS, isDrillArea, MAT_KEYS, TECH_KEYS } from '../content';
-import { drillById } from '../content/drills';
+import { drillById, drillsFor } from '../content/drills';
 import { defaultSeason, normSeason } from '../logic/season';
 import type { Block, BlockType, Einzel, Goal, GoalArea, Stage, Kid, LiveTimer, Plan, RatingArea, Ratings, Settings, State, Variant } from './types';
 
@@ -84,7 +84,11 @@ export function normEinzel(e: unknown): Einzel | null {
   const o = obj(e);
   if (!isDrillArea(o.area)) return null;
   const area = o.area, picks = {} as Einzel['picks'], stage: Einzel['stage'] = {};
-  ([1, 2, 3] as Stage[]).forEach((n) => { picks[n] = (ids(obj(o.picks)[n]) || []).filter((id) => { const d = drillById(id); return !!d && d.area === area && d.stage === n; }).slice(0, 4); });
+  ([1, 2, 3] as Stage[]).forEach((n) => {
+    picks[n] = [...new Set(ids(obj(o.picks)[n]) || [])].filter((id) => { const d = drillById(id); return !!d && d.area === area && d.stage === n; }).slice(0, 4);
+    // Unvollständige Auswahl auffüllen, damit jede Stufe zwei Übungen hat
+    drillsFor(area, n).forEach((d) => { if (picks[n].length < 2 && !picks[n].includes(d.id)) picks[n].push(d.id); });
+  });
   Object.entries(obj(o.stage)).slice(0, 100).forEach(([k, v]) => { const id = idOrNull(k), n = int(v, 1, 3); if (id && n) stage[id] = n as Stage; });
   return { area, stage, picks };
 }
@@ -122,7 +126,7 @@ export function normPlan(p: unknown): Plan | null {
     setupDone: Object.fromEntries(Object.entries(obj(o.setupDone)).filter(([k]) => /^[a-z0-9]{1,4}$/.test(k)).map(([k, v]) => [k, !!v])),
     groupOverride: Array.isArray(o.groupOverride) && o.groupOverride.length === 3 ? o.groupOverride.map((g: any) => ids(g) || []) : null,
     variantOverride: vo,
-    rating: int(o.rating, 0, 4) || 0,
+    rating: int(o.rating, 0, 5) || 0,
     note: str(o.note, 2000),
   };
   if (o.withG2) plan.withG2 = true;

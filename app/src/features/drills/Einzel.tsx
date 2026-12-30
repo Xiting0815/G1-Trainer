@@ -1,13 +1,13 @@
 import { useState } from 'preact/hooks';
 import { DRILL_AREAS, type DrillArea } from '../../content';
-import { DRILLS, drillById, drillsFor, stepFrame, type Drill } from '../../content/drills';
+import { DRILLS, drillById, drillsFor, type Drill } from '../../content/drills';
 import { addEinzel, canEinzel, EINZEL_MIN, einzelGroups, kidStage, needArea, newEinzel, nextPicks, removeEinzel, STAGES, stageOf } from '../../logic/einzel';
 import { firstName, planKidIds } from '../../logic/plan';
 import { state, update } from '../../state/store';
 import type { Kid, Plan, Stage, State } from '../../state/types';
 import { Button, Chip, Empty, PageHead, Segmented } from '../../ui/components';
 import { Icon } from '../../ui/icons';
-import { DrillFigure, DrillView } from './DrillView';
+import { DrillThumb, DrillView } from './DrillView';
 
 const areaName = (a: DrillArea) => DRILL_AREAS.find((x) => x.key === a)!.label;
 const edit = (id: string, fn: (p: Plan, s: State) => void) => update((s) => { const p = s.planned.find((x) => x.id === id); if (p) fn(p, s); });
@@ -19,10 +19,9 @@ function KidButtons({ plan, kids }: { plan: Plan; kids: Kid[] }) {
 
 /** Kleine Karte einer Übung mit Standbild */
 export function DrillCard({ drill }: { drill: Drill }) {
-  const f = drill.frames[stepFrame(drill, 1)];
   return (
     <a class="card card-link dr-card" href={'#/planen/uebungen/' + drill.id} data-drill-card={drill.id}>
-      <DrillFigure drill={drill} pose={f.pose} />
+      <DrillThumb drill={drill} />
       <span class="grow"><b>{drill.name}</b><span class="soft small db">{areaName(drill.area)} · Stufe {drill.stage}</span></span><Icon name="right" />
     </a>
   );
@@ -96,7 +95,7 @@ export function DrillDetail({ id }: { id: string }) {
     <div class="stack-l">
       <PageHead label={`Einzeltraining · ${areaName(d.area)} · Stufe ${d.stage}`} title={d.name} />
       <section class="card stack" key={d.id}><DrillView drill={d} /><div class="t-calls"><div>„{d.call}“</div></div><p class="soft">Leichter: {d.easier}</p>
-        <p class="soft small">Das Kind schaut dich an. R ist sein rechter Fuß, L sein linker.{d.ball && ' Gelber Punkt: Hier berührt der Fuß den Ball.'}</p>
+        <p class="soft small">Das Kind schaut dich an, du kannst das Bild mit dem Finger drehen.{d.area === 'ballgefuehl' && ' Gelb am Ball: Hier berührt der Fuß den Ball. Gelb am Boden: Weg des Balls.'}</p>
         {d.link && <a class="btn secondary" href={d.link.url} target="_blank" rel="noopener noreferrer" data-drill-link><Icon name="play" />{d.link.label}</a>}</section>
       <Button variant="secondary" icon="left" onClick={() => history.back()}>Zurück</Button>
     </div>

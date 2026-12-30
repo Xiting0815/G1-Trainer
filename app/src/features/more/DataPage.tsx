@@ -33,6 +33,7 @@ export function DataPage() {
     if (f.size > 25e6) { setMsg({ text: 'Datei ist zu groß (über 25 MB).', bad: true }); return; }
     run(async () => {
       const r = await importFile(await f.text());
+      if (r.kind === 'full' && (r.photosFailed || r.boardsFailed)) throw new Error('Sicherung eingespielt, aber nicht vollständig: ' + [r.photosFailed && `${r.photosFailed} ${r.photosFailed === 1 ? 'Foto fehlt' : 'Fotos fehlen'}`, r.boardsFailed && 'die Taktik-Vorlagen wurden nicht übernommen'].filter(Boolean).join(', ') + '. Vermutlich ist der Speicher voll.');
       if (r.kind === 'full') return 'Sicherung eingespielt. Der vorherige Stand liegt als Sicherung bereit.';
       const parts = [`${r.added} neu`, `${r.updated} aktualisiert`];
       if (r.skipped) parts.push(`${r.skipped} übersprungen (G2)`);
@@ -48,7 +49,7 @@ export function DataPage() {
         <h2>Sichern</h2>
         <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält Kinder mit Fotos und Passnummern, Trainings, Spieltage, Saisonplan, Challenges und Taktik-Vorlagen. Lege sie an einem sicheren Ort ab.</p>
         <Button variant="primary" icon="share" data-export-full disabled={busy} onClick={shareFull}>Sicherung teilen</Button>
-        <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Jahrgang, Spielberechtigung und Bewertungen – ohne Fotos und Passnummern.</p>
+        <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Geburtsdatum, Spielberechtigung, Bewertungen mit Verlauf und Notizen, ohne Fotos und Passnummern.</p>
         <Button variant="secondary" icon="kinder" data-export-kids disabled={busy} onClick={shareKids}>Kinderliste teilen</Button>
       </section>
       <section class="card stack" data-import>
