@@ -136,7 +136,12 @@ function build() {
   return { r, s, cam: new T.PerspectiveCamera(26, 1, 5, 800), tex: { grass: null as T.Texture | null, wood: null as T.Texture | null, ball: football(), net: net() }, set: null as Stage | null };
 }
 type World = ReturnType<typeof build>;
-let W: World | null = null;
+let W: World | null = null, open = 0, idle: ReturnType<typeof setTimeout> | undefined;
+/** Ansicht meldet sich an; 20 s nach der letzten Abmeldung wird der Grafikspeicher frei */
+export function hold(): () => void {
+  open++; clearTimeout(idle); let held = true;
+  return () => { if (!held) return; held = false; if (--open === 0) idle = setTimeout(() => { const w = W; W = null; if (!w) return; w.set?.end(); Object.values(w.tex).forEach((t) => t?.dispose()); w.r.dispose(); w.r.forceContextLoss(); }, 20000); };
+}
 
 function stage(w: World, p: Play): Stage {
   const g = new T.Group(), junk: { dispose(): void }[] = [], hall = p.field === 'halle';

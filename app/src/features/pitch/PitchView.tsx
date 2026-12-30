@@ -15,25 +15,29 @@ export function PitchView({ play, sketch, name }: { play: Play; sketch?: Sketch;
   const [slow, setSlow] = useState(false), [near, setNear] = useState(false), [plan, setPlan] = useState(false);
   const [step, setStep] = useState(0), [failed, setFailed] = useState(false);
   const box = useRef<HTMLCanvasElement>(null);
-  const st = useRef({ sec: 0, near: 0, fx: 50, fy: 32, dirty: true, step: 0, jump: true, playing, slow, wantNear: near });
+  const st = useRef({ sec: 0, near: 0, fx: 50, fy: 32, dirty: true, step: 0, jump: true, playing, slow, wantNear: near, wake: () => {} });
   Object.assign(st.current, { playing, slow, wantNear: near }); st.current.dirty = true;
+  useEffect(() => st.current.wake());
 
   /** Ohne 3D bleibt die Skizze; „Zurück zu 3D“ versucht es noch einmal */
   const fail = () => { setFailed(true); if (sketch) setPlan(true); };
   useEffect(() => {
     const c = box.current; if (!c || plan) return;
-    const s = st.current, f = film(play); let raf = 0, live = true, seen = true, last = performance.now(), lost = 0;
-    const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; }); io?.observe(c);
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { s.dirty = true; }); ro?.observe(c);
+    const s = st.current, f = film(play); let raf = 0, live = true, done = () => {}, seen = true, last = performance.now(), lost = 0;
+    const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; s.wake(); }); io?.observe(c);
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { s.dirty = true; s.wake(); }); ro?.observe(c);
     s.dirty = true;
     api().then((a) => {
+      if (!live) return;
+      done = a.hold();
       const tick = (now: number) => {
-        if (!live) return; raf = requestAnimationFrame(tick);
-        const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        if (!seen) return;
+        // Unsichtbar oder angehalten: Schleife ruht, bis wake() sie weckt
+        raf = 0; if (!live || !seen) return;
+        const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
         if (s.playing) { s.sec += dt * (s.slow ? 0.5 : 1); if (s.sec >= f.seconds) { s.sec = 0; s.jump = true; } }
         const to = s.wantNear ? 1 : 0, zoom = Math.abs(to - s.near) > 0.002;
         if (!s.playing && !zoom && !s.dirty) return;
+        raf = requestAnimationFrame(tick);
         s.near = zoom ? s.near + (to - s.near) * Math.min(1, dt * 5) : to;
         const fr = a.frameAt(play, s.sec), k = fr.kids[Math.max(0, play.kids.findIndex((q) => q.id === play.focus[fr.step]))], q = s.jump ? 1 : Math.min(1, dt * 3.5);
         s.fx += (k.x + Math.cos(k.dir) * 4 - s.fx) * q; s.fy += (k.y + Math.sin(k.dir) * 3 - s.fy) * q; s.jump = false;
@@ -47,13 +51,14 @@ export function PitchView({ play, sketch, name }: { play: Play; sketch?: Sketch;
         s.dirty = false; c.dataset.sec = s.sec.toFixed(2);
         if (fr.step !== s.step) { s.step = fr.step; setStep(fr.step); }
       };
-      if (live) raf = requestAnimationFrame(tick);
+      s.wake = () => { if (live && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+      s.wake();
     }).catch(() => { if (live) fail(); });
-    return () => { live = false; cancelAnimationFrame(raf); io?.disconnect(); ro?.disconnect(); };
+    return () => { live = false; s.wake = () => {}; done(); cancelAnimationFrame(raf); io?.disconnect(); ro?.disconnect(); };
   }, [play, plan]);
 
   /** Springt an den Anfang des Schritts und spielt von dort weiter */
-  const go = (i: number) => { Object.assign(st.current, { sec: film(play).starts[i] + 0.02, step: i, dirty: true, jump: true }); setStep(i); };
+  const go = (i: number) => { Object.assign(st.current, { sec: film(play).starts[i] + 0.02, step: i, dirty: true, jump: true }); st.current.wake(); setStep(i); };
   return (
     <figure class="pitch" data-pitch={play.id}>
       {plan && sketch ? <>{failed && <p class="soft small">Die Animation läuft gerade nicht, hier ist die Skizze.</p>}<SketchView sketch={sketch} /></> : <>

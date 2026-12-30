@@ -65,7 +65,7 @@ Ablauf einer Veröffentlichung:
 3. Commit auf den Arbeitszweig, Push des Zweigs und `git push origin HEAD:main`.
 4. Nach etwa 2 Minuten prüfen, ob `sw.js` live die neue Cache-Version `g1-trainer-vNN` meldet.
 
-Stand: 751 Unit-Tests und 68 Browser-Tests, alle grün. Browser-Tests lassen sich mit `E2E_PORT` in Teile auf verschiedenen Ports aufteilen.
+Stand: 751 Unit-Tests und 69 Browser-Tests, alle grün. Browser-Tests lassen sich mit `E2E_PORT` in Teile auf verschiedenen Ports aufteilen.
 
 ## Übungen und Skizzen
 
