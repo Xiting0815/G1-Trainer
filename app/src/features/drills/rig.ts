@@ -3,11 +3,14 @@
  * sein rechter Fuß (R) ist also bei negativem x. Fuß = [x, y, z des Knöchels, Drehung nach außen, Neigung der Spitze nach oben]. */
 import type { Foot, Touch, V3 } from '../../content/drills';
 
-export interface Key { ms: number; step: 0 | 1 | 2; hip: V3; turn: number; lean: number; R: Foot; L: Foot; ball: V3 | null; touch: Touch }
+export interface Key { ms: number; step: 0 | 1 | 2; hip: V3; turn: number; lean: number; R: Foot; L: Foot; ball: V3 | null; touch: Touch;
+  /** Hände, nur bei Übungen mit Armen; sonst schwingen sie von selbst mit */
+  hR?: V3; hL?: V3 }
 export type Body = Omit<Key, 'ms' | 'step' | 'touch'>;
-export interface Motion { keys: Key[]; az: number; whole?: boolean }
+/** az = Blickwinkel, tall = Bildhöhe in cm bei ganzer Figur, advance = Weg nach vorne je Durchlauf, line = Linie am Boden */
+export interface Motion { keys: Key[]; az: number; tall?: number; advance?: number; line?: 'quer' | 'laengs' }
 
-export const BALL = 9.5, ANKLE = 6, THIGH = 27, SHIN = 26, HIP_W = 6.2;
+export const BALL = 9.5, ANKLE = 6, THIGH = 27, SHIN = 26, HIP_W = 6.2, ARM = 17.5, FOREARM = 16;
 const rad = (d: number) => (d * Math.PI) / 180;
 export const add = (a: V3, b: V3, m = 1): V3 => [a[0] + b[0] * m, a[1] + b[1] * m, a[2] + b[2] * m];
 export const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -43,6 +46,12 @@ export function joint(a: V3, b: V3, l1: number, l2: number, pole: V3): V3 {
   const t = (l1 * l1 - l2 * l2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - t * t));
   return add(add(a, u, t), unit(add(pole, u, -dot(pole, u))), h);
 }
+/** Brustmitte, Achsen des Oberkörpers und Schulter */
+export function trunk(b: Body) {
+  const w = rad(b.turn), l = rad(b.lean), right: V3 = [Math.cos(w), -Math.sin(w), 0], front: V3 = [Math.sin(w), Math.cos(w), 0];
+  const spine = unit(add([0, 0, Math.cos(l)], front, Math.sin(l))), at = (d: number) => add(b.hip, spine, d);
+  return { right, front, spine, at, shoulder: (s: Side) => add(at(33), right, sign(s) * 11.5) };
+}
 export function legPoints(b: Body, side: Side): { hip: V3; knee: V3; ankle: V3 } {
   const sg = sign(side), w = rad(b.turn), f = b[side], ankle: V3 = [f[0], f[1], f[2]];
   const hip = add(b.hip, [sg * HIP_W * Math.cos(w), -sg * HIP_W * Math.sin(w), -1]);
@@ -52,15 +61,16 @@ export function legPoints(b: Body, side: Side): { hip: V3; knee: V3; ankle: V3 }
 }
 
 /* Weiche Bewegung durch alle Bilder: monotone kubische Kurve, stehende Füße bleiben fest */
-const flat = (k: Body): number[] => [...k.hip, k.turn, k.lean, ...k.R, ...k.L, ...(k.ball || [0, 0, 0])];
+const flat = (k: Body): number[] => [...k.hip, k.turn, k.lean, ...k.R, ...k.L, ...(k.ball || [0, 0, 0]), ...(k.hR && k.hL ? [...k.hR, ...k.hL] : [])];
+const FORWARD = [1, 6, 11, 16, 19, 22];
 const cache = new WeakMap<Key[], { t: number[]; v: number[][]; m: number[][]; total: number }>();
-function curve(keys: Key[]) {
+function curve({ keys, advance = 0 }: Motion) {
   let c = cache.get(keys);
   if (c) return c;
   const n = keys.length, v = keys.map(flat), t: number[] = [];
   let total = 0;
   keys.forEach((k) => { t.push(total); total += k.ms; });
-  const d = v.map((a, i) => a.map((x, j) => (v[(i + 1) % n][j] - x) / keys[i].ms));
+  const d = v.map((a, i) => a.map((x, j) => (v[(i + 1) % n][j] + (i === n - 1 && FORWARD.includes(j) ? advance : 0) - x) / keys[i].ms));
   const m = v.map((a, i) => a.map((_, j) => {
     const p = d[(i + n - 1) % n][j], q = d[i][j];
     if (p * q <= 0) return 0;
@@ -70,15 +80,16 @@ function curve(keys: Key[]) {
   cache.set(keys, (c = { t, v, m, total }));
   return c;
 }
-export const motionMs = (m: Motion) => curve(m.keys).total;
-export function bodyAt(keys: Key[], ms: number): { body: Body; key: Key; touch: Touch } {
-  const c = curve(keys), n = keys.length, T = ((ms % c.total) + c.total) % c.total;
+export const motionMs = (m: Motion) => curve(m).total;
+/** Haltung zum Zeitpunkt ms. travel = wie weit das Kind in diesem Durchlauf gegangen ist */
+export function bodyAt(m: Motion, ms: number): { body: Body; key: Key; touch: Touch; travel: number } {
+  const { keys, advance = 0 } = m, c = curve(m), n = keys.length, T = ((ms % c.total) + c.total) % c.total;
   let i = n - 1;
   while (c.t[i] > T) i--;
   const h = keys[i].ms, s = (T - c.t[i]) / h, j = (i + 1) % n, s2 = s * s, s3 = s2 * s;
-  const a = c.v[i].map((x, k) => (2 * s3 - 3 * s2 + 1) * x + (s3 - 2 * s2 + s) * h * c.m[i][k] + (3 * s2 - 2 * s3) * c.v[j][k] + (s3 - s2) * h * c.m[j][k]);
+  const a = c.v[i].map((x, k) => (2 * s3 - 3 * s2 + 1) * x + (s3 - 2 * s2 + s) * h * c.m[i][k] + (3 * s2 - 2 * s3) * (c.v[j][k] + (j === 0 && FORWARD.includes(k) ? advance : 0)) + (s3 - s2) * h * c.m[j][k]);
   const touch = keys[i].touch && (keys[j].touch === keys[i].touch || s < 0.3) ? keys[i].touch : null;
-  return { key: keys[i], touch, body: { hip: a.slice(0, 3) as V3, turn: a[3], lean: a[4], R: a.slice(5, 10) as Foot, L: a.slice(10, 15) as Foot, ball: keys[i].ball ? (a.slice(15, 18) as V3) : null } };
+  return { key: keys[i], touch, travel: (advance * T) / c.total, body: { hip: a.slice(0, 3) as V3, turn: a[3], lean: a[4], R: a.slice(5, 10) as Foot, L: a.slice(10, 15) as Foot, ball: keys[i].ball ? (a.slice(15, 18) as V3) : null, ...(a.length > 18 ? { hR: a.slice(18, 21) as V3, hL: a.slice(21, 24) as V3 } : {}) } };
 }
 
 /* Schuhform: Länge ab Knöchel, halbe Breite, Höhe über der Sohle */
@@ -111,4 +122,12 @@ export function feetGap(b: Body): number {
   let g = 99;
   for (const a of pts('R')) for (const c of pts('L')) if (Math.abs(a.p[2] - c.p[2]) < 7) g = Math.min(g, Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]) - a.w - c.w);
   return g;
+}
+/** Zeitpunkt, an dem ein Schritt am besten zu sehen ist: die Mitte seiner Bilder, bei einem einzelnen Bild aus der Ruhe dessen Ende */
+export function stepMs(m: Motion, step: number): number {
+  const c = curve(m), a = Math.max(0, m.keys.findIndex((k) => k.step === step));
+  let n = 1;
+  while (m.keys[a + n]?.step === step) n++;
+  const still = a > 0 && c.v[a].every((x, i) => x === c.v[a - 1][i]);
+  return n === 1 && still ? c.t[a] + m.keys[a].ms - 1 : c.t[a + Math.floor(n / 2)];
 }

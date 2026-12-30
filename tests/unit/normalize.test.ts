@@ -50,3 +50,16 @@ describe('normState', () => {
     expect(normState(null).settings.trainingDay).toBe(3);
   });
 });
+
+describe('Einzeltraining und Stimmung nach dem Laden', () => {
+  it('füllt eine leere oder halbe Übungsauswahl auf', async () => {
+    const { normEinzel } = await import('../../app/src/state/normalize');
+    const e = normEinzel({ area: 'ballgefuehl', stage: {}, picks: { 1: [], 2: ['bg-croqueta', 'gibt-es-nicht'] } })!;
+    ([1, 2, 3] as const).forEach((n) => { expect(e.picks[n]).toHaveLength(2); expect(new Set(e.picks[n]).size).toBe(2); });
+    expect(e.picks[2][0]).toBe('bg-croqueta');
+  });
+  it('behält die beste Stimmung', async () => {
+    const { normPlan } = await import('../../app/src/state/normalize');
+    expect(normPlan({ id: 'p', day: '2026-12-01', blocks: [{ type: 'ritual', label: 'x', minutes: 5 }], rating: 5 })?.rating).toBe(5);
+  });
+});

@@ -81,6 +81,14 @@ function mergeKids(s: State, data: any) {
   return { added, updated, skipped, noElig };
 }
 
+/** Neuen Stand speichern; klappt das nicht, bleibt der bisherige erhalten */
+function storeOrUndo(s: State): void {
+  const old = state.value;
+  if (replaceState(s)) return;
+  replaceState(old);
+  throw new Error('Speichern hat nicht geklappt, der Speicher ist vermutlich voll. Der bisherige Stand bleibt erhalten.');
+}
+
 export type ImportResult = { kind: 'full' | 'kids'; added?: number; updated?: number; skipped?: number; noElig?: string[] };
 
 export async function importFile(text: string): Promise<ImportResult> {
@@ -90,13 +98,13 @@ export async function importFile(text: string): Promise<ImportResult> {
     requireBackup();
     const s: State = structuredClone(state.value);
     const r = mergeKids(s, data);
-    replaceState(s);
+    storeOrUndo(s);
     return { kind: 'kids', ...r };
   }
   if (!data || !Array.isArray(data.kids) || (!Array.isArray(data.sessions) && data.type !== 'g1-backup')) throw new Error('Datei ist kein G1-Trainer-Export.');
   requireBackup();
   const s = data.version === 3 ? normState(data) : migrateFromV1(data);
-  replaceState(s);
+  storeOrUndo(s);
   await importPhotos(data.photos);
   if (Array.isArray(data.boards)) {
     await clearBoards();
@@ -107,7 +115,7 @@ export async function importFile(text: string): Promise<ImportResult> {
 
 export async function resetAll(): Promise<void> {
   requireBackup();
-  replaceState(defaults());
+  storeOrUndo(defaults());
   await clearPhotos();
   await clearBoards();
 }

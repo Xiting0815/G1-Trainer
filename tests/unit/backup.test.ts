@@ -40,6 +40,15 @@ describe('Sicherung und Import', () => {
     await expect(importFile(JSON.stringify({ type: 'g1-backup', version: 3, kids: [], sessions: [] }))).rejects.toThrow(/Sicherung/);
     expect(state.value.kids).toHaveLength(1);
   });
+  it('Import meldet einen Fehler und behält den alten Stand, wenn Speichern scheitert', async () => {
+    const f = fakeStorage(); await init();
+    update((s) => { s.kids.push({ id: 'a', name: 'Alt', birthdate: '', year: 2020, ratings: null, note: '', active: true, eligible: true, history: [], notes: [], goal: null, goalObs: [] }); });
+    f.opts.failKey = (k) => k === 'g1trainer.v2';
+    await expect(importFile(JSON.stringify({ type: 'g1-backup', version: 3, kids: [], sessions: [] }))).rejects.toThrow(/Speichern/);
+    await expect(importFile(kidsFile([{ name: 'Neu Kind', year: 2020 }]))).rejects.toThrow(/Speichern/);
+    await expect(resetAll()).rejects.toThrow(/Speichern/);
+    expect(state.value.kids.map((k) => k.name)).toEqual(['Alt']);
+  });
   it('Kinderliste-Import übernimmt die Passnummer und setzt inaktiv', async () => {
     fakeStorage(); await init();
     update((s) => { s.kids.push({ id: 'a', name: 'Mia Test', birthdate: '', year: 2020, ratings: null, note: '', active: true, eligible: true, history: [], notes: [], goal: null, goalObs: [] }); });

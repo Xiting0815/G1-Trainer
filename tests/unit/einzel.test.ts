@@ -46,7 +46,7 @@ describe('Einzeltraining', () => {
     expect(q.einzel).toEqual(p.einzel);
     expect(einzelGroups(q, s)[3].map((k) => k.id)).toEqual(['a']);
     const bad = normPlan({ ...p, einzel: { area: 'ballgefuehl', stage: { a: 'x' }, picks: { 1: ['<b>', 'ko-storch'] } } })!;
-    expect(bad.einzel!.picks[1]).toEqual([]);
+    expect(bad.einzel!.picks[1]).toEqual(['bg-streicheln', 'bg-hund']);
     const none = normPlan({ ...p, einzel: { area: 'kopfball' } })!;
     expect(none.einzel).toBeUndefined(); expect(none.blocks.some((b) => b.type === 'einzel')).toBe(false);
   });

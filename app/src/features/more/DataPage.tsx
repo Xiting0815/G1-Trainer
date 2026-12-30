@@ -48,7 +48,7 @@ export function DataPage() {
         <h2>Sichern</h2>
         <p class="soft small" style={{ margin: 0 }}>Die Sicherungsdatei enthält Kinder mit Fotos und Passnummern, Trainings, Spieltage, Saisonplan, Challenges und Taktik-Vorlagen. Lege sie an einem sicheren Ort ab.</p>
         <Button variant="primary" icon="share" data-export-full disabled={busy} onClick={shareFull}>Sicherung teilen</Button>
-        <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Jahrgang, Spielberechtigung und Bewertungen – ohne Fotos und Passnummern.</p>
+        <p class="soft small" style={{ margin: 0 }}>Die Kinderliste ist für die anderen Trainer: Namen, Geburtsdatum, Spielberechtigung, Bewertungen mit Verlauf und Notizen, ohne Fotos und Passnummern.</p>
         <Button variant="secondary" icon="kinder" data-export-kids disabled={busy} onClick={shareKids}>Kinderliste teilen</Button>
       </section>
       <section class="card stack" data-import>
